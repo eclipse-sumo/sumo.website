@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 19 November 2026
+Last edit: 01 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -169,10 +169,8 @@ Last edit: 19 November 2026
     <div id="toc-collapse" class="navbar-collapse collapse card bg-secondary toc-scroll toc">
         <ul class="nav flex-column bs-sidenav">
             <p style="margin-top:5px; color:#777777;" class="text-center">Contents</p>
-            <li class="nav-item main"><a href="#command_0x28_get_rerouter_variable">Command 0x28: Get Rerouter Variable</a></li>
-                <li class="nav-item" style="text-indent: 5px;">
-                    <a href="#response_0x38_rerouter_variable" class="nav-link">• Response 0x38: Rerouter Variable</a>
-                </li>
+            <li class="nav-item main"><a href="#command-0x28-get-rerouter-variable">Retrieve rerouter values</a></li>
+            <li class="nav-item main"><a href="#change_rerouter_state">Change rerouter state</a></li>
         </ul>
     </div>
 
@@ -209,72 +207,13 @@ Last edit: 19 November 2026
                   
                   
 
-<h2 id="command_0x28_get_rerouter_variable">Command 0x28: Get Rerouter Variable<a class="headerlink" href="#command_0x28_get_rerouter_variable" title="Permanent link">#</a></h2>
-<table>
-<thead>
-<tr>
-<th style="text-align: center;">ubyte</th>
-<th style="text-align: center;">string</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;">Variable</td>
-<td style="text-align: center;">Rerouter ID</td>
-</tr>
-</tbody>
-</table>
-<p>Asks for the value of a certain variable of the named Rerouter.</p>
-<p>The following variable values can be retrieved, the type of the return
-value is also shown in the table.</p>
-<center>
-**Overview Retrievable Rerouter Variables**
-</center>
-
-<table>
-<thead>
-<tr>
-<th>Variable</th>
-<th>ValueType</th>
-<th>Description</th>
-<th><a href="Interfacing_TraCI_from_Python.html">Python Method</a></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>id list (0x00)</td>
-<td>stringList</td>
-<td>Returns a list of ids of all current RouteProbes (the given Rerouter ID is ignored)</td>
-<td><a href="https://sumo.dlr.de/pydoc/traci/_routeprobe.html#RouteProbeDomain.getIDList">getIDList</a></td>
-</tr>
-<tr>
-<td>count (0x01)</td>
-<td>int</td>
-<td>Returns the number of current RouteProbes (the given Rerouter ID is ignored)</td>
-<td><a href="https://sumo.dlr.de/pydoc/traci/_routeprobe.html#RouteProbeDomain.getIDCount">getIDCount</a></td>
-</tr>
-</tbody>
-</table>
-<h3 id="response_0x38_rerouter_variable">Response 0x38: Rerouter Variable<a class="headerlink" href="#response_0x38_rerouter_variable" title="Permanent link">#</a></h3>
-<table>
-<thead>
-<tr>
-<th style="text-align: center;">ubyte</th>
-<th style="text-align: center;">string</th>
-<th style="text-align: center;">ubyte</th>
-<th style="text-align: center;">&lt;return_type&gt;</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;">Variable</td>
-<td style="text-align: center;">Rerouter ID</td>
-<td style="text-align: center;">Return type of the variable</td>
-<td style="text-align: center;">&lt;VARIABLE_VALUE&gt;</td>
-</tr>
-</tbody>
-</table>
-<p>The respond to a <strong>"Command Get Rerouter Variable"</strong>.</p>
+<p>Use TraCI to read a <a href="../Simulation/Rerouter.html">rerouter's</a> state or override its rerouting probability.</p>
+<h2 id="command-0x28-get-rerouter-variable">Retrieve rerouter values<a class="headerlink" href="#command-0x28-get-rerouter-variable" title="Permanent link">#</a></h2>
+<p>See <a href="Rerouter_Value_Retrieval.html">Rerouter Value Retrieval</a> for the ID, count, and parameter requests.</p>
+<p><span id="response-0x38-rerouter-variable"></span></p>
+<p>See the <a href="Rerouter_Value_Retrieval.html#response-0x38-rerouter-variable">response format</a> for protocol details.</p>
+<h2 id="change_rerouter_state">Change rerouter state<a class="headerlink" href="#change_rerouter_state" title="Permanent link">#</a></h2>
+<p>See <a href="Change_Rerouter_State.html">Change Rerouter State</a> to set or reset the rerouting probability.</p>
                 </main>
           </div>
           <button onclick="goTopFunction()" id="goToTop" title="Go to top"><i class="fa-solid fa-arrow-up"></i></button>
@@ -282,7 +221,7 @@ value is also shown in the table.</p>
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 19 November 2026</i></small>
+            <br><small><i>This page was last edited on: 01 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>
@@ -299,7 +238,6 @@ value is also shown in the table.</p>
             </div>
             <div class="modal-body" style="color: #495057 !important;">
                 <p>Enter your search terms:</p>
-                <script async src="https://cse.google.com/cse.js?cx=004302551366764109984:1kpgtzrm6kv"></script>
                 <div class="gcse-search"></div>
             </div>
         </div>

@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 19 November 2026
+Last edit: 01 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -160,6 +160,24 @@ Last edit: 19 November 2026
                 <aside class="col-md-3">
                   <div class="text-center"><a href="../index.html" style="display: inline-block; margin-top: 5px;"><img src="../images/sumo-logo.png" class="sumoLogo" alt="SUMO Logo" width="120px"></a></div>
                   
+<aside class="navbar-light navbar-expand-md bs-sidebar hidden-print affix">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed mb-1" data-toggle="collapse" data-target="#toc-collapse" title="Contents">
+            <span class="fa-solid fa-angle-down"></span>
+        </button>
+    </div>
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-secondary toc-scroll toc">
+        <ul class="nav flex-column bs-sidenav">
+            <p style="margin-top:5px; color:#777777;" class="text-center">Contents</p>
+            <li class="nav-item main"><a href="#parameter_retrieval_0x7e">Parameter retrieval (0x7e)</a></li>
+        </ul>
+    </div>
+
+    <div class="admonition conference" style="position: sticky; margin-top: 20px; margin-bottom:10px;">
+        <p>visit <a class="no-arrow-link" href="https://eclipse.dev/sumo">eclipse.dev/sumo</a></p>
+    </div>
+
+</aside>
                 </aside>
                 <main class="col-md-9 main-area">
                    <!-- page.is_homepage seems to be broken in Mkdocs > 1.1.0 -->
@@ -255,6 +273,38 @@ value is also shown in the table.</p>
 </tr>
 </tbody>
 </table>
+<h2 id="parameter_retrieval_0x7e">Parameter retrieval (0x7e)<a class="headerlink" href="#parameter_retrieval_0x7e" title="Permanent link">#</a></h2>
+<p>Call <code>traci.parkingarea.getParameter(parkingAreaID, key)</code> to retrieve a string value.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Returned value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>capacity</code></td>
+<td>Total number of parking spaces.</td>
+</tr>
+<tr>
+<td><code>occupancy</code></td>
+<td>Number of occupied spaces, excluding reservations. SUMO discounts a vehicle waiting to leave when its departure is blocked and the area is full.</td>
+</tr>
+<tr>
+<td><code>reservationCount</code></td>
+<td>Number of vehicles holding advance reservations for this parking area.</td>
+</tr>
+<tr>
+<td><code>reservationIDs</code></td>
+<td>Vehicle IDs holding advance reservations, sorted lexicographically and separated by spaces. An empty string indicates that there are no advance reservations.</td>
+</tr>
+</tbody>
+</table>
+<p>A key outside this list retrieves the corresponding custom parameter. If the key is absent, the command returns an empty string.</p>
+<pre><code class="language-python">capacity = int(traci.parkingarea.getParameter(&quot;parking1&quot;, &quot;capacity&quot;))
+reserved_vehicles = traci.parkingarea.getParameter(&quot;parking1&quot;, &quot;reservationIDs&quot;).split()
+</code></pre>
                 </main>
           </div>
           <button onclick="goTopFunction()" id="goToTop" title="Go to top"><i class="fa-solid fa-arrow-up"></i></button>
@@ -262,7 +312,7 @@ value is also shown in the table.</p>
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 19 November 2026</i></small>
+            <br><small><i>This page was last edited on: 01 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>
@@ -279,7 +329,6 @@ value is also shown in the table.</p>
             </div>
             <div class="modal-body" style="color: #495057 !important;">
                 <p>Enter your search terms:</p>
-                <script async src="https://cse.google.com/cse.js?cx=004302551366764109984:1kpgtzrm6kv"></script>
                 <div class="gcse-search"></div>
             </div>
         </div>

@@ -1285,6 +1285,10 @@
          <lastmod>1970-01-01</lastmod>
     </url>
     <url>
+         <loc>https://sumo.dlr.de/docs/TraCI/Change_Rerouter_State.html</loc>
+         <lastmod>1970-01-01</lastmod>
+    </url>
+    <url>
          <loc>https://sumo.dlr.de/docs/TraCI/Change_Route_State.html</loc>
          <lastmod>1970-01-01</lastmod>
     </url>
@@ -1382,6 +1386,10 @@
     </url>
     <url>
          <loc>https://sumo.dlr.de/docs/TraCI/Rerouter.html</loc>
+         <lastmod>1970-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sumo.dlr.de/docs/TraCI/Rerouter_Value_Retrieval.html</loc>
          <lastmod>1970-01-01</lastmod>
     </url>
     <url>

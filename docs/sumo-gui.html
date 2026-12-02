@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 19 November 2026
+Last edit: 01 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -180,6 +180,27 @@ Last edit: 19 November 2026
                 </li>
                 <li class="nav-item" style="text-indent: 5px;">
                     <a href="#keyboard_shortcuts" class="nav-link">• Keyboard Shortcuts</a>
+                </li>
+                <li class="nav-item" style="text-indent: 25px;">
+                    <a href="#file_shortcuts" class="nav-link">&rarr; File shortcuts</a>
+                </li>
+                <li class="nav-item" style="text-indent: 25px;">
+                    <a href="#simulation_control_shortcuts" class="nav-link">&rarr; Simulation control shortcuts</a>
+                </li>
+                <li class="nav-item" style="text-indent: 25px;">
+                    <a href="#edit_and_settings_shortcuts" class="nav-link">&rarr; Edit and settings shortcuts</a>
+                </li>
+                <li class="nav-item" style="text-indent: 25px;">
+                    <a href="#locate_shortcuts" class="nav-link">&rarr; Locate shortcuts</a>
+                </li>
+                <li class="nav-item" style="text-indent: 25px;">
+                    <a href="#view_shortcuts" class="nav-link">&rarr; View shortcuts</a>
+                </li>
+                <li class="nav-item" style="text-indent: 25px;">
+                    <a href="#help_shortcuts" class="nav-link">&rarr; Help shortcuts</a>
+                </li>
+                <li class="nav-item" style="text-indent: 25px;">
+                    <a href="#mouse_shortcuts" class="nav-link">&rarr; Mouse shortcuts</a>
                 </li>
                 <li class="nav-item" style="text-indent: 5px;">
                     <a href="#object_properties_right-click-functions" class="nav-link">• Object Properties / Right-Click-Functions</a>
@@ -503,28 +524,305 @@ methods:</p>
 <li>by clicking on an underlined time value in the message/warning log area. The breakpoint will be set 5s <em>before</em> the time value. This offset is configurable via the 'Settings'-menu (<kbd>Ctrl</kbd> + <kbd>H</kbd>). To investigate the reason for a teleport warning, setting the offset to 305s before the teleport event is recommended.</li>
 </ul>
 <h2 id="keyboard_shortcuts">Keyboard Shortcuts<a class="headerlink" href="#keyboard_shortcuts" title="Permanent link">#</a></h2>
-<p>Various menu items are accessible via keyboard shortcuts. These are
-documented directly in the menu. (i.e. <kbd>Ctrl</kbd> + <kbd>l</kbd>, <kbd>Ctrl</kbd> + <kbd>e</kbd> opens the edge
-locator, <kbd>Ctrl</kbd> + <kbd>d</kbd> performs a single simulation step). Additional shortcuts
-are listed below:</p>
-<ul>
-<li><kbd>Ctrl</kbd> + <kbd>LeftClick</kbd>: toggle selection status of object under cursor</li>
-<li><kbd>Arrow keys</kbd>: move the view</li>
-<li><kbd>Ctrl</kbd> + <kbd>Arrow keys</kbd>: move the view less</li>
-<li><kbd>Alt</kbd> + <kbd>Arrow keys</kbd>: move the view a lot</li>
-<li><kbd>Page Up</kbd> / <kbd>Page Down</kbd>: change simulation delay</li>
-<li>+/-, Keypad +/-: zoom in/out</li>
-<li>Home/Keypad Home: recenter view</li>
-<li><kbd>F9</kbd>: open view settings dialog</li>
-<li><kbd>Shift</kbd> + <kbd>LeftClick</kbd>:<ul>
-<li>vehicle: start tracking</li>
-<li>rerouter: change routeProbReroute probabilities</li>
-</ul>
-</li>
-<li>Double-LeftClick: stop tracking</li>
-<li><kbd>Ctrl</kbd> + <kbd>J</kbd>: toggle 'show junction shapes'</li>
-<li><kbd>Ctrl</kbd> + <kbd>K</kbd>: toggle 'show secondary edge shape' (loaded with option <strong>--alternative-net-file</strong>)</li>
-</ul>
+<p>Most shortcuts are also shown next to the corresponding entries in the menus. Shortcuts without modifier keys are
+disabled in gaming mode.</p>
+<h3 id="file_shortcuts">File shortcuts<a class="headerlink" href="#file_shortcuts" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Shortcut</th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><kbd>Ctrl</kbd> + <kbd>O</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Open simulation (*.sumocfg)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Ctrl</kbd> + <kbd>N</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Open network</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Ctrl</kbd> + <kbd>P</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Open shapes</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Ctrl</kbd> + <kbd>U</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Open edgeData</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Ctrl</kbd> + <kbd>R</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Reload simulation</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Ctrl</kbd> + <kbd>0</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Quick-reload (reload simulation, but not the network)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Save configuration</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Ctrl</kbd> + <kbd>W</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Close simulation</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Open a new sumo-gui window</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Ctrl</kbd> + <kbd>T</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Open simulation in netedit</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Open network in netedit</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Ctrl</kbd> + <kbd>Q</kbd> or <kbd>Alt</kbd> + <kbd>F4</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Quit sumo-gui</td>
+</tr>
+</tbody>
+</table>
+<h3 id="simulation_control_shortcuts">Simulation control shortcuts<a class="headerlink" href="#simulation_control_shortcuts" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Shortcut</th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><kbd>A</kbd> or <kbd>Ctrl</kbd> + <kbd>A</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Run / resume simulation</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>S</kbd> or <kbd>Ctrl</kbd> + <kbd>S</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Stop simulation</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Space</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Toggle run / stop simulation</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>D</kbd> or <kbd>Ctrl</kbd> + <kbd>D</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Perform a single simulation step</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>PgUp</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Increase simulation delay</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>PgDn</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Decrease simulation delay</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>B</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Set breakpoint at the current simulation step</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Alt</kbd> + <kbd>B</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Set breakpoint at the current simulation step + offset (configured in application settings)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Ctrl</kbd> + <kbd>B</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Edit breakpoints</td>
+</tr>
+</tbody>
+</table>
+<h3 id="edit_and_settings_shortcuts">Edit and settings shortcuts<a class="headerlink" href="#edit_and_settings_shortcuts" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Shortcut</th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><kbd>Ctrl</kbd> + <kbd>E</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Edit selected objects</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>F9</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Edit visualization settings</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Ctrl</kbd> + <kbd>I</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Edit viewport</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Ctrl</kbd> + <kbd>H</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Application settings</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Ctrl</kbd> + <kbd>G</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Toggle gaming mode</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Ctrl</kbd> + <kbd>F</kbd> or <kbd>F11</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Toggle full screen mode</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Ctrl</kbd> + <kbd>J</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Toggle 'show junction shapes'</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Ctrl</kbd> + <kbd>K</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Toggle 'show secondary edge shape' (loaded with option <strong>--alternative-net-file</strong>)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Toggle message window and status line</td>
+</tr>
+</tbody>
+</table>
+<h3 id="locate_shortcuts">Locate shortcuts<a class="headerlink" href="#locate_shortcuts" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Shortcut</th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><kbd>Shift</kbd> + <kbd>J</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Locate junctions</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Shift</kbd> + <kbd>E</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Locate edges</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Shift</kbd> + <kbd>V</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Locate vehicles</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Shift</kbd> + <kbd>P</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Locate persons</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Shift</kbd> + <kbd>C</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Locate containers</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Shift</kbd> + <kbd>T</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Locate traffic lights</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Shift</kbd> + <kbd>A</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Locate additionals</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Shift</kbd> + <kbd>O</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Locate POIs</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Shift</kbd> + <kbd>L</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Locate polygons</td>
+</tr>
+</tbody>
+</table>
+<h3 id="view_shortcuts">View shortcuts<a class="headerlink" href="#view_shortcuts" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Shortcut</th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><kbd>Arrow keys</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Move the view</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Ctrl</kbd> + <kbd>Arrow keys</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Move the view less</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Alt</kbd> + <kbd>Arrow keys</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Move the view a lot</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>+</kbd> / <kbd>-</kbd> (also keypad)</td>
+<td style="text-align: center;"><span style="color:orange">Zoom in / out (hold <kbd>Shift</kbd> to zoom faster, <kbd>Ctrl</kbd> to zoom slower)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Home</kbd> (also keypad)</td>
+<td style="text-align: center;"><span style="color:orange">Recenter view</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Ctrl</kbd> + <kbd>PgUp</kbd> / <kbd>PgDn</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Double / halve grid size</td>
+</tr>
+</tbody>
+</table>
+<h3 id="help_shortcuts">Help shortcuts<a class="headerlink" href="#help_shortcuts" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Shortcut</th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><kbd>F1</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Online documentation</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Shift</kbd> + <kbd>F11</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Hall of fame</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>F12</kbd></td>
+<td style="text-align: center;"><span style="color:orange">About dialog</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mouse_shortcuts">Mouse shortcuts<a class="headerlink" href="#mouse_shortcuts" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Shortcut</th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><kbd>LeftClick</kbd> + drag</td>
+<td style="text-align: center;"><span style="color:orange">Move the view</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>RightClick</kbd> + drag</td>
+<td style="text-align: center;"><span style="color:orange">Zoom the view (move the mouse up/down)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>MouseWheel</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Zoom the view (hold <kbd>Shift</kbd> to zoom faster, <kbd>Ctrl</kbd> to zoom slower)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>RightClick</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Open the context menu of the object under the cursor</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Ctrl</kbd> + <kbd>LeftClick</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Toggle selection status of object under cursor</td>
+</tr>
+<tr>
+<td style="text-align: center;"><kbd>Shift</kbd> + <kbd>LeftClick</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Vehicle / person: start tracking; rerouter: change routeProbReroute probabilities</td>
+</tr>
+<tr>
+<td style="text-align: center;">Double <kbd>LeftClick</kbd></td>
+<td style="text-align: center;"><span style="color:orange">Stop tracking / leave full screen mode</td>
+</tr>
+</tbody>
+</table>
 <h2 id="object_properties_right-click-functions">Object Properties / Right-Click-Functions<a class="headerlink" href="#object_properties_right-click-functions" title="Permanent link">#</a></h2>
 <p>Right-clicking simulation objects gives access to additional
 information:</p>
@@ -1931,7 +2229,7 @@ highlighted.</p>
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 19 November 2026</i></small>
+            <br><small><i>This page was last edited on: 01 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>
@@ -1948,7 +2246,6 @@ highlighted.</p>
             </div>
             <div class="modal-body" style="color: #495057 !important;">
                 <p>Enter your search terms:</p>
-                <script async src="https://cse.google.com/cse.js?cx=004302551366764109984:1kpgtzrm6kv"></script>
                 <div class="gcse-search"></div>
             </div>
         </div>

@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 19 November 2026
+Last edit: 01 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -508,7 +508,7 @@ certain meaning and value range:</p>
 <tr>
 <td>roundabout</td>
 <td>string</td>
-<td>Clarify whether this junction may be part of a roundabout. Allowed values are <em>default</em>, <em>1</em> and <em>0</em></td>
+<td>Clarify whether this junction may be part of a roundabout. Allowed values are <em>default</em>, <em>1</em> and <em>0</em> (This attribute only affects the behavior of option <strong>--roundabouts.guess</strong> and does enforce a <a href="#roundabouts">roundabout</a>)</td>
 </tr>
 <tr>
 <td>controlledInner</td>
@@ -1285,7 +1285,8 @@ following way:</p>
 existing roundabout heuristic (activated via option <strong>--roundabouts.guess</strong>). Guessed
 roundabouts are written as part of the <em>plain-xml</em> output (option <strong>--plain-output-prefix</strong>).
 This output can then be customized by the user and fed back into
-<a href="../netconvert.html">netconvert</a>.</p>
+<a href="../netconvert.html">netconvert</a>. 
+Node attribute <code>roundabout="0"</code> can be used to prevent guessing of roundabouts involving a particular node.</p>
 <h2 id="neighboring_opposite-direction_lanes">Neighboring opposite-direction Lanes<a class="headerlink" href="#neighboring_opposite-direction_lanes" title="Permanent link">#</a></h2>
 <p>To enable
 <a href="../Simulation/OppositeDirectionDriving.html">opposite-direction-driving</a>,
@@ -2003,7 +2004,7 @@ explicitly. This is done using <code>walkingArea</code> element within a
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 19 November 2026</i></small>
+            <br><small><i>This page was last edited on: 01 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>
@@ -2020,7 +2021,6 @@ explicitly. This is done using <code>walkingArea</code> element within a
             </div>
             <div class="modal-body" style="color: #495057 !important;">
                 <p>Enter your search terms:</p>
-                <script async src="https://cse.google.com/cse.js?cx=004302551366764109984:1kpgtzrm6kv"></script>
                 <div class="gcse-search"></div>
             </div>
         </div>

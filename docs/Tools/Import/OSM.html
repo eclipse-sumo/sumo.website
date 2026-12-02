@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 19 November 2026
+Last edit: 01 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -217,7 +217,7 @@ the simulation network for the selected area is built based on <a href="../../Ne
 generated and <a href="../../sumo-gui.html">sumo-gui</a> is started.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>A <a href="../../Tutorials/OSMWebWizard.html">usage tutorial is available</a>.</p>
+<p>A <a href="../../Tutorials/OSMWebWizard.html">usage tutorial is available</a> which also explains several options.</p>
 </div>
 <p>All files that make up the scenario are created in a subfolder of the
 working directory with the current timestamp (i.e.
@@ -228,6 +228,7 @@ script <em>build.bat</em> to rebuild the random demand.</p>
 </code></pre>
 <p>The script will keep running so you can build multiple scenarios in your
 web-browser. Stop the script when you're done to free up the port again.</p>
+<p>Each generated scenario also includes a configuration file named <code>osm.wizardcfg</code> that stores all wizard options. You can run the script non-interactively with <code>-c</code> / <code>--configuration-file</code> to reproduce or adjust a scenario without opening the browser, or pass <code>-C</code> / <code>--save-configuration</code> to write a configuration file. All web interface options are available on the command line (see <code>--help</code>), including <code>--bbox</code>, <code>--osm-file</code>, <code>--begin</code>, <code>--end</code>, <code>--demand</code>, <code>--poly</code>, <code>--public-transport</code>, <code>--pt-modes</code>, <code>--car-only</code>, <code>--decal</code>, <code>--tile-zoom</code>, <code>--left-hand</code>, <code>--road-types</code>, <code>--netconvert-options</code>, <code>--osm-mirror</code>, <code>--language</code>, and <code>--verbose</code>.</p>
 <div class="admonition caution">
 <p class="admonition-title">Caution</p>
 <p>The script requires the environment variable <em>SUMO_HOME</em> to be set <a href="../../Basics/Basic_Computer_Skills.html#sumo_home">as explained here</a>.</p>
@@ -276,7 +277,7 @@ and <strong>-polyconvert-options</strong>.</p>
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 19 November 2026</i></small>
+            <br><small><i>This page was last edited on: 01 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>
@@ -293,7 +294,6 @@ and <strong>-polyconvert-options</strong>.</p>
             </div>
             <div class="modal-body" style="color: #495057 !important;">
                 <p>Enter your search terms:</p>
-                <script async src="https://cse.google.com/cse.js?cx=004302551366764109984:1kpgtzrm6kv"></script>
                 <div class="gcse-search"></div>
             </div>
         </div>

@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 19 November 2026
+Last edit: 01 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -277,6 +277,8 @@ Modeling</a></p>
 <h1 id="usage_description">Usage Description<a class="headerlink" href="#usage_description" title="Permanent link">#</a></h1>
 <p>Duarouter has two main purposes: <a href="Demand/Shortest_or_Optimal_Path_Routing.html">Computing fastest/optimal routes</a> directly as well as iteratively in the context of
 <a href="Demand/Dynamic_User_Assignment.html">Dynamic_User_Assignment</a>.</p>
+<p>Use <strong>dijkstra</strong>, <strong>astar</strong> or <strong>CCH</strong> when routing with timed edge or lane closures. <strong>CH</strong> and <strong>CHWrapper</strong> report the unsupported closures at startup and compute routes without applying them.</p>
+<p>Routes with vehicle-class speed restrictions use <strong>CHWrapper</strong> when <strong>CH</strong> is selected.</p>
 <h2 id="outputs">Outputs<a class="headerlink" href="#outputs" title="Permanent link">#</a></h2>
 <p>The primary output of duarouter is a <em>.rou.xml</em> file which has its name
 specified by the option <strong>-o</strong>). Additionally a <em>.rou.alt.xml</em> with the same
@@ -898,7 +900,7 @@ Options</a>.</p>
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 19 November 2026</i></small>
+            <br><small><i>This page was last edited on: 01 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>
@@ -915,7 +917,6 @@ Options</a>.</p>
             </div>
             <div class="modal-body" style="color: #495057 !important;">
                 <p>Enter your search terms:</p>
-                <script async src="https://cse.google.com/cse.js?cx=004302551366764109984:1kpgtzrm6kv"></script>
                 <div class="gcse-search"></div>
             </div>
         </div>

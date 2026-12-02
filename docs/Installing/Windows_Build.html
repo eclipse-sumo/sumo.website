@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 19 November 2026
+Last edit: 01 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -339,10 +339,10 @@ see <a href="Windows_Libraries.html">Installing/Windows_Libraries</a>.
 You might not to edit your <code>CMakeCache.txt</code> to use the selfmade libraries.</p>
 <h2 id="vcpkg_support">vcpkg support<a class="headerlink" href="#vcpkg_support" title="Permanent link">#</a></h2>
 <p>If you cannot use SUMOLibraries or want to build from source (maybe for different platforms
-or because you want to anble or disable certain features in the libraries),
+or because you want to enable or disable certain features in the libraries),
 you can also try to build against vcpkg.
 The setup follows those basic steps.</p>
-<pre><code>git clone https://github.com/Microsoft/vcpkg.git
+<pre><code class="language-bash">git clone https://github.com/Microsoft/vcpkg.git
 cd vcpkg
 ./bootstrap-vcpkg.sh
 ./vcpkg install arrow gdal xerces-c gettext fmt eigen3
@@ -357,7 +357,7 @@ cannot build any GUI applications by using only vcpkg.</p>
 <h2 id="install_python_packages">Install python packages<a class="headerlink" href="#install_python_packages" title="Permanent link">#</a></h2>
 <p>For using the SUMO Python tools from the command line or in netedit it is recommended to install a list of python packages.
 From your SUMO directory you can install them using pip:</p>
-<pre><code>pip install -r tools\requirements.txt
+<pre><code class="language-bash">pip install -r tools\requirements.txt
 </code></pre>
 <h2 id="manual_cmake_configuration">Manual CMake configuration<a class="headerlink" href="#manual_cmake_configuration" title="Permanent link">#</a></h2>
 <h3 id="method_1_via_cmake_gui">Method 1: Via CMake GUI<a class="headerlink" href="#method_1_via_cmake_gui" title="Permanent link">#</a></h3>
@@ -445,7 +445,7 @@ repair your file associations or undefine <strong>HAVE_VERSION_H</strong> in
 <a href="https://stackoverflow.com/questions/2640971/windows-is-not-passing-command-line-arguments-to-python-programs-executed-from-t">command line
 arguments</a>.
 For a quick fix, you can also execute the following commands manually:</p>
-<pre><code>tools\build\version.py
+<pre><code class="language-plaintext">tools\build\version.py
 tools\build\typemap.py
 </code></pre>
 <h3 id="execution_cannot_proceed_because_msvcr120dllmsvcr140dll_was_not_found">Execution cannot proceed because MSVCR120.dll/MSVCR140.dll was not found<a class="headerlink" href="#execution_cannot_proceed_because_msvcr120dllmsvcr140dll_was_not_found" title="Permanent link">#</a></h3>
@@ -481,7 +481,7 @@ cmake --install . --config Release
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 19 November 2026</i></small>
+            <br><small><i>This page was last edited on: 01 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>
@@ -498,7 +498,6 @@ cmake --install . --config Release
             </div>
             <div class="modal-body" style="color: #495057 !important;">
                 <p>Enter your search terms:</p>
-                <script async src="https://cse.google.com/cse.js?cx=004302551366764109984:1kpgtzrm6kv"></script>
                 <div class="gcse-search"></div>
             </div>
         </div>

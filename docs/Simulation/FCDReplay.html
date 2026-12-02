@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 19 November 2026
+Last edit: 01 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -169,10 +169,10 @@ Last edit: 19 November 2026
     <div id="toc-collapse" class="navbar-collapse collapse card bg-secondary toc-scroll toc">
         <ul class="nav flex-column bs-sidenav">
             <p style="margin-top:5px; color:#777777;" class="text-center">Contents</p>
-            <li class="nav-item main"><a href="#introduction">Introduction</a></li>
-            <li class="nav-item main"><a href="#equipping_vehicles">Equipping vehicles</a></li>
-            <li class="nav-item main"><a href="#vehicle_behavior">Vehicle Behavior</a></li>
-            <li class="nav-item main"><a href="#parameters">Parameters</a></li>
+            <li class="nav-item main"><a href="#record_and_replay">Record and replay</a></li>
+            <li class="nav-item main"><a href="#replay_input">Replay input</a></li>
+            <li class="nav-item main"><a href="#timing">Timing</a></li>
+            <li class="nav-item main"><a href="#options">Options</a></li>
         </ul>
     </div>
 
@@ -209,15 +209,42 @@ Last edit: 19 November 2026
                   
                   
 
-<h1 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">#</a></h1>
-<p>The fcd-replay device is meant to play back vehicle trajectories that are
-defined in an <a href="Output/FCDOutput.html">fcd-file</a>.</p>
-<h1 id="equipping_vehicles">Equipping vehicles<a class="headerlink" href="#equipping_vehicles" title="Permanent link">#</a></h1>
-<p>Vehicles are equipped explicitly by being part of fcd file loaded for replay
-with option <strong>--device.fcd-replay.file</strong>.</p>
-<h1 id="vehicle_behavior">Vehicle Behavior<a class="headerlink" href="#vehicle_behavior" title="Permanent link">#</a></h1>
-<p>A vehicle with fcd-replay device will follow the recorded trajectory.</p>
-<h1 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">#</a></h1>
+<p>The FCD replay device uses <a href="Output/FCDOutput.html">floating car data (FCD)</a> to replay recorded vehicle and person trajectories in a microscopic simulation.</p>
+<h1 id="record_and_replay">Record and replay<a class="headerlink" href="#record_and_replay" title="Permanent link">#</a></h1>
+<p>Record trajectories as XML. Keep the default network coordinates and FCD attributes for replay.</p>
+<pre><code class="language-sh">sumo -n network.net.xml -r demand.rou.xml --step-length 0.1 --fcd-output recorded.xml
+</code></pre>
+<p>Replay the recording on the same network. SUMO creates the recorded vehicles and persons from the FCD file. Use the same step length as the recording when you want to retain every sample.</p>
+<pre><code class="language-sh">sumo -n network.net.xml --step-length 0.1 --device.fcd-replay.files recorded.xml --fcd-output replayed.xml
+</code></pre>
+<p>Use <code>sumo-gui</code> to view the replay, or compare <code>replayed.xml</code> with <code>recorded.xml</code> at the recorded times.</p>
+<h1 id="replay_input">Replay input<a class="headerlink" href="#replay_input" title="Permanent link">#</a></h1>
+<ul>
+<li>Use FCD XML with timestamped <code>&lt;timestep&gt;</code> elements that contain <code>&lt;vehicle&gt;</code> or <code>&lt;person&gt;</code> elements. The standard FCD output includes positions in the network's Cartesian coordinate system. If you recorded with <strong>--fcd-output.geo</strong> or <strong>--fcd-output.utm</strong>, convert the positions to network coordinates before replaying them.</li>
+<li>Keep the vehicle <code>lane</code> and person <code>edge</code> attributes when you have them. If a vehicle's initial sample omits its lane, SUMO uses its coordinates to find a nearby lane.</li>
+<li>Load any custom vehicle or person types referenced in the recording, for example with <strong>--additional-files</strong>. Give other demand loaded in the replay distinct IDs to avoid duplicate vehicle or person definitions.</li>
+</ul>
+<h1 id="timing">Timing<a class="headerlink" href="#timing" title="Permanent link">#</a></h1>
+<p>SUMO reads samples at the times recorded in the file. With a coarser simulation step, the vehicle replay device applies the latest sample due at the current step. A vehicle created from the recording is removed after SUMO has applied its final sample and reached the end of its input file.</p>
+<h1 id="options">Options<a class="headerlink" href="#options" title="Permanent link">#</a></h1>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>--device.fcd-replay.files</strong></td>
+<td>Read one or more FCD XML files. Separate multiple paths with commas. <strong>--device.fcd-replay.file</strong> is an alias.</td>
+</tr>
+<tr>
+<td><strong>--device.fcd-replay.consistency</strong></td>
+<td>Select which attributes to use. The default, <code>all</code>, uses all supported fields. To select individual fields, give a comma-separated list from <code>x</code>, <code>y</code>, <code>edge</code>, <code>lane</code>, <code>speed</code>, <code>position</code> (the XML attribute <code>pos</code>), <code>angle</code>, and <code>type</code>. Include both <code>x</code> and <code>y</code> to replay Cartesian positions.</td>
+</tr>
+</tbody>
+</table>
                 </main>
           </div>
           <button onclick="goTopFunction()" id="goToTop" title="Go to top"><i class="fa-solid fa-arrow-up"></i></button>
@@ -225,7 +252,7 @@ with option <strong>--device.fcd-replay.file</strong>.</p>
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 19 November 2026</i></small>
+            <br><small><i>This page was last edited on: 01 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>
@@ -242,7 +269,6 @@ with option <strong>--device.fcd-replay.file</strong>.</p>
             </div>
             <div class="modal-body" style="color: #495057 !important;">
                 <p>Enter your search terms:</p>
-                <script async src="https://cse.google.com/cse.js?cx=004302551366764109984:1kpgtzrm6kv"></script>
                 <div class="gcse-search"></div>
             </div>
         </div>
