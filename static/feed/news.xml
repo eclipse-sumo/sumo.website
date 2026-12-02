@@ -1,0 +1,135 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0">
+  <channel>
+    <title>Eclipse SUMO news</title>
+    <link>https://sumo.dlr.de</link>
+    <description>News feed of Eclipse SUMO</description>
+    <item>
+      <link>https://bsky.app/profile/eclipse-sumo.bsky.social/post/3n2qnojalhx2k</link>
+      <description>Save the date! We're excited to announce that the SUMO Conference 2027 will take place on June 07-09.
+
+The Call for Papers is now out. We look forward to your valuable contributions.
+
+Find all details and the Call for Papers at: sumo.dlr.de/2027</description>
+      <pubDate>Fri, 20 Nov 2026 13:06:00 +0000</pubDate>
+    </item>
+    <item>
+      <link>https://bsky.app/profile/eclipse-sumo.bsky.social/post/3mywgstm7pf2n</link>
+      <description>The TU-Braunschweig and the German Aerospace Center are hosting a one-day community workshop to discuss Railway Simulation with SUMO. The aim of the workshop is to discuss current capabilities and applications as well as to collect community needs for shaping future development.
+https://events.academiccloud.de/event/372/overview</description>
+      <pubDate>Wed, 28 Oct 2026 09:29:00 +0000</pubDate>
+    </item>
+    <item>
+      <link>https://bsky.app/profile/eclipse-sumo.bsky.social/post/3myhqoipqw72c</link>
+      <description>Wie lässt sich SUMO für die Eisenbahn- und Stadtbahnsimulation nutzen?
+
+Beim "SUMO for Railways Community Workshop" erwarten euch praxisnahe Tutorials, spannende Anwendungsberichte und der Austausch über die Zukunft der Bahnsimulation mit SUMO.
+
+25.11.2026
+TU Braunschweig</description>
+      <pubDate>Thu, 22 Oct 2026 13:15:00 +0000</pubDate>
+    </item>
+    <item>
+      <link>https://bsky.app/profile/eclipse-sumo.bsky.social/post/3mxqiijcxkp2q</link>
+      <description>We are glad to announce that the SUMO Conference 2026 proceedings are now available:
+https://www.tib-op.org/ojs/index.php/scp/issue/view/205
+
+The conference videos have been available since long ago, but in case you haven't seen them, check
+out this playlist:
+https://www.youtube.com/playlist?list=PLy7t4z5SYNaT2alk2EmbGlLeDa7pXfzRD</description>
+      <pubDate>Tue, 13 Oct 2026 07:17:00 +0000</pubDate>
+    </item>
+    <item>
+      <link>https://bsky.app/profile/eclipse-sumo.bsky.social/post/3mxebroxg342t</link>
+      <description> Dear friends and users,
+we are happy to announce the release of SUMO version 1.28.0.
+The download links are at sumo.dlr.de/Download.
+If you cite the new release in your publications, please use the DOI
+10.5281/zenodo.23219601 (https://doi.org/10.5281/zenodo.23219601)
+https://sumo.dlr.de/Download</description>
+      <pubDate>Thu, 08 Oct 2026 10:45:00 +0000</pubDate>
+    </item>
+    <item>
+      <link>https://bsky.app/profile/eclipse-sumo.bsky.social/post/3mp3znynbng2v</link>
+      <description>Dear friends and users,
+Due to regressions in mesoscopic behavior and visualization, we are releasing SUMO version 1.27.1 as a hotfix.
+The download links are at: sumo.dlr.de/download
+
+If you cite the new release in your publications, please use the DOI 10.5281/zenodo.20836073
+https://sumo.dlr.de/download</description>
+      <pubDate>Thu, 25 Jun 2026 08:37:00 +0000</pubDate>
+    </item>
+    <item>
+      <link>https://bsky.app/profile/eclipse-sumo.bsky.social/post/3mo3n3nlqou2r</link>
+      <description>Thank you to everyone who joined us at the SUMO Conference 2026! Celebrating 25 years of SUMO with this amazing community made it truly special.</description>
+      <pubDate>Fri, 12 Jun 2026 11:27:00 +0000</pubDate>
+    </item>
+    <item>
+      <link>https://bsky.app/profile/eclipse-sumo.bsky.social/post/3mmen52p5ef2e</link>
+      <description>Dear friends and users, we are happy to announce the release of SUMO version 1.27.0.
+The download links are at sumo.dlr.de/Download
+
+If you cite the new release in your publications, please use the DOI 10.5281/zenodo.20312733 (https://doi.org/10.5281/zenodo.20312733)</description>
+      <pubDate>Thu, 21 May 2026 14:31:00 +0000</pubDate>
+    </item>
+    <item>
+      <link>https://bsky.app/profile/eclipse-sumo.bsky.social/post/3ml4gb6lou324</link>
+      <description>Check out our conference agenda! Take a look at the sessions, keynotes, and workshops we have lined up: https://eclipse.dev/sumo/conference#agenda
+
+Registration closes next week! Secure your spot now: sumo2026.welcome-manager.de
+
+#SUMO2026</description>
+      <pubDate>Tue, 05 May 2026 14:42:00 +0000</pubDate>
+    </item>
+    <item>
+      <link>https://bsky.app/profile/eclipse-sumo.bsky.social/post/3mfr5jtjhas23</link>
+      <description>We're excited to officially announce the two keynote speakers for the SUMO Conference 2026: Prof. Dr. Carolina Osorio and Prof. Dr. Peter Wagner!</description>
+      <pubDate>Thu, 26 Feb 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <link>https://bsky.app/profile/eclipse-sumo.bsky.social/post/3mfbxwbmxz52f</link>
+      <description>Due to numerous requests from participants, we are pleased to announce that the submission deadline for papers, posters, and SUMO moments has been extended by one week.
+
+New submission deadline: Sunday, March 01, 2026 - 23:59 UTC.</description>
+      <pubDate>Fri, 20 Feb 2026 11:10:00 +0000</pubDate>
+    </item>
+    <item>
+      <link>https://bsky.app/profile/eclipse-sumo.bsky.social/post/3meof6ltr3a2q</link>
+      <description>Due to a scheduled maintenance of our infrastructure, our website sumo.dlr.de and the documentation located at sumo.dlr.de/docs will be unavailable next Monday between 08:00 and 20:00 CET.
+https://sumo.dlr.de/docs</description>
+      <pubDate>Thu, 12 Feb 2026 16:14:00 +0000</pubDate>
+    </item>
+    <item>
+      <link>https://bsky.app/profile/eclipse-sumo.bsky.social/post/3megrsmkxtj2s</link>
+      <description>SUMO Conference - Paper Submission Deadline Extended!
+
+The paper submission deadline has been extended to Sunday, February 22, 2026.
+
+All submission types (papers, posters and SUMO moments) are now due on the same date.
+
+Check out how to submit: https://eclipse.dev/sumo/conference/#submission-links</description>
+      <pubDate>Mon, 09 Feb 2026 15:39:00 +0000</pubDate>
+    </item>
+    <item>
+      <link>https://bsky.app/profile/eclipse-sumo.bsky.social/post/3mdklpyqlve2g</link>
+      <description>Dear friends and users,
+we are happy to announce the release of SUMO version 1.26.0.
+
+The download links are at sumo.dlr.de/Download.
+
+If you cite the new release in your publications, please use the DOI
+10.5281/zenodo.18406080 (https://doi.org/10.5281/zenodo.18406080)</description>
+      <pubDate>Thu, 29 Jan 2026 10:35:00 +0000</pubDate>
+    </item>
+    <item>
+      <link>https://bsky.app/profile/eclipse-sumo.bsky.social/post/3mchuqrvi722r</link>
+      <description>Registration is now open for the SUMO Conference 2026!
+
+Join us on June 1-4 in Berlin - and let's celebrate 25 years of SUMO.
+
+Learn more: sumo.dlr.de/2026
+Register here: sumo2026.welcome-manager.de</description>
+      <pubDate>Thu, 15 Jan 2026 15:14:00 +0000</pubDate>
+    </item>
+  </channel>
+</rss>
