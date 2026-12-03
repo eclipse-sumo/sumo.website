@@ -20,7 +20,7 @@ params:
   logo: "images/logos/sumo-logo-white.svg"
   docsURL: "https://sumo.dlr.de/docs"
   githubEditURL: "https://github.com/eclipse-sumo/sumo.website/edit/source/content/"
-  Version: "1.28.0"
+  Version: "1.29.0"
   DOI: "10.5281/zenodo.23219601"
 
 markup:
