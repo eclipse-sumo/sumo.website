@@ -11,9 +11,10 @@ we are happy to announce the release of SUMO version 1.29.0.
 The download links are at https://sumo.dlr.de/Download.
 If you cite the new release in your publications, please use the DOI
 10.5281/zenodo.24760539 (https://doi.org/10.5281/zenodo.24760539)
-https://sumo.dlr.de/Download
 
 This release was aided by a large number of external contributions and brings improvements in execution speed along with enhancements to the railway simulation tool chain. We also managed to find and fix plenty of bugs.
+
+Full list of changes: https://sumo.dlr.de/Changelog
 </description>
       <pubDate>Thu, 03 Dec 2026 16:26:00 +0000</pubDate>
     </item>
