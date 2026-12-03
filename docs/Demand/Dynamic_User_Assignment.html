@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 01 December 2026
+Last edit: 02 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -202,6 +202,9 @@ Last edit: 01 December 2026
                     <a href="#usage_examples" class="nav-link">• Usage Examples</a>
                 </li>
                 <li class="nav-item" style="text-indent: 25px;">
+                    <a href="#steering_assignment_away_from_a_parallel_bottleneck" class="nav-link">&rarr; Steering assignment away from a parallel bottleneck</a>
+                </li>
+                <li class="nav-item" style="text-indent: 25px;">
                     <a href="#loading_vehicle_types_from_an_additional_file" class="nav-link">&rarr; Loading vehicle types from an additional file</a>
                 </li>
             <li class="nav-item main"><a href="#iterative_assignment_approximating_system_optimum">Iterative Assignment (Approximating System Optimum)</a></li>
@@ -375,6 +378,17 @@ There are several options to mitigate this:</p>
 <li>by trying to carry more information between runs (<strong>--weight-memory, --pessimism</strong>)</li>
 </ul>
 <h2 id="usage_examples">Usage Examples<a class="headerlink" href="#usage_examples" title="Permanent link">#</a></h2>
+<h3 id="steering_assignment_away_from_a_parallel_bottleneck">Steering assignment away from a parallel bottleneck<a class="headerlink" href="#steering_assignment_away_from_a_parallel_bottleneck" title="Permanent link">#</a></h3>
+<p>When a fast, narrow edge runs beside a slower, wider edge, the fastest route on the empty network can overload the narrow edge. If the queue forms on an approach shared by both routes, the measured delay on the approach increases the estimated cost of both routes. Subsequent iterations can therefore keep choosing the narrow edge.</p>
+<p>Add <code>routingType="narrow"</code> to the narrow edge in your <a href="../Networks/PlainXML.html#edge_descriptions">plain edge definitions</a> and build the network with <a href="../netconvert.html">netconvert</a>. Create a file named <code>preferences.add.xml</code> with this <a href="../Simulation/Routing.html#routing_by_travel_time_and_routingtype">routing preference</a>.</p>
+<pre><code class="language-xml">&lt;additional&gt;
+    &lt;preference routingType=&quot;narrow&quot; vClasses=&quot;passenger&quot; priority=&quot;0.5&quot;/&gt;
+&lt;/additional&gt;
+</code></pre>
+<p>Pass the file to the router in each assignment iteration.</p>
+<pre><code class="language-bash">python tools/assign/duaIterate.py -n network.net.xml -t demand.trips.xml -l 4 duarouter--additional-files preferences.add.xml
+</code></pre>
+<p>A preference of <code>0.5</code> doubles the estimated travel time of the tagged edge for passenger cars during route choice. Edge priorities still determine junction right-of-way. Compare the use of each branch and the travel time on the approach when tuning the preference. To apply the preference to a subset of passenger cars, define a vehicle type for that group and replace <code>vClasses="passenger"</code> with <code>vTypes="yourVehicleType"</code> in the preference.</p>
 <h3 id="loading_vehicle_types_from_an_additional_file">Loading vehicle types from an additional file<a class="headerlink" href="#loading_vehicle_types_from_an_additional_file" title="Permanent link">#</a></h3>
 <p>By default, vehicle types are taken from the input trip file and are
 then propagated through <a href="../duarouter.html">duarouter</a> iterations
@@ -430,7 +444,7 @@ time-consuming microscopic simulation.</p>
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 01 December 2026</i></small>
+            <br><small><i>This page was last edited on: 02 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

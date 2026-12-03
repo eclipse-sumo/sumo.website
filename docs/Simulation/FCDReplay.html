@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 01 December 2026
+Last edit: 02 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -171,6 +171,7 @@ Last edit: 01 December 2026
             <p style="margin-top:5px; color:#777777;" class="text-center">Contents</p>
             <li class="nav-item main"><a href="#record_and_replay">Record and replay</a></li>
             <li class="nav-item main"><a href="#replay_input">Replay input</a></li>
+            <li class="nav-item main"><a href="#vehicle_map_matching_and_speed_replay">Vehicle map matching and speed replay</a></li>
             <li class="nav-item main"><a href="#timing">Timing</a></li>
             <li class="nav-item main"><a href="#options">Options</a></li>
         </ul>
@@ -222,8 +223,37 @@ Last edit: 01 December 2026
 <ul>
 <li>Use FCD XML with timestamped <code>&lt;timestep&gt;</code> elements that contain <code>&lt;vehicle&gt;</code> or <code>&lt;person&gt;</code> elements. The standard FCD output includes positions in the network's Cartesian coordinate system. If you recorded with <strong>--fcd-output.geo</strong> or <strong>--fcd-output.utm</strong>, convert the positions to network coordinates before replaying them.</li>
 <li>Keep the vehicle <code>lane</code> and person <code>edge</code> attributes when you have them. If a vehicle's initial sample omits its lane, SUMO uses its coordinates to find a nearby lane.</li>
-<li>Load any custom vehicle or person types referenced in the recording, for example with <strong>--additional-files</strong>. Give other demand loaded in the replay distinct IDs to avoid duplicate vehicle or person definitions.</li>
+<li>Load any custom vehicle or person types referenced in the recording, for example with <strong>--additional-files</strong>. When SUMO creates vehicles or persons from a recording, assign distinct IDs to any separate demand.</li>
 </ul>
+<h1 id="vehicle_map_matching_and_speed_replay">Vehicle map matching and speed replay<a class="headerlink" href="#vehicle_map_matching_and_speed_replay" title="Permanent link">#</a></h1>
+<p>Select attributes from a complete recording with <strong>--device.fcd-replay.consistency</strong> or supply XML with the desired attributes. Use <code>x</code> and <code>y</code> for position replay. The recorded lane, when present, identifies the edge and lane index. The <code>pos</code> field gives the initial offset along a recorded lane, and <code>angle</code> supplies the heading for matching.</p>
+<table>
+<thead>
+<tr>
+<th>Input attributes</th>
+<th>Replay behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x</code>, <code>y</code>, and <code>lane</code></td>
+<td>SUMO uses the recorded lane as a hint and applies TraCI matching with <code>keepRoute=7</code>. Matching keeps the current route, permits off-network positions, and ignores lane permissions.</td>
+</tr>
+<tr>
+<td><code>x</code> and <code>y</code></td>
+<td>SUMO finds a nearby lane for the first sample. Later samples without a lane hint use <code>keepRoute=0</code>, which can match other edges and respects lane permissions.</td>
+</tr>
+<tr>
+<td><code>speed</code></td>
+<td>Define the vehicles and their routes in a route file with IDs that match the recording. SUMO uses their routes and lane movement to determine positions and applies the recorded speeds.</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="../TraCI/Change_Vehicle_State.html#move-to-xy-0xb4">TraCI <code>moveToXY</code></a> for the matching flags. In person records the corresponding location hint is <code>edge</code>. Selecting either <code>edge</code> or <code>lane</code> enables the hint appropriate to each object.</p>
+<p>To use the speeds from a full recording, load the matching routes and select <code>speed</code>.</p>
+<pre><code class="language-sh">sumo -n network.net.xml -r demand.rou.xml --device.fcd-replay.files recorded.xml --device.fcd-replay.consistency speed
+</code></pre>
+<p>The replay reader reports <code>No lane in fcd replay file</code> when it tries to create a vehicle from speed-only data. Vehicles loaded from the route file receive their recorded speeds by ID.</p>
 <h1 id="timing">Timing<a class="headerlink" href="#timing" title="Permanent link">#</a></h1>
 <p>SUMO reads samples at the times recorded in the file. With a coarser simulation step, the vehicle replay device applies the latest sample due at the current step. A vehicle created from the recording is removed after SUMO has applied its final sample and reached the end of its input file.</p>
 <h1 id="options">Options<a class="headerlink" href="#options" title="Permanent link">#</a></h1>
@@ -252,7 +282,7 @@ Last edit: 01 December 2026
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 01 December 2026</i></small>
+            <br><small><i>This page was last edited on: 02 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

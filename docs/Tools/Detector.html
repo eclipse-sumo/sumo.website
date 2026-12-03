@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 01 December 2026
+Last edit: 02 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -192,6 +192,9 @@ Last edit: 01 December 2026
             <li class="nav-item main"><a href="#mapdetectorspy">mapDetectors.py</a></li>
             <li class="nav-item main"><a href="#flow2poipy">flow2POI.py</a></li>
             <li class="nav-item main"><a href="#flowconservationpy">flowConservation.py</a></li>
+            <li class="nav-item main"><a href="#plotflowspy">plotFlows.py</a></li>
+            <li class="nav-item main"><a href="#routeusagepy">routeUsage.py</a></li>
+            <li class="nav-item main"><a href="#validatepy">validate.py</a></li>
         </ul>
     </div>
 
@@ -308,8 +311,8 @@ Example:</p>
 <pre><code>&lt;SUMO_HOME&gt;/tools/detector/edgeDataFromFlow.py -d input_detectors.det.xml -f input_flows.txt -o edgedata.xml
 </code></pre>
 <h1 id="filterflowspy">filterFlows.py<a class="headerlink" href="#filterflowspy" title="Permanent link">#</a></h1>
-<p>Filters a flow file by detector ids and time range</p>
-<pre><code>&lt;SUMO_HOME&gt;/tools/detector/edgeDataFromFlow.py -d det1,det2 -f input_flows.txt -b 3600 -e 7200 -o output_flows.txt
+<p>Filter detector measurements by ID and time. The begin and end values are in minutes. The begin value is included and the end value is excluded.</p>
+<pre><code class="language-bash">&lt;SUMO_HOME&gt;/tools/detector/filterFlows.py -d det1,det2 -f input_flows.txt -b 60 -e 120 -o output_flows.txt
 </code></pre>
 <h1 id="mapdetectorspy">mapDetectors.py<a class="headerlink" href="#mapdetectorspy" title="Permanent link">#</a></h1>
 <p>Given a file <code>det.csv</code> of the following form</p>
@@ -330,6 +333,18 @@ Aggregated traffic values (i.e. hourly) will be written as <code>&lt;param</code
 <p>This script reads a network and an <a href="../Simulation/Output/Lane-_or_Edge-based_Traffic_Measures.html#edge-based_network_states">edgeData file</a> to find data that violates conservation of flow at each junction where enough data is available to determine this.  The algorithm looks upstream and downstream to estimate missing values (i.e. if only incoming flow is available from traffic light detectors). By setting option <strong>--symmetry-threshold</strong> missing values can estimated from the reverse direction for edges with traffic below the given threshold.</p>
 <pre><code>&lt;SUMO_HOME&gt;/tools/detector/flowConservation.py -n net.net.xml -e input_edgedata.xml
 </code></pre>
+<h1 id="plotflowspy">plotFlows.py<a class="headerlink" href="#plotflowspy" title="Permanent link">#</a></h1>
+<p>Plot detector counts over time from one or more <a href="../Demand/Routes_from_Observation_Points.html#computing_flows">detector flow files</a>. Use <code>-i</code> to choose the aggregation interval in minutes, <code>--reference-flow</code> to add a comparison series, or <code>--csv-output</code> to write the aggregated values. The default image format is PNG.</p>
+<pre><code class="language-bash">&lt;SUMO_HOME&gt;/tools/detector/plotFlows.py -d input_detectors.det.xml -i 15 input_flows.txt
+</code></pre>
+<h1 id="routeusagepy">routeUsage.py<a class="headerlink" href="#routeusagepy" title="Permanent link">#</a></h1>
+<p>Summarize how many vehicles use each route in a flow file. For a route distribution, calculate expected usage from its weights. Use <code>--threshold</code> with <code>--unused-output</code> to save IDs with expected usage at or below the threshold. The optional route file maps route IDs to edge sequences for <code>--flow-restrictions</code>.</p>
+<pre><code class="language-bash">&lt;SUMO_HOME&gt;/tools/detector/routeUsage.py --threshold 5 --unused-output low_usage.txt flows.xml routes.xml
+</code></pre>
+<h1 id="validatepy">validate.py<a class="headerlink" href="#validatepy" title="Permanent link">#</a></h1>
+<p>Compare measured detector counts and speeds against simulated counts from dfrouter validation detector output. Supply the original flow file, the detector definitions, and the validation output. The tool writes a flow PNG and a speed PNG per detector.</p>
+<pre><code class="language-bash">&lt;SUMO_HOME&gt;/tools/detector/validate.py -d input_detectors.det.xml -v validation.xml -i 15 input_flows.txt
+</code></pre>
                 </main>
           </div>
           <button onclick="goTopFunction()" id="goToTop" title="Go to top"><i class="fa-solid fa-arrow-up"></i></button>
@@ -337,7 +352,7 @@ Aggregated traffic values (i.e. hourly) will be written as <code>&lt;param</code
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 01 December 2026</i></small>
+            <br><small><i>This page was last edited on: 02 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

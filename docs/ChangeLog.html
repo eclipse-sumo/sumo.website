@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 01 December 2026
+Last edit: 02 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -169,7 +169,7 @@ Last edit: 01 December 2026
     <div id="toc-collapse" class="navbar-collapse collapse card bg-secondary toc-scroll toc">
         <ul class="nav flex-column bs-sidenav">
             <p style="margin-top:5px; color:#777777;" class="text-center">Contents</p>
-            <li class="nav-item main"><a href="#git_main_nightly_development_builds">Git Main (nightly development builds)</a></li>
+            <li class="nav-item main"><a href="#version_1290_03122026">Version 1.29.0 (03.12.2026)</a></li>
                 <li class="nav-item" style="text-indent: 5px;">
                     <a href="#bugfixes" class="nav-link">• Bugfixes</a>
                 </li>
@@ -256,7 +256,7 @@ Last edit: 01 December 2026
                   
                   
 
-<h2 id="git_main_nightly_development_builds">Git Main (<a href="https://sumo.dlr.de/docs/Downloads.php#nightly_snapshots">nightly development builds</a>)<a class="headerlink" href="#git_main_nightly_development_builds" title="Permanent link">#</a></h2>
+<h2 id="version_1290_03122026">Version 1.29.0 (03.12.2026)<a class="headerlink" href="#version_1290_03122026" title="Permanent link">#</a></h2>
 <h3 id="bugfixes">Bugfixes<a class="headerlink" href="#bugfixes" title="Permanent link">#</a></h3>
 <ul>
 <li>sumo<ul>
@@ -353,9 +353,9 @@ Last edit: 01 December 2026
 <li>Fixed invalid track direction when processing OSM data with option <strong>--railway.topology.repair</strong> <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18349" title="GitHub Issue eclipse-sumo/sumo #18349">#18349</a></li>
 <li>Options <strong>--railway.topology.repair.stop-turn</strong> now takes effect during initial network import <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18452" title="GitHub Issue eclipse-sumo/sumo #18452">#18452</a></li>
 <li>OSM: fixed missing public transport stops <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18454" title="GitHub Issue eclipse-sumo/sumo #18454">#18454</a></li>
-<li>OSM: various minor fixes when parsing turn restriction, speed units and busway lane counts <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/19410" title="GitHub Issue eclipse-sumo/sumo #19410">#19410</a></li>
+<li>OSM: various minor fixes when parsing turn restriction, speed units, directional speeds, oneway streets and busway lane counts <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/19410" title="GitHub Issue eclipse-sumo/sumo #19410">#19410</a>, <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/19415" title="GitHub Issue eclipse-sumo/sumo #19415">#19415</a></li>
 <li>OSM: Disallow pedestrians on sidewalk:left=separate <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/19412" title="GitHub Issue eclipse-sumo/sumo #19412">#19412</a></li>
-<li>Fixed non-deterministic roundabout guessing <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18375" title="GitHub Issue eclipse-sumo/sumo #18375">#18375</a>  </li>
+<li>Fixed non-deterministic roundabout guessing <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18375" title="GitHub Issue eclipse-sumo/sumo #18375">#18375</a></li>
 <li>Fixed missing traffic light signal at pedestrian crossing <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18599" title="GitHub Issue eclipse-sumo/sumo #18599">#18599</a></li>
 <li>Fixed misidentification of roundabouts <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18695" title="GitHub Issue eclipse-sumo/sumo #18695">#18695</a></li>
 <li>Option <strong>--ignore-errors</strong> now works when loading ptlines with a reduced network <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/8528" title="GitHub Issue eclipse-sumo/sumo #8528">#8528</a></li>
@@ -399,9 +399,9 @@ Last edit: 01 December 2026
 <li>Fixed crash in <code>simulation.loadState</code> with meso <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18389" title="GitHub Issue eclipse-sumo/sumo #18389">#18389</a> (regression in 1.28.0)</li>
 <li>Fixed crash on <code>vehicle.remove</code> and <code>vehicle.replaceStop</code> when using meso (partially a regression in 1.28.0) <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/19194" title="GitHub Issue eclipse-sumo/sumo #19194">#19194</a></li>
 <li>Fixed simulation failure when replacing a person stage with a negative index. <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18508" title="GitHub Issue eclipse-sumo/sumo #18508">#18508</a></li>
-<li>Fixed a crash in <code>vehicle.moveToXY</code> when keeping a route whose lanes prohibit the vehicle class. <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18497" title="GitHub Issue eclipse-sumo/sumo #18497">#18497</a>  </li>
+<li>Fixed a crash in <code>vehicle.moveToXY</code> when keeping a route whose lanes prohibit the vehicle class. <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18497" title="GitHub Issue eclipse-sumo/sumo #18497">#18497</a></li>
 <li>Fixed invalid event time after adding a stop with default duration in meso <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18392" title="GitHub Issue eclipse-sumo/sumo #18392">#18392</a></li>
-<li>Fixed libsumo crash when using <code>vehicle.moveToXY</code> and repeatedly restarting the simulation <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18457" title="GitHub Issue eclipse-sumo/sumo #18457">#18457</a>  </li>
+<li>Fixed libsumo crash when using <code>vehicle.moveToXY</code> and repeatedly restarting the simulation <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18457" title="GitHub Issue eclipse-sumo/sumo #18457">#18457</a></li>
 <li>the python parts of libsumo and libtraci live now in pysrc intead of tools avoiding conflicts in the search path <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18523" title="GitHub Issue eclipse-sumo/sumo #18523">#18523</a></li>
 <li>several consistency fixes when working with subsriptions <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18498" title="GitHub Issue eclipse-sumo/sumo #18498">#18498</a>, <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18499" title="GitHub Issue eclipse-sumo/sumo #18499">#18499</a>, <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18496" title="GitHub Issue eclipse-sumo/sumo #18496">#18496</a>, <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18506" title="GitHub Issue eclipse-sumo/sumo #18506">#18506</a></li>
 <li>Fixed handling of invalid moveToXY angles <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18500" title="GitHub Issue eclipse-sumo/sumo #18500">#18500</a></li>
@@ -431,7 +431,7 @@ Last edit: 01 December 2026
 <h3 id="enhancements">Enhancements<a class="headerlink" href="#enhancements" title="Permanent link">#</a></h3>
 <ul>
 <li>sumo<ul>
-<li>When setting option <strong>--vehroute-output.cost</strong>, the initial route cost is now included <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18378" title="GitHub Issue eclipse-sumo/sumo #18378">#18378</a>  </li>
+<li>When setting option <strong>--vehroute-output.cost</strong>, the initial route cost is now included <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18378" title="GitHub Issue eclipse-sumo/sumo #18378">#18378</a></li>
 <li>The JuPedSim coupling has been redone, giving direct access to the JuPedSim Python module <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18128" title="GitHub Issue eclipse-sumo/sumo #18128">#18128</a><ul>
 <li>Make sure you have an active python environment with the jupedsim module installed, when running the model.</li>
 </ul>
@@ -441,7 +441,7 @@ Last edit: 01 December 2026
 <li>vType attribute 'acceleration' can now be used to scale the acceleration computed from traction and resistance for carFollowModel 'Rail' <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/13054" title="GitHub Issue eclipse-sumo/sumo #13054">#13054</a></li>
 <li>Option <strong>--device.fcd-replay.file</strong> is now officially supported for replaying recored trajectories (though experimental support started in 1.20.0) <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/1922" title="GitHub Issue eclipse-sumo/sumo #1922">#1922</a></li>
 <li>speedup<ul>
-<li>Improved speed of computing safety interlocks when loading new train routes <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18387" title="GitHub Issue eclipse-sumo/sumo #18387">#18387</a>- </li>
+<li>Improved speed of computing safety interlocks when loading new train routes <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18387" title="GitHub Issue eclipse-sumo/sumo #18387">#18387</a>-</li>
 <li>Taxi dispatch algorithm "greedyClosest" now runs much faster <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/7668" title="GitHub Issue eclipse-sumo/sumo #7668">#7668</a></li>
 <li>Improvement in running time in the junction model (~8% simulation speed) <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18776" title="GitHub Issue eclipse-sumo/sumo #18776">#18776</a></li>
 <li>Improvement in parallel running time <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18777" title="GitHub Issue eclipse-sumo/sumo #18777">#18777</a> (still experimental)</li>
@@ -458,6 +458,7 @@ Last edit: 01 December 2026
 <li>Added exit help text to Full Screen Mode <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/7610" title="GitHub Issue eclipse-sumo/sumo #7610">#7610</a></li>
 <li>Keyboard <kbd>Ctrl+Shift+W</kbd> now toggles status line and message window (also in netedit) <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/15141" title="GitHub Issue eclipse-sumo/sumo #15141">#15141</a></li>
 <li>Add guiShape values "drone", "cable_car" and "wheelchair" <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/14647" title="GitHub Issue eclipse-sumo/sumo #14647">#14647</a></li>
+<li>There is now a news feed available in the help menu and every 30 days it also notifies the user in the status bar if news are available <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/19346" title="GitHub Issue eclipse-sumo/sumo #19346">#19346</a></li>
 </ul>
 </li>
 </ul>
@@ -475,6 +476,7 @@ Last edit: 01 December 2026
 <li>Added options for setting default actuated tls params <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/10836" title="GitHub Issue eclipse-sumo/sumo #10836">#10836</a></li>
 <li>OSM: default typemap now imports railway=narrow_gauge <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18447" title="GitHub Issue eclipse-sumo/sumo #18447">#18447</a></li>
 <li>OSM: now importing ETCS2 block signals. When setting option <strong>--osm.etcs-moving-block</strong> the corresponding tracks default to moving-block behavior. <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18492" title="GitHub Issue eclipse-sumo/sumo #18492">#18492</a></li>
+<li>OSM: now warning about inconsistent lane number information, using the lower value <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/10315" title="GitHub Issue eclipse-sumo/sumo #10315">#10315</a></li>
 <li>Option <strong>--railway.signal.guess.by-stops</strong> no longer creates useless signals at terminal stops <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18531" title="GitHub Issue eclipse-sumo/sumo #18531">#18531</a></li>
 <li>Added option <strong>--keep-edges.components.keep-ptstops</strong>. Settings this to <code>false</code> allows dropping rail components despite having public transport stops <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18535" title="GitHub Issue eclipse-sumo/sumo #18535">#18535</a></li>
 <li>Connections and crossings now support user-defined params <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/4360" title="GitHub Issue eclipse-sumo/sumo #4360">#4360</a></li>
@@ -521,6 +523,8 @@ Last edit: 01 December 2026
 <li>netdiff.py: added option <strong>--ignore-attributes</strong> to limit difference detection <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/11824" title="GitHub Issue eclipse-sumo/sumo #11824">#11824</a></li>
 <li>xml2csv.py: added option <strong>--decimal-separator</strong> to simplify output that the German version of Excel can read <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/1497" title="GitHub Issue eclipse-sumo/sumo #1497">#1497</a></li>
 <li>randomTrips.py: avoid superfluous calls to duarouter to speed up processing <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18113" title="GitHub Issue eclipse-sumo/sumo #18113">#18113</a></li>
+<li>randomTrips.py: Added option <strong>--fringe-probability</strong> to generate a defined proportion of trips on the network boundary (<strong>--fringe-factor</strong> is relative to the total number of fringe edges so it may require multiple attempts to set a proportion<a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/19685" title="GitHub Issue eclipse-sumo/sumo #19685">#19685</a></li>
+<li>randomTrips.py: Added option <strong>--edge-type-probability-file</strong> to generate a defined proportion of trips on specific edge types (or routingTypes). This is the same simplification as for <strong>--fringe-probability</strong> <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/15882" title="GitHub Issue eclipse-sumo/sumo #15882">#15882</a></li>
 <li>duaIterate.py: Added option <strong>--max-teleport-ratio</strong> which adapts traffic scaling to congestion and avoids gridlook <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/1408" title="GitHub Issue eclipse-sumo/sumo #1408">#1408</a></li>
 <li>cutRoutes.py: now compatible with persons <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/12246" title="GitHub Issue eclipse-sumo/sumo #12246">#12246</a></li>
 <li>osmMapReview.py: new tool to help prepare OpenStreetMap review reports from SUMO diagnostics <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/19153" title="GitHub Issue eclipse-sumo/sumo #19153">#19153</a></li>
@@ -546,6 +550,7 @@ Last edit: 01 December 2026
 <li>CI builds on GitHub only run a reduced set of platforms and python versions for PRs now <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18694" title="GitHub Issue eclipse-sumo/sumo #18694">#18694</a></li>
 <li>local docs avoid internet access until user request <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/17247" title="GitHub Issue eclipse-sumo/sumo #17247">#17247</a></li>
 <li>We do not provide <a href="https://github.com/pypa/manylinux#manylinux2014-centos-7-based-glibc-217">manylinux2014</a> wheels anymore <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18438" title="GitHub Issue eclipse-sumo/sumo #18438">#18438</a></li>
+<li>Added <a href="Tutorials/Cutting_a_Scenario.html">tutorial</a> for cutting a smaller scenario from a bigger one <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/19722" title="GitHub Issue eclipse-sumo/sumo #19722">#19722</a></li>
 </ul>
 <h2 id="version_1280_08102026">Version 1.28.0 (08.10.2026)<a class="headerlink" href="#version_1280_08102026" title="Permanent link">#</a></h2>
 <p><a href="https://sumo.dlr.de/docs/Downloads.php">Downloads</a></p>
@@ -1453,7 +1458,7 @@ Last edit: 01 December 2026
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 01 December 2026</i></small>
+            <br><small><i>This page was last edited on: 02 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

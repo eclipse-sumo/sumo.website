@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 01 December 2026
+Last edit: 02 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -191,6 +191,9 @@ Last edit: 01 December 2026
                 </li>
                 <li class="nav-item" style="text-indent: 25px;">
                     <a href="#routing" class="nav-link">&rarr; Routing</a>
+                </li>
+                <li class="nav-item" style="text-indent: 25px;">
+                    <a href="#persons" class="nav-link">&rarr; Persons</a>
                 </li>
                 <li class="nav-item" style="text-indent: 25px;">
                     <a href="#report" class="nav-link">&rarr; Report</a>
@@ -386,8 +389,16 @@ configuration:
 <td>Load routes descriptions from FILE(s)</td>
 </tr>
 <tr>
+<td><strong>--ignore.routeelements</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;BOOL&gt;</em></a></td>
+<td>Ignore route elements during loading of sumo-configs; <em>default:</em> <strong>false</strong></td>
+</tr>
+<tr>
 <td><strong>-a</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FILE&gt;</em></a><br> <strong>--additional-files</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FILE&gt;</em></a></td>
 <td>Load further descriptions from FILE(s)</td>
+</tr>
+<tr>
+<td><strong>--ignore.additionalelements</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;BOOL&gt;</em></a></td>
+<td>Ignore additional elements during loading of sumo-configs; <em>default:</em> <strong>false</strong></td>
 </tr>
 <tr>
 <td><strong>-w</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FILE&gt;</em></a><br> <strong>--weight-files</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FILE&gt;</em></a></td>
@@ -947,10 +958,6 @@ configuration:
 <td>Delay vehicle insertion to stay within the given maximum number; <em>default:</em> <strong>-1</strong></td>
 </tr>
 <tr>
-<td><strong>--max-num-persons</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;INT&gt;</em></a></td>
-<td>Delay person insertion to stay within the given maximum number; <em>default:</em> <strong>-1</strong></td>
-</tr>
-<tr>
 <td><strong>--max-num-teleports</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;INT&gt;</em></a></td>
 <td>Abort the simulation if the given maximum number of teleports is exceeded; <em>default:</em> <strong>-1</strong></td>
 </tr>
@@ -985,10 +992,6 @@ configuration:
 <tr>
 <td><strong>--time-to-teleport.remove-constraint</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;BOOL&gt;</em></a></td>
 <td>Whether rail-signal-constraint based deadlocks shall be cleared by removing a constraint; <em>default:</em> <strong>false</strong></td>
-</tr>
-<tr>
-<td><strong>--time-to-teleport.ride</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;TIME&gt;</em></a></td>
-<td>The waiting time after which persons / containers waiting for a pickup are teleported. Negative values disable teleporting; <em>default:</em> <strong>-1</strong></td>
 </tr>
 <tr>
 <td><strong>--time-to-teleport.bidi</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;TIME&gt;</em></a></td>
@@ -1143,94 +1146,6 @@ configuration:
 <td>Override stop arrival times with stop started times when given; <em>default:</em> <strong>false</strong></td>
 </tr>
 <tr>
-<td><strong>--pedestrian.model</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;STRING&gt;</em></a></td>
-<td>Select among pedestrian models ['nonInteracting', 'striping', 'jupedsim']; <em>default:</em> <strong>striping</strong></td>
-</tr>
-<tr>
-<td><strong>--pedestrian.timegap-crossing</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
-<td>Minimal acceptable gap (in seconds) between two vehicles before starting to cross; <em>default:</em> <strong>2</strong></td>
-</tr>
-<tr>
-<td><strong>--pedestrian.striping.stripe-width</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
-<td>Width of parallel stripes for segmenting a sidewalk (meters) for use with model 'striping'; <em>default:</em> <strong>0.64</strong></td>
-</tr>
-<tr>
-<td><strong>--pedestrian.striping.dawdling</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
-<td>Factor for random slow-downs [0,1] for use with model 'striping'; <em>default:</em> <strong>0.2</strong></td>
-</tr>
-<tr>
-<td><strong>--pedestrian.striping.mingap-to-vehicle</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
-<td>Minimal gap / safety buffer (in meters) from a pedestrian to another vehicle for use with model 'striping'; <em>default:</em> <strong>0.25</strong></td>
-</tr>
-<tr>
-<td><strong>--pedestrian.striping.jamtime</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;TIME&gt;</em></a></td>
-<td>Time in seconds after which pedestrians start squeezing through a jam when using model 'striping' (non-positive values disable squeezing); <em>default:</em> <strong>300</strong></td>
-</tr>
-<tr>
-<td><strong>--pedestrian.striping.jamtime.crossing</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;TIME&gt;</em></a></td>
-<td>Time in seconds after which pedestrians start squeezing through a jam while on a pedestrian crossing when using model 'striping' (non-positive values disable squeezing); <em>default:</em> <strong>10</strong></td>
-</tr>
-<tr>
-<td><strong>--pedestrian.striping.jamtime.narrow</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;TIME&gt;</em></a></td>
-<td>Time in seconds after which pedestrians start squeezing through a jam while on a narrow lane when using model 'striping'; <em>default:</em> <strong>1</strong></td>
-</tr>
-<tr>
-<td><strong>--pedestrian.striping.jamfactor</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
-<td>Factor for reducing speed of pedestrian in jammed state; <em>default:</em> <strong>0.25</strong></td>
-</tr>
-<tr>
-<td><strong>--pedestrian.striping.reserve-oncoming</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
-<td>Fraction of stripes to reserve for oncoming pedestrians; <em>default:</em> <strong>0</strong></td>
-</tr>
-<tr>
-<td><strong>--pedestrian.striping.reserve-oncoming.junctions</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
-<td>Fraction of stripes to reserve for oncoming pedestrians on crossings and walkingareas; <em>default:</em> <strong>0.34</strong></td>
-</tr>
-<tr>
-<td><strong>--pedestrian.striping.reserve-oncoming.max</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
-<td>Maximum width in m to reserve for oncoming pedestrians; <em>default:</em> <strong>1.28</strong></td>
-</tr>
-<tr>
-<td><strong>--pedestrian.striping.legacy-departposlat</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;BOOL&gt;</em></a></td>
-<td>Interpret departPosLat for walks in legacy style; <em>default:</em> <strong>false</strong></td>
-</tr>
-<tr>
-<td><strong>--pedestrian.striping.walkingarea-detail</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;INT&gt;</em></a></td>
-<td>Generate INT intermediate points to smooth out lanes within the walkingarea; <em>default:</em> <strong>4</strong></td>
-</tr>
-<tr>
-<td><strong>--pedestrian.jupedsim.step-length</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;TIME&gt;</em></a></td>
-<td>The update interval of the JuPedSim simulation (in seconds); <em>default:</em> <strong>0.01</strong></td>
-</tr>
-<tr>
-<td><strong>--pedestrian.jupedsim.exit-tolerance</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
-<td>The distance to accept the JuPedSim arrival point (in meters); <em>default:</em> <strong>1</strong></td>
-</tr>
-<tr>
-<td><strong>--pedestrian.jupedsim.model</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;STRING&gt;</em></a></td>
-<td>The submodel to use in JuPedSim ('CollisionFreeSpeed', 'CollisionFreeSpeedV2', 'GeneralizedCentrifugalForce', 'SocialForce'); <em>default:</em> <strong>CollisionFreeSpeed</strong></td>
-</tr>
-<tr>
-<td><strong>--pedestrian.jupedsim.strength-neighbor-repulsion</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
-<td>The neighbor repulsion strength of the JuPedSim model; <em>default:</em> <strong>8</strong></td>
-</tr>
-<tr>
-<td><strong>--pedestrian.jupedsim.range-neighbor-repulsion</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
-<td>The neighbor repulsion range of the JuPedSim model (in meters); <em>default:</em> <strong>0.1</strong></td>
-</tr>
-<tr>
-<td><strong>--pedestrian.jupedsim.strength-geometry-repulsion</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
-<td>The geometry repulsion strength of the JuPedSim model; <em>default:</em> <strong>5</strong></td>
-</tr>
-<tr>
-<td><strong>--pedestrian.jupedsim.range-geometry-repulsion</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
-<td>The geometry repulsion range of the JuPedSim model (in meters); <em>default:</em> <strong>0.02</strong></td>
-</tr>
-<tr>
-<td><strong>--ride.stop-tolerance</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
-<td>Tolerance to apply when matching pedestrian and vehicle positions on boarding at individual stops; <em>default:</em> <strong>10</strong></td>
-</tr>
-<tr>
 <td><strong>--mapmatch.distance</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
 <td>Maximum distance when mapping input coordinates (fromXY etc.) to the road network; <em>default:</em> <strong>100</strong></td>
 </tr>
@@ -1249,10 +1164,6 @@ configuration:
 <tr>
 <td><strong>--weights.reversal-penalty</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
 <td>Apply the given time penalty when computing routing costs for train reversal. Negative values disable reversal; <em>default:</em> <strong>60</strong></td>
-</tr>
-<tr>
-<td><strong>--persontrip.walk-opposite-factor</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
-<td>Use FLOAT as a factor on walking speed against vehicle traffic direction; <em>default:</em> <strong>1</strong></td>
 </tr>
 </tbody>
 </table>
@@ -1300,34 +1211,6 @@ configuration:
 <tr>
 <td><strong>--astar.landmark-distances</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FILE&gt;</em></a></td>
 <td>Initialize lookup table for astar ALT-variant from the given file</td>
-</tr>
-<tr>
-<td><strong>--persontrip.walkfactor</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
-<td>Use FLOAT as a factor on pedestrian maximum speed during intermodal routing; <em>default:</em> <strong>0.75</strong></td>
-</tr>
-<tr>
-<td><strong>--persontrip.transfer.car-walk</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;STRING&lbrack; &rbrack;&gt;</em></a></td>
-<td>Where are mode changes from car to walking allowed (possible values: 'parkingAreas', 'ptStops', 'allJunctions' and combinations); <em>default:</em> <strong>parkingAreas</strong></td>
-</tr>
-<tr>
-<td><strong>--persontrip.transfer.taxi-walk</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;STRING&lbrack; &rbrack;&gt;</em></a></td>
-<td>Where taxis can drop off customers ('allJunctions, 'ptStops', 'parkingAreas')</td>
-</tr>
-<tr>
-<td><strong>--persontrip.transfer.walk-taxi</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;STRING&lbrack; &rbrack;&gt;</em></a></td>
-<td>Where taxis can pick up customers ('allJunctions, 'ptStops', 'parkingAreas')</td>
-</tr>
-<tr>
-<td><strong>--persontrip.default.group</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;STRING&gt;</em></a></td>
-<td>When set, trips between the same origin and destination will share a taxi by default</td>
-</tr>
-<tr>
-<td><strong>--persontrip.taxi.waiting-time</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;TIME&gt;</em></a></td>
-<td>Estimated time for taxi pickup; <em>default:</em> <strong>300</strong></td>
-</tr>
-<tr>
-<td><strong>--persontrip.ride-public-line</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;BOOL&gt;</em></a></td>
-<td>Only use the intended public transport line rather than any alternative line that stops at the destination; <em>default:</em> <strong>false</strong></td>
 </tr>
 <tr>
 <td><strong>--railway.max-train-length</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
@@ -1448,6 +1331,149 @@ configuration:
 <tr>
 <td><strong>--person-device.rerouting.scope</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;STRING&gt;</em></a></td>
 <td>Which part of the person plan is to be replaced (stage, sequence, or trip); <em>default:</em> <strong>stage</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="persons">Persons<a class="headerlink" href="#persons" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>--max-num-persons</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;INT&gt;</em></a></td>
+<td>Delay person insertion to stay within the given maximum number; <em>default:</em> <strong>-1</strong></td>
+</tr>
+<tr>
+<td><strong>--time-to-teleport.ride</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;TIME&gt;</em></a></td>
+<td>The waiting time after which persons / containers waiting for a pickup are teleported. Negative values disable teleporting; <em>default:</em> <strong>-1</strong></td>
+</tr>
+<tr>
+<td><strong>--pedestrian.model</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;STRING&gt;</em></a></td>
+<td>Select among pedestrian models ['nonInteracting', 'striping', 'jupedsim']; <em>default:</em> <strong>striping</strong></td>
+</tr>
+<tr>
+<td><strong>--pedestrian.timegap-crossing</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
+<td>Minimal acceptable gap (in seconds) between two vehicles before starting to cross; <em>default:</em> <strong>2</strong></td>
+</tr>
+<tr>
+<td><strong>--pedestrian.striping.stripe-width</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
+<td>Width of parallel stripes for segmenting a sidewalk (meters) for use with model 'striping'; <em>default:</em> <strong>0.64</strong></td>
+</tr>
+<tr>
+<td><strong>--pedestrian.striping.dawdling</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
+<td>Factor for random slow-downs [0,1] for use with model 'striping'; <em>default:</em> <strong>0.2</strong></td>
+</tr>
+<tr>
+<td><strong>--pedestrian.striping.mingap-to-vehicle</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
+<td>Minimal gap / safety buffer (in meters) from a pedestrian to another vehicle for use with model 'striping'; <em>default:</em> <strong>0.25</strong></td>
+</tr>
+<tr>
+<td><strong>--pedestrian.striping.jamtime</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;TIME&gt;</em></a></td>
+<td>Time in seconds after which pedestrians start squeezing through a jam when using model 'striping' (non-positive values disable squeezing); <em>default:</em> <strong>300</strong></td>
+</tr>
+<tr>
+<td><strong>--pedestrian.striping.jamtime.crossing</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;TIME&gt;</em></a></td>
+<td>Time in seconds after which pedestrians start squeezing through a jam while on a pedestrian crossing when using model 'striping' (non-positive values disable squeezing); <em>default:</em> <strong>10</strong></td>
+</tr>
+<tr>
+<td><strong>--pedestrian.striping.jamtime.narrow</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;TIME&gt;</em></a></td>
+<td>Time in seconds after which pedestrians start squeezing through a jam while on a narrow lane when using model 'striping'; <em>default:</em> <strong>1</strong></td>
+</tr>
+<tr>
+<td><strong>--pedestrian.striping.jamfactor</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
+<td>Factor for reducing speed of pedestrian in jammed state; <em>default:</em> <strong>0.25</strong></td>
+</tr>
+<tr>
+<td><strong>--pedestrian.striping.reserve-oncoming</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
+<td>Fraction of stripes to reserve for oncoming pedestrians; <em>default:</em> <strong>0</strong></td>
+</tr>
+<tr>
+<td><strong>--pedestrian.striping.reserve-oncoming.junctions</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
+<td>Fraction of stripes to reserve for oncoming pedestrians on crossings and walkingareas; <em>default:</em> <strong>0.34</strong></td>
+</tr>
+<tr>
+<td><strong>--pedestrian.striping.reserve-oncoming.max</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
+<td>Maximum width in m to reserve for oncoming pedestrians; <em>default:</em> <strong>1.28</strong></td>
+</tr>
+<tr>
+<td><strong>--pedestrian.striping.legacy-departposlat</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;BOOL&gt;</em></a></td>
+<td>Interpret departPosLat for walks in legacy style; <em>default:</em> <strong>false</strong></td>
+</tr>
+<tr>
+<td><strong>--pedestrian.striping.walkingarea-detail</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;INT&gt;</em></a></td>
+<td>Generate INT intermediate points to smooth out lanes within the walkingarea; <em>default:</em> <strong>4</strong></td>
+</tr>
+<tr>
+<td><strong>--pedestrian.jupedsim.step-length</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;TIME&gt;</em></a></td>
+<td>The update interval of the JuPedSim simulation (in seconds); <em>default:</em> <strong>0.01</strong></td>
+</tr>
+<tr>
+<td><strong>--pedestrian.jupedsim.exit-tolerance</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
+<td>The distance to accept the JuPedSim arrival point (in meters); <em>default:</em> <strong>1</strong></td>
+</tr>
+<tr>
+<td><strong>--pedestrian.jupedsim.model</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;STRING&gt;</em></a></td>
+<td>The submodel to use in JuPedSim (default: 'CollisionFreeSpeedModel'); <em>default:</em> <strong>CollisionFreeSpeedModel</strong></td>
+</tr>
+<tr>
+<td><strong>--pedestrian.jupedsim.strength-neighbor-repulsion</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
+<td>The neighbor repulsion strength of the JuPedSim model; <em>default:</em> <strong>8</strong></td>
+</tr>
+<tr>
+<td><strong>--pedestrian.jupedsim.range-neighbor-repulsion</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
+<td>The neighbor repulsion range of the JuPedSim model (in meters); <em>default:</em> <strong>0.1</strong></td>
+</tr>
+<tr>
+<td><strong>--pedestrian.jupedsim.strength-geometry-repulsion</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
+<td>The geometry repulsion strength of the JuPedSim model; <em>default:</em> <strong>5</strong></td>
+</tr>
+<tr>
+<td><strong>--pedestrian.jupedsim.range-geometry-repulsion</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
+<td>The geometry repulsion range of the JuPedSim model (in meters); <em>default:</em> <strong>0.02</strong></td>
+</tr>
+<tr>
+<td><strong>--pedestrian.jupedsim.address</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;STRING&gt;</em></a></td>
+<td>The address to connect to the JuPedSim gRPC server</td>
+</tr>
+<tr>
+<td><strong>--ride.stop-tolerance</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
+<td>Tolerance to apply when matching pedestrian and vehicle positions on boarding at individual stops; <em>default:</em> <strong>10</strong></td>
+</tr>
+<tr>
+<td><strong>--persontrip.walkfactor</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
+<td>Use FLOAT as a factor on pedestrian maximum speed during intermodal routing; <em>default:</em> <strong>0.75</strong></td>
+</tr>
+<tr>
+<td><strong>--persontrip.walk-opposite-factor</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
+<td>Use FLOAT as a factor on walking speed against vehicle traffic direction; <em>default:</em> <strong>1</strong></td>
+</tr>
+<tr>
+<td><strong>--persontrip.transfer.car-walk</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;STRING&lbrack; &rbrack;&gt;</em></a></td>
+<td>Where are mode changes from car to walking allowed (possible values: 'parkingAreas', 'ptStops', 'allJunctions' and combinations); <em>default:</em> <strong>parkingAreas</strong></td>
+</tr>
+<tr>
+<td><strong>--persontrip.transfer.taxi-walk</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;STRING&lbrack; &rbrack;&gt;</em></a></td>
+<td>Where taxis can drop off customers ('allJunctions, 'ptStops', 'parkingAreas')</td>
+</tr>
+<tr>
+<td><strong>--persontrip.transfer.walk-taxi</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;STRING&lbrack; &rbrack;&gt;</em></a></td>
+<td>Where taxis can pick up customers ('allJunctions, 'ptStops', 'parkingAreas')</td>
+</tr>
+<tr>
+<td><strong>--persontrip.default.group</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;STRING&gt;</em></a></td>
+<td>When set, trips between the same origin and destination will share a taxi by default</td>
+</tr>
+<tr>
+<td><strong>--persontrip.taxi.waiting-time</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;TIME&gt;</em></a></td>
+<td>Estimated time for taxi pickup; <em>default:</em> <strong>300</strong></td>
+</tr>
+<tr>
+<td><strong>--persontrip.ride-public-line</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;BOOL&gt;</em></a></td>
+<td>Only use the intended public transport line rather than any alternative line that stops at the destination; <em>default:</em> <strong>false</strong></td>
 </tr>
 </tbody>
 </table>
@@ -2638,7 +2664,7 @@ they may be grouped into multiple files as convenient.</p>
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 01 December 2026</i></small>
+            <br><small><i>This page was last edited on: 02 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

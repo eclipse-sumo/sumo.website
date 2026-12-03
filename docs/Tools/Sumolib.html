@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 01 December 2026
+Last edit: 02 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -169,20 +169,18 @@ Last edit: 01 December 2026
     <div id="toc-collapse" class="navbar-collapse collapse card bg-secondary toc-scroll toc">
         <ul class="nav flex-column bs-sidenav">
             <p style="margin-top:5px; color:#777777;" class="text-center">Contents</p>
+            <li class="nav-item main"><a href="#module_overview">Module Overview</a></li>
             <li class="nav-item main"><a href="#importing_sumolib_in_a_script">importing sumolib in a script</a></li>
+                <li class="nav-item" style="text-indent: 5px;">
+                    <a href="#discovering_and_running_sumo_binaries" class="nav-link">• Discovering and running SUMO binaries</a>
+                </li>
             <li class="nav-item main"><a href="#loading_a_network_file">loading a network file</a></li>
-            <li class="nav-item main"><a href="#usage_examples">usage examples</a></li>
+            <li class="nav-item main"><a href="#network_queries_routing_and_geometry_sumolibnet">Network queries, routing, and geometry (sumolib.net)</a></li>
                 <li class="nav-item" style="text-indent: 5px;">
                     <a href="#import_a_network_and_retrieve_nodes_and_edges" class="nav-link">• import a network and retrieve nodes and edges</a>
                 </li>
                 <li class="nav-item" style="text-indent: 5px;">
-                    <a href="#compute_the_average_edge_speed_in_a_plain_xml_edge_file" class="nav-link">• compute the average edge speed in a plain xml edge file</a>
-                </li>
-                <li class="nav-item" style="text-indent: 5px;">
                     <a href="#compute_the_length_of_the_selected_edges" class="nav-link">• compute the length of the selected edges</a>
-                </li>
-                <li class="nav-item" style="text-indent: 5px;">
-                    <a href="#compute_the_median_speed_using_the_statistics_module" class="nav-link">• compute the median speed using the Statistics module</a>
                 </li>
                 <li class="nav-item" style="text-indent: 5px;">
                     <a href="#locate_nearby_edges_based_on_the_geo-coordinate" class="nav-link">• locate nearby edges based on the geo-coordinate</a>
@@ -191,7 +189,23 @@ Last edit: 01 December 2026
                     <a href="#locate_the_nearest_lane" class="nav-link">• locate the nearest lane</a>
                 </li>
                 <li class="nav-item" style="text-indent: 5px;">
+                    <a href="#coordinate_transformations" class="nav-link">• coordinate transformations</a>
+                </li>
+                <li class="nav-item" style="text-indent: 5px;">
+                    <a href="#shortest_paths_fastest_paths_and_reachability" class="nav-link">• shortest paths, fastest paths, and reachability</a>
+                </li>
+                <li class="nav-item" style="text-indent: 5px;">
+                    <a href="#inspecting_and_modifying_traffic_lights" class="nav-link">• inspecting and modifying traffic lights</a>
+                </li>
+            <li class="nav-item main"><a href="#parsing_manipulating_and_writing_xml_sumolibxml">Parsing, manipulating, and writing XML (sumolib.xml)</a></li>
+                <li class="nav-item" style="text-indent: 5px;">
+                    <a href="#compute_the_average_edge_speed_in_a_plain_xml_edge_file" class="nav-link">• compute the average edge speed in a plain xml edge file</a>
+                </li>
+                <li class="nav-item" style="text-indent: 5px;">
                     <a href="#parse_all_edges_in_a_route_file" class="nav-link">• parse all edges in a route file</a>
+                </li>
+                <li class="nav-item" style="text-indent: 5px;">
+                    <a href="#parse_nested_elements_in_large_xml_files" class="nav-link">• parse nested elements in large XML files</a>
                 </li>
                 <li class="nav-item" style="text-indent: 5px;">
                     <a href="#parse_vehicles_and_their_route_edges_in_a_route_file" class="nav-link">• parse vehicles and their route edges in a route file</a>
@@ -200,11 +214,23 @@ Last edit: 01 December 2026
                     <a href="#parse_all_edges_in_a_edge_data_meandata_file" class="nav-link">• parse all edges in a edge data (meanData) file</a>
                 </li>
                 <li class="nav-item" style="text-indent: 5px;">
-                    <a href="#coordinate_transformations" class="nav-link">• coordinate transformations</a>
-                </li>
-                <li class="nav-item" style="text-indent: 5px;">
                     <a href="#manipulating_and_writing_xml" class="nav-link">• Manipulating and writing xml</a>
                 </li>
+            <li class="nav-item main"><a href="#routes_and_map_matching_sumolibroute">Routes and map matching (sumolib.route)</a></li>
+            <li class="nav-item main"><a href="#geometry_helpers_sumolibgeomhelper">Geometry helpers (sumolib.geomhelper)</a></li>
+            <li class="nav-item main"><a href="#command-line_options_and_configuration_files_sumoliboptions">Command-line options and configuration files (sumolib.options)</a></li>
+            <li class="nav-item main"><a href="#file_io_time_parsing_and_miscellaneous_utilities_sumolibmiscutils_sumolibfiles_sumolibcolor">File I/O, time parsing, and miscellaneous utilities (sumolib.miscutils, sumolib.files, sumolib.color)</a></li>
+                <li class="nav-item" style="text-indent: 5px;">
+                    <a href="#sumolibmiscutils" class="nav-link">• sumolib.miscutils</a>
+                </li>
+                <li class="nav-item" style="text-indent: 5px;">
+                    <a href="#sumolibfiles_and_sumolibcolor" class="nav-link">• sumolib.files and sumolib.color</a>
+                </li>
+            <li class="nav-item main"><a href="#statistics_and_comparison_sumolibstatistics_sumolibfpdiff">Statistics and comparison (sumolib.statistics, sumolib.fpdiff)</a></li>
+                <li class="nav-item" style="text-indent: 5px;">
+                    <a href="#compute_the_median_speed_using_the_statistics_module" class="nav-link">• compute the median speed using the Statistics module</a>
+                </li>
+            <li class="nav-item main"><a href="#shapes_sensors_vehicle_types_outputs_and_plotting">Shapes, sensors, vehicle types, outputs, and plotting</a></li>
             <li class="nav-item main"><a href="#further_examples">Further Examples</a></li>
         </ul>
     </div>
@@ -246,31 +272,127 @@ Last edit: 01 December 2026
 simulation output and other simulation artifacts. For a detailed list of
 available functions see the <a href="https://sumo.dlr.de/pydoc/sumolib.html">pydoc generated
 documentation</a>. You can
-<a href="https://github.com/eclipse-sumo/sumo/tree/main/tools/sumolib">browse the code here</a>.</p>
+<a href="https://github.com/eclipse-sumo/sumo/blob/main/tools/sumolib">browse the code here</a>.</p>
+<h1 id="module_overview">Module Overview<a class="headerlink" href="#module_overview" title="Permanent link">#</a></h1>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sumolib</code></td>
+<td>Binary discovery (<code>checkBinary</code>), running SUMO tools (<code>call</code>, <code>saveConfiguration</code>), file stream helpers (<code>openz</code>, <code>TeeFile</code>)</td>
+</tr>
+<tr>
+<td><code>sumolib.net</code></td>
+<td>Parsing <code>.net.xml</code> files, querying nodes, edges, lanes, connections, roundabouts, traffic lights, spatial lookup, coordinate projection, and shortest/fastest path routing</td>
+</tr>
+<tr>
+<td><code>sumolib.xml</code></td>
+<td>Streaming XML parsers (<code>parse</code>, <code>parse_fast</code>, <code>parse_fast_nested</code>, <code>parse_fast_structured</code>), XML document creation and serialization, SUMO headers, and XSD inspection (<code>sumolib.xml.xsd</code>)</td>
+</tr>
+<tr>
+<td><code>sumolib.route</code></td>
+<td>Computing route lengths with internal edges (<code>getLength</code>, <code>addInternal</code>) and map matching 2D coordinate traces onto networks (<code>mapTrace</code>)</td>
+</tr>
+<tr>
+<td><code>sumolib.geomhelper</code></td>
+<td>2D geometry calculations: distances, polyline offsets, intersections, polygon containment, lateral offsetting, and angle conversions</td>
+</tr>
+<tr>
+<td><code>sumolib.options</code></td>
+<td><code>ArgumentParser</code> extending <code>argparse</code> with SUMO configuration files (<code>-c</code>, <code>-C</code>, <code>--save-template</code>), time parsing, and prefixed subprogram options</td>
+</tr>
+<tr>
+<td><code>sumolib.miscutils</code></td>
+<td>Transparent file/gzip/URL/socket opening (<code>openz</code>), SUMO time parsing (<code>parseTime</code>, <code>humanReadableTime</code>), flow count calculation (<code>getFlowNumber</code>), benchmarking, and socket ports</td>
+</tr>
+<tr>
+<td><code>sumolib.statistics</code></td>
+<td>Descriptive statistics (<code>Statistics</code>), histograms, XML/text summaries, and calibration error metrics (<code>geh</code>, <code>sqv</code>)</td>
+</tr>
+<tr>
+<td><code>sumolib.shapes</code></td>
+<td>Reading and writing SUMO PoI (<code>sumolib.shapes.poi</code>) and polygon (<code>sumolib.shapes.polygon</code>) files</td>
+</tr>
+<tr>
+<td><code>sumolib.files</code></td>
+<td>Reading and writing selection files (<code>sumolib.files.selection</code>) and additional files (<code>sumolib.files.additional</code>)</td>
+</tr>
+<tr>
+<td><code>sumolib.sensors</code></td>
+<td>Reading and writing inductive loop (<code>e1Detector</code>) definitions (<code>sumolib.sensors.inductive_loop</code>)</td>
+</tr>
+<tr>
+<td><code>sumolib.output</code></td>
+<td>SAX helpers for <code>edgeData</code>/<code>laneData</code> (<code>dump.readDump</code>), inductive loops (<code>inductionloop.readInductLoop</code>), generic SAX queries, and trace converters (<code>sumolib.output.convert</code>)</td>
+</tr>
+<tr>
+<td><code>sumolib.vehicletype</code></td>
+<td>Sampling and writing <code>&lt;vTypeDistribution&gt;</code> definitions (<code>CreateVehTypeDistribution</code>, <code>VehAttribute</code>)</td>
+</tr>
+<tr>
+<td><code>sumolib.color</code></td>
+<td>Parsing and serializing SUMO RGBA color specifications (<code>RGBAColor</code>, <code>decodeXML</code>)</td>
+</tr>
+<tr>
+<td><code>sumolib.fpdiff</code></td>
+<td>Floating-point-tolerant line diffing and filtering (<code>diff</code>, <code>fpfilter</code>)</td>
+</tr>
+<tr>
+<td><code>sumolib.visualization.helpers</code></td>
+<td>Shared <code>matplotlib</code> plotting options, network plotting (<code>plotNet</code>), and figure lifecycle helpers</td>
+</tr>
+<tr>
+<td><code>sumolib.datastructures</code></td>
+<td>Ordered multiset (<code>OrderedMultiSet</code>) preserving insertion order</td>
+</tr>
+</tbody>
+</table>
 <h1 id="importing_sumolib_in_a_script">importing <strong>sumolib</strong> in a script<a class="headerlink" href="#importing_sumolib_in_a_script" title="Permanent link">#</a></h1>
-<p>To use the library, the <strong><em>&lt;SUMO_HOME&gt;</em></strong>/tools directory must be on the python load
-path. This is typically done with a stanza like this:</p>
+<p>You can install <code>sumolib</code> as a standalone Python package via <code>pip install sumolib</code> (see <a href="../Downloads.html">Downloads</a>). When running against a local SUMO checkout or installation, add the <strong><em>&lt;SUMO_HOME&gt;</em></strong>/tools directory to the python load path:</p>
 <pre><code class="language-python">import os
 import sys
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
 </code></pre>
+<h2 id="discovering_and_running_sumo_binaries">Discovering and running SUMO binaries<a class="headerlink" href="#discovering_and_running_sumo_binaries" title="Permanent link">#</a></h2>
+<p><code>sumolib.checkBinary(name, bindir=None)</code> locates an executable such as <code>sumo</code>, <code>sumo-gui</code>, <code>netconvert</code>, or <code>duarouter</code> by checking <code>&lt;NAME&gt;_BINARY</code> (<code>GUISIM_BINARY</code> for <code>sumo-gui</code>), <code>bindir</code>, <code>$SUMO_HOME/bin</code>, the installed <code>sumo</code> package, and <code>../../bin</code> relative to <code>sumolib</code>:</p>
+<pre><code class="language-python">import sumolib
+
+sumoBinary = sumolib.checkBinary('sumo')
+netconvertBinary = sumolib.checkBinary('netconvert')
+</code></pre>
+<p><code>sumolib.call(executable, args)</code> builds command-line flags from a parsed <code>sumolib.options.ArgumentParser</code> namespace and runs the executable, while <code>sumolib.saveConfiguration(executable, configoptions, filename)</code> writes the active options to a SUMO configuration file.</p>
 <h1 id="loading_a_network_file">loading a network file<a class="headerlink" href="#loading_a_network_file" title="Permanent link">#</a></h1>
 <pre><code class="language-python"># import the library
 import sumolib
 # parse the net
 net = sumolib.net.readNet('myNet.net.xml')
 </code></pre>
-<p>The following named arguments may be given to the <code>readNet</code> function (i.e. <code>readNet('myNet.net.xml', withInternal=True)</code>):</p>
+<p><code>readNet</code> transparently supports plain <code>.net.xml</code> and gzipped <code>.net.xml.gz</code> files. The following named arguments may be given to <code>readNet</code> (for example <code>readNet('myNet.net.xml', withInternal=True)</code>):</p>
 <ul>
-<li>withPrograms (bool): import all traffic light programs (default False)</li>
-<li>withLatestPrograms (bool) : import only the last program for each traffic light. This is the program that would be active in sumo by default. (default False)</li>
-<li>withConnections (bool) : import all connections (default True)</li>
-<li>withFoes (bool) : import right-of-way information (default True)</li>
-<li>withInternal (bool) : import internal edges and lanes (default False)</li>
-<li>withPedestrianConnections (bool) : import connections between sidewalks, crossings (default False)</li>
+<li><code>withPrograms</code> (bool): import all traffic light programs (default <code>False</code>)</li>
+<li><code>withLatestPrograms</code> (bool): import only the last program for each traffic light, which is active in sumo by default (default <code>False</code>)</li>
+<li><code>withConnections</code> (bool): import all connections (default <code>True</code>)</li>
+<li><code>withFoes</code> (bool): import right-of-way information (default <code>True</code>)</li>
+<li><code>withInternal</code> (bool): import internal edges and lanes (default <code>False</code>)</li>
+<li><code>withPedestrianConnections</code> (bool): import connections between sidewalks and crossings (default <code>False</code>; implies <code>withInternal=True</code>)</li>
+<li><code>withMacroConnectors</code> (bool): import mesoscopic/macro connector edges (default <code>False</code>)</li>
+<li><code>lxml</code> (bool): use <code>lxml.etree.iterparse</code> when installed for faster parsing, or set to <code>False</code> to force <code>xml.sax</code> (default <code>True</code>)</li>
+<li><code>maxcache</code> (int): LRU cache size for optimal path routing queries, or <code>0</code> to disable caching (default <code>1000</code>)</li>
 </ul>
-<h1 id="usage_examples">usage examples<a class="headerlink" href="#usage_examples" title="Permanent link">#</a></h1>
+<h1 id="network_queries_routing_and_geometry_sumolibnet">Network queries, routing, and geometry (<code>sumolib.net</code>)<a class="headerlink" href="#network_queries_routing_and_geometry_sumolibnet" title="Permanent link">#</a></h1>
+<p>A parsed <a href="https://sumo.dlr.de/pydoc/sumolib/net.html#Net"><code>Net</code></a> provides access to <a href="https://sumo.dlr.de/pydoc/sumolib/net/node.html#Node"><code>Node</code></a>, <a href="https://sumo.dlr.de/pydoc/sumolib/net/edge.html#Edge"><code>Edge</code></a>, <a href="https://sumo.dlr.de/pydoc/sumolib/net/lane.html#Lane"><code>Lane</code></a>, <a href="https://sumo.dlr.de/pydoc/sumolib/net/connection.html#Connection"><code>Connection</code></a>, <a href="https://sumo.dlr.de/pydoc/sumolib/net/roundabout.html#Roundabout"><code>Roundabout</code></a>, and <a href="https://sumo.dlr.de/pydoc/sumolib/net.html#TLS"><code>TLS</code></a> objects:</p>
+<ul>
+<li><strong>Nodes (<code>net.getNodes()</code>, <code>net.getNode(id)</code>, <code>net.hasNode(id)</code>)</strong>: query <code>getCoord()</code>, <code>getCoord3D()</code>, <code>getShape()</code>, <code>getType()</code>, <code>getIncoming()</code>, <code>getOutgoing()</code>, <code>getConnections()</code>, <code>getNeighboringNodes()</code>, <code>getTLSID()</code>, <code>forbids()</code>, and <code>getParams()</code>.</li>
+<li><strong>Edges (<code>net.getEdges(withInternal=True)</code>, <code>net.getEdge(id)</code>, <code>net.hasEdge(id)</code>)</strong>: query <code>getFromNode()</code>, <code>getToNode()</code>, <code>getLanes()</code>, <code>getLane(idx)</code>, <code>getLaneNumber()</code>, <code>getLength()</code>, <code>getSpeed()</code>, <code>getPriority()</code>, <code>getType()</code>, <code>getRoutingType()</code>, <code>getShape(includeJunctions=False)</code>, <code>getBoundingBox()</code>, <code>getIncoming()</code>, <code>getOutgoing()</code>, <code>getAllowedIncoming(vClass)</code>, <code>getAllowedOutgoing(vClass)</code>, <code>getConnections(toEdge)</code>, <code>allows(vClass)</code>, <code>getPermissions()</code>, <code>is_fringe()</code>, <code>isSpecial()</code>, <code>getBidi()</code>, and <code>getParams()</code>.</li>
+<li><strong>Lanes (<code>net.getLane(laneID)</code>)</strong>: query <code>getEdge()</code>, <code>getIndex()</code>, <code>getLength()</code>, <code>getSpeed()</code>, <code>getWidth()</code>, <code>getShape(includeJunctions=False)</code>, <code>getShape3D()</code>, <code>getClosestLanePosAndDist(point)</code>, <code>getOutgoing()</code>, <code>getOutgoingLanes()</code>, <code>getIncoming()</code>, <code>allows(vClass)</code>, <code>getPermissions()</code>, <code>getNeigh()</code>, and <code>isAccelerationLane()</code>.</li>
+<li><strong>Network bounds and lookups</strong>: <code>net.getBBoxXY()</code>, <code>net.getBBoxDiameter()</code>, <code>net.getBoundary()</code>, <code>net.getRoundabouts()</code>, <code>net.getEdgesByOrigID(origID)</code>, and <code>net.getUpstreamEdges(edge, distance, stopOnTLS, stopOnTurnaround)</code>.</li>
+</ul>
 <h2 id="import_a_network_and_retrieve_nodes_and_edges">import a network and retrieve nodes and edges<a class="headerlink" href="#import_a_network_and_retrieve_nodes_and_edges" title="Permanent link">#</a></h2>
 <pre><code class="language-python"># import the library
 import sumolib
@@ -283,18 +405,6 @@ print(net.getNode('myNodeID').getCoord())
 # retrieve the successor node ID of an edge
 nextNodeID = net.getEdge('myEdgeID').getToNode().getID()
 </code></pre>
-<h2 id="compute_the_average_edge_speed_in_a_plain_xml_edge_file">compute the average edge speed in a <em>plain xml</em> edge file<a class="headerlink" href="#compute_the_average_edge_speed_in_a_plain_xml_edge_file" title="Permanent link">#</a></h2>
-<pre><code class="language-python">speedSum = 0.0
-edgeCount = 0
-for edge in sumolib.xml.parse('myNet.edg.xml', ['edge']):
-    speedSum += float(edge.speed)
-    edgeCount += 1
-avgSpeed = speedSum / edgeCount
-</code></pre>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>This is just a processing example. To compute average travel speeds in a network, process <a href="../Simulation/Output/Lane-_or_Edge-based_Traffic_Measures.html">edgeData</a>, <a href="../Simulation/Output/TripInfo.html">tripinfos</a> or <a href="../Simulation/Output/Summary.html">summary-output</a> instead.</p>
-</div>
 <h2 id="compute_the_length_of_the_selected_edges">compute the length of the selected edges<a class="headerlink" href="#compute_the_length_of_the_selected_edges" title="Permanent link">#</a></h2>
 <pre><code class="language-python">net.loadSelection('selection.txt')
 cumulLength = 0.
@@ -302,19 +412,9 @@ for edge in net.getEdges():
     if edge.isSelected():
         cumulLength += edge.getLength()
 </code></pre>
-<h2 id="compute_the_median_speed_using_the_statistics_module">compute the median speed using the <a href="https://sumo.dlr.de/pydoc/sumolib/statistics.html#Statistics">Statistics</a> module<a class="headerlink" href="#compute_the_median_speed_using_the_statistics_module" title="Permanent link">#</a></h2>
-<pre><code class="language-python">edgeStats = sumolib.statistics.Statistics(&quot;edge speeds&quot;)
-for edge in sumolib.xml.parse('myNet.edg.xml', ['edge']):
-    edgeStats.add(float(edge.speed))
-avgSpeed = edgeStats.median()
-</code></pre>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Attribute <em>speed</em> is optional in user-generated <em>.edg.xml</em> files but will always be included if that file was written by <a href="../netconvert.html">netconvert</a> or <a href="../Netedit/index.html">netedit</a>.</p>
-</div>
 <h2 id="locate_nearby_edges_based_on_the_geo-coordinate">locate nearby edges based on the geo-coordinate<a class="headerlink" href="#locate_nearby_edges_based_on_the_geo-coordinate" title="Permanent link">#</a></h2>
 <p>This requires the module <a href="https://github.com/pyproj4/pyproj">pyproj</a> to be installed.
-For larger networks <a href="https://pypi.org/project/Rtree/">rtree</a> is also strongly recommended.</p>
+For larger networks <a href="https://pypi.org/project/Rtree/">rtree</a> is also strongly recommended (without <code>rtree</code>, <code>getNeighboringEdges</code> and <code>getNeighboringLanes</code> emit a warning and fall back to a linear scan).</p>
 <pre><code class="language-python">net = sumolib.net.readNet('myNet.net.xml')
 radius = 0.1
 x, y = net.convertLonLat2XY(lon, lat)
@@ -339,10 +439,86 @@ network with a geo-projection). The radius remains in meters:</p>
 </code></pre>
 <p>Matching uses the actual lane shapes without extending them to junction
 centers. To include internal lanes, load the network with <code>withInternal=True</code>.</p>
+<h2 id="coordinate_transformations">coordinate transformations<a class="headerlink" href="#coordinate_transformations" title="Permanent link">#</a></h2>
+<pre><code class="language-python">net = sumolib.net.readNet('myNet.net.xml')
+
+# network coordinates (lower left network corner is at x=0, y=0)
+x, y = net.convertLonLat2XY(lon, lat)
+lon, lat = net.convertXY2LonLat(x, y)
+
+# raw UTM coordinates
+x, y = net.convertLonLat2XY(lon, lat, True)
+lon, lat = net.convertXY2LonLat(x, y, True)
+
+# lane/offset coordinates
+# from lane position to network coordinates
+x, y = sumolib.geomhelper.positionAtShapeOffset(net.getLane(laneID).getShape(), lanePos)
+# from network coordinates to lane position
+result = net.getNearestLane(x, y, radius)
+if result is not None:
+    lane, lanePos, dist = result
+</code></pre>
+<p>You can check whether a network defines a geo-projection with <code>net.hasGeoProj()</code> and retrieve its offset with <code>net.getLocationOffset()</code>.
+See also <a href="../TraCI/Interfacing_TraCI_from_Python.html#coordinate_transformations">TraCI/Interfacing_TraCI_from_Python#coordinate_transformations</a> and <a href="../Geo-Coordinates.html">Geo-Coordinates</a>.</p>
+<h2 id="shortest_paths_fastest_paths_and_reachability">shortest paths, fastest paths, and reachability<a class="headerlink" href="#shortest_paths_fastest_paths_and_reachability" title="Permanent link">#</a></h2>
+<p><code>Net</code> includes Dijkstra-based routing over network edges respecting connections, vehicle class permissions (<code>vClass</code>), internal edge lengths/costs, turnarounds (<code>reversalPenalty</code>), and optional <code>routingType</code> cost factors (<code>preferences</code>):</p>
+<pre><code class="language-python">fromEdge = net.getEdge('edgeA')
+toEdge = net.getEdge('edgeB')
+
+# shortest path by distance (meters)
+path, length = net.getShortestPath(fromEdge, toEdge, vClass='passenger')
+
+# fastest path by free-flow travel time (seconds)
+path, travelTime = net.getFastestPath(fromEdge, toEdge, vClass='passenger')
+
+# all edges reachable from fromEdge for a vehicle class
+reachable = net.getReachable(fromEdge, vclass='passenger')
+</code></pre>
+<p>Both <code>getShortestPath</code> and <code>getFastestPath</code> delegate to <code>net.getOptimalPath(...)</code> and return <code>(None, cost)</code> when no valid path exists within <code>maxCost</code>. Set <code>withInternal=True</code> to include internal junction edges in the returned tuple.</p>
+<h2 id="inspecting_and_modifying_traffic_lights">inspecting and modifying traffic lights<a class="headerlink" href="#inspecting_and_modifying_traffic_lights" title="Permanent link">#</a></h2>
+<p>Load a network with <code>withPrograms=True</code> or <code>withLatestPrograms=True</code> to access <a href="https://sumo.dlr.de/pydoc/sumolib/net.html#TLS"><code>TLS</code></a>, <a href="https://sumo.dlr.de/pydoc/sumolib/net.html#TLSProgram"><code>TLSProgram</code></a>, and <a href="https://sumo.dlr.de/pydoc/sumolib/net.html#Phase"><code>Phase</code></a> objects:</p>
+<pre><code class="language-python">net = sumolib.net.readNet('myNet.net.xml', withPrograms=True)
+for tls in net.getTrafficLights():
+    print(tls.getID(), tls.getLinks())
+    for progID, prog in tls.getPrograms().items():
+        for phase in prog.getPhases():
+            print(progID, phase.duration, phase.state, phase.name)
+</code></pre>
+<p>Each <code>TLS</code> object also exposes <code>getConnections()</code>, <code>getEdges()</code>, <code>addProgram()</code>, <code>removePrograms()</code>, and <code>toXML()</code> to serialize updated <code>&lt;tlLogic&gt;</code> definitions (see <a href="../Simulation/Traffic_Lights.html#accessing_indices_programmatically">Simulation/Traffic_Lights</a>).</p>
+<h1 id="parsing_manipulating_and_writing_xml_sumolibxml">Parsing, manipulating, and writing XML (<code>sumolib.xml</code>)<a class="headerlink" href="#parsing_manipulating_and_writing_xml_sumolibxml" title="Permanent link">#</a></h1>
+<p><code>sumolib.xml</code> provides two families of streaming XML readers, both supporting plain <code>.xml</code> and gzipped <code>.xml.gz</code> files via <code>openz</code>:</p>
+<ul>
+<li><code>sumolib.xml.parse(xmlfile, element_names=None, ...)</code>: uses <code>ElementTree.iterparse</code> to yield mutable <code>CompoundObject</code> trees for every matching element. Use this when elements span multiple lines, have deep child hierarchies, need XML modification and <code>toXML()</code> output, or have arbitrary attribute order.</li>
+<li><code>sumolib.xml.parse_fast</code>, <code>sumolib.xml.parse_fast_nested</code>, and <code>sumolib.xml.parse_fast_structured</code>: use regular expressions line by line for high throughput on large SUMO outputs such as FCD files. Each target element must appear on its own line and requested attributes must appear in the exact order listed in the call. Pass <code>optional=True</code> to fill missing attributes with <code>None</code>, or pass <code>None</code> for attribute names to infer them from the XSD referenced in <code>noNamespaceSchemaLocation</code>.</li>
+</ul>
+<h2 id="compute_the_average_edge_speed_in_a_plain_xml_edge_file">compute the average edge speed in a <em>plain xml</em> edge file<a class="headerlink" href="#compute_the_average_edge_speed_in_a_plain_xml_edge_file" title="Permanent link">#</a></h2>
+<pre><code class="language-python">speedSum = 0.0
+edgeCount = 0
+for edge in sumolib.xml.parse('myNet.edg.xml', ['edge']):
+    speedSum += float(edge.speed)
+    edgeCount += 1
+avgSpeed = speedSum / edgeCount
+</code></pre>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is just a processing example. To compute average travel speeds in a network, process <a href="../Simulation/Output/Lane-_or_Edge-based_Traffic_Measures.html">edgeData</a>, <a href="../Simulation/Output/TripInfo.html">tripinfos</a> or <a href="../Simulation/Output/Summary.html">summary-output</a> instead.</p>
+</div>
 <h2 id="parse_all_edges_in_a_route_file">parse all edges in a route file<a class="headerlink" href="#parse_all_edges_in_a_route_file" title="Permanent link">#</a></h2>
 <pre><code class="language-python">for route in sumolib.xml.parse_fast(&quot;myRoutes.rou.xml&quot;, 'route', ['edges']):
     edge_ids = route.edges.split()
     # do something with the vector of edge ids
+</code></pre>
+<h2 id="parse_nested_elements_in_large_xml_files">parse nested elements in large XML files<a class="headerlink" href="#parse_nested_elements_in_large_xml_files" title="Permanent link">#</a></h2>
+<p>For large two-level files (such as FCD output), <code>parse_fast_nested</code> yields <code>(parentRecord, childRecord)</code> pairs and <code>parse_fast_structured</code> yields parent objects with child lists:</p>
+<pre><code class="language-python">for timestep, vehicle in sumolib.xml.parse_fast_nested(
+        &quot;fcd.xml&quot;, &quot;timestep&quot;, [&quot;time&quot;], &quot;vehicle&quot;, [&quot;id&quot;, &quot;speed&quot;, &quot;lane&quot;]):
+    print(timestep.time, vehicle.id, vehicle.speed, vehicle.lane)
+
+for timestep in sumolib.xml.parse_fast_structured(
+        &quot;fcd.xml&quot;, &quot;timestep&quot;, [&quot;time&quot;],
+        {&quot;vehicle&quot;: [&quot;id&quot;, &quot;speed&quot;], &quot;person&quot;: [&quot;id&quot;, &quot;edge&quot;]}):
+    for veh in timestep.vehicle:
+        print(timestep.time, veh.id, veh.speed)
 </code></pre>
 <h2 id="parse_vehicles_and_their_route_edges_in_a_route_file">parse vehicles and their route edges in a route file<a class="headerlink" href="#parse_vehicles_and_their_route_edges_in_a_route_file" title="Permanent link">#</a></h2>
 <pre><code class="language-python">for vehicle in sumolib.xml.parse(&quot;myRoutes.rou.xml&quot;, &quot;vehicle&quot;):
@@ -363,27 +539,6 @@ for vehicle in sumolib.xml.parse(&quot;myRoutes.rou.xml&quot;, &quot;vehicle&quo
     for edge in interval.edge:
         # do something with the edge attributes i.e. edge.entered
 </code></pre>
-<h2 id="coordinate_transformations">coordinate transformations<a class="headerlink" href="#coordinate_transformations" title="Permanent link">#</a></h2>
-<pre><code class="language-python">net = sumolib.net.readNet('myNet.net.xml')
-
-# network coordinates (lower left network corner is at x=0, y=0)
-x, y = net.convertLonLat2XY(lon, lat)
-lon, lat = net.convertXY2LonLat(x, y)
-
-# raw UTM coordinates
-x, y = net.convertLonLat2XY(lon, lat, True)
-lon, lat = net.convertXY2LonLat(x, y, True)
-
-# lane/offset coordinates
-# from lane position to network coordinates
-x,y = sumolib.geomhelper.positionAtShapeOffset(net.getLane(laneID).getShape(), lanePos)
-# from network coordinates to lane position
-result = net.getNearestLane(x, y, radius)
-if result is not None:
-    lane, lanePos, dist = result
-</code></pre>
-<p>see also
-<a href="../TraCI/Interfacing_TraCI_from_Python.html#coordinate_transformations">TraCI/Interfacing_TraCI_from_Python#coordinate_transformations</a></p>
 <h2 id="manipulating_and_writing_xml">Manipulating and writing xml<a class="headerlink" href="#manipulating_and_writing_xml" title="Permanent link">#</a></h2>
 <pre><code class="language-python">with open(&quot;patched.nod.xml&quot;, 'w') as outf:
     # setting attrs is optional, it results in a cleaner patch file
@@ -396,9 +551,91 @@ if result is not None:
         node.y = float(node.y) + random.randint(-20, 20)
     outf.write(nodes.toXML())
 </code></pre>
+<p>Additional helpers in <code>sumolib.xml</code>:</p>
+<ul>
+<li><code>sumolib.xml.create_document(root_element_name, attrs=None, schema=None)</code>: creates a new root <code>CompoundObject</code> with SUMO XSD schema attributes.</li>
+<li><code>sumolib.xml.writeHeader(outf, script=None, root=None, schemaPath=None, rootAttrs="", options=None, includeXMLDeclaration=True)</code> and <code>sumolib.xml.buildHeader(...)</code>: writes standard SUMO XML declarations, generation metadata comments, and optional root opening tags.</li>
+<li><code>sumolib.xml.sum(elements, attrname)</code> and <code>sumolib.xml.average(elements, attrname)</code>: aggregate numeric attributes over parsed elements.</li>
+<li><code>sumolib.xml.contextualRename(xmlTree, prefixes, attribute='id')</code>: consistently renames IDs and all attribute references to those IDs within a parsed XML tree.</li>
+<li><code>sumolib.xml.xsd.XsdStructure(xsdFile)</code>: parses SUMO XSD schemas to inspect element attributes, child elements, and enumeration values.</li>
+</ul>
+<h1 id="routes_and_map_matching_sumolibroute">Routes and map matching (<code>sumolib.route</code>)<a class="headerlink" href="#routes_and_map_matching_sumolibroute" title="Permanent link">#</a></h1>
+<p><code>sumolib.route</code> computes route lengths and maps coordinate traces onto a network:</p>
+<ul>
+<li><code>sumolib.route.getLength(net, edges)</code>: computes total route length from edge objects or edge IDs, including internal edges when the network was loaded with <code>withInternal=True</code>.</li>
+<li><code>sumolib.route.addInternal(net, edges)</code>: expands a sequence of normal edges into edge objects including the shortest internal edges between consecutive edges.</li>
+<li><code>sumolib.route.mapTrace(trace, net, delta, ...)</code>: matches an ordered sequence of 2D <code>(x, y)</code> coordinates onto connected network edges within search radius <code>delta</code>, supporting <code>vClass</code>, <code>fastest</code>, <code>fillGaps</code>, <code>reversalPenalty</code>, and <code>vias</code>.</li>
+</ul>
+<pre><code class="language-python">net = sumolib.net.readNet('myNet.net.xml', withInternal=True)
+routeEdges = sumolib.route.mapTrace([(100.0, 50.0), (150.0, 50.0), (220.0, 50.0)], net, delta=20.0, vClass='passenger')
+fullEdges = sumolib.route.addInternal(net, routeEdges)
+totalLength = sumolib.route.getLength(net, routeEdges)
+</code></pre>
+<h1 id="geometry_helpers_sumolibgeomhelper">Geometry helpers (<code>sumolib.geomhelper</code>)<a class="headerlink" href="#geometry_helpers_sumolibgeomhelper" title="Permanent link">#</a></h1>
+<p><code>sumolib.geomhelper</code> provides 2D vector, polyline, polygon, and angle operations:</p>
+<ul>
+<li><strong>Distances and lengths</strong>: <code>distance(p1, p2)</code>, <code>polyLength(polygon)</code>, <code>addToBoundingBox(coordList, bbox=None)</code>, <code>isWithin(pos, shape)</code>.</li>
+<li><strong>Shape offsets and projections</strong>: <code>polygonOffsetAndDistanceToPoint(point, polygon, perpendicular=False)</code>, <code>polygonOffsetWithMinimumDistanceToPoint(point, polygon, perpendicular=False)</code>, <code>distancePointToPolygon(point, polygon, perpendicular=False)</code>, <code>positionAtShapeOffset(shape, offset)</code>, <code>rotationAtShapeOffset(shape, offset)</code>.</li>
+<li><strong>Polygons and intersections</strong>: <code>move2side(shape, amount)</code>, <code>line2boundary(shape, width)</code>, <code>splitPolygonAtLengths2D(polygon, lengths)</code>, <code>intersectsPolygon(polygon1, polygon2)</code>, <code>intersectsAtLengths2D(polygon1, polygon2)</code>, <code>intersectsLineSegment(...)</code>, <code>isClosedPolygon(polygon)</code>.</li>
+<li><strong>Angles</strong>: <code>angle2D(p1, p2)</code>, <code>angleTo2D(p1, p2)</code>, <code>naviDegree(rad)</code>, <code>fromNaviDegree(degrees)</code>, <code>minAngleDegreeDiff(d1, d2)</code>.</li>
+</ul>
+<h1 id="command-line_options_and_configuration_files_sumoliboptions">Command-line options and configuration files (<code>sumolib.options</code>)<a class="headerlink" href="#command-line_options_and_configuration_files_sumoliboptions" title="Permanent link">#</a></h1>
+<p><code>sumolib.options.ArgumentParser</code> is a drop-in replacement for Python's <code>argparse.ArgumentParser</code> that integrates SUMO-style XML configuration files and option metadata:</p>
+<ul>
+<li>Automatically adds <code>-c</code> / <code>--configuration-file</code>, <code>-C</code> / <code>--save-configuration</code>, and <code>--save-template</code>.</li>
+<li>Supports <code>fix_path=True</code> (resolving relative paths against the configuration file location), <code>category="..."</code> for grouping options in templates and <code>netedit</code> dialogs, and type validators such as <code>ArgumentParser.time</code>, <code>ArgumentParser.net_file</code>, <code>ArgumentParser.route_file</code>, and <code>ArgumentParser.additional_file</code>.</li>
+<li><code>pullOptions(executable, argParser, groups=None, configoptions=None)</code> imports CLI options dynamically from a SUMO binary's <code>--save-template -</code> output.</li>
+<li><code>assign_prefixed_options(args, allowed_programs)</code> extracts options meant for subprograms (such as <code>--duarouter-weights.random-factor 2</code>).</li>
+</ul>
+<pre><code class="language-python">from sumolib.options import ArgumentParser
+
+ap = ArgumentParser(description=&quot;Analyze SUMO route files&quot;)
+ap.add_argument(&quot;-n&quot;, &quot;--net-file&quot;, type=ap.net_file, required=True, category=&quot;input&quot;, help=&quot;Input network file&quot;)
+ap.add_argument(&quot;-b&quot;, &quot;--begin&quot;, type=ap.time, default=0, category=&quot;time&quot;, help=&quot;Start time&quot;)
+options = ap.parse_args()
+</code></pre>
+<h1 id="file_io_time_parsing_and_miscellaneous_utilities_sumolibmiscutils_sumolibfiles_sumolibcolor">File I/O, time parsing, and miscellaneous utilities (<code>sumolib.miscutils</code>, <code>sumolib.files</code>, <code>sumolib.color</code>)<a class="headerlink" href="#file_io_time_parsing_and_miscellaneous_utilities_sumolibmiscutils_sumolibfiles_sumolibcolor" title="Permanent link">#</a></h1>
+<h2 id="sumolibmiscutils"><code>sumolib.miscutils</code><a class="headerlink" href="#sumolibmiscutils" title="Permanent link">#</a></h2>
+<ul>
+<li><code>sumolib.miscutils.openz(fileOrURL, mode="r", ...)</code>: transparently opens plain text or binary files, <code>.gz</code> compressed files, <code>http://</code>/<code>https://</code> URLs, <code>"stdout"</code>, <code>"stderr"</code>, and socket ports (<code>trySocket=True</code>). Also re-exported as <code>sumolib.openz</code>.</li>
+<li><code>parseTime(t, factor=1)</code> and <code>humanReadableTime(seconds)</code>: convert between seconds and SUMO <code>D:HH:MM:SS</code> strings (handling special tokens such as <code>"triggered"</code>).</li>
+<li><code>parseBool(val)</code>: parses SUMO XML boolean strings (<code>"true"</code>, <code>"True"</code>, <code>"1"</code>, <code>"yes"</code>, <code>"on"</code>, <code>"x"</code>).</li>
+<li><code>getFlowNumber(flow)</code>: computes the number of vehicles produced by a <code>&lt;flow&gt;</code> element parsed by <code>sumolib.xml.parse</code>.</li>
+<li><code>getFreeSocketPort()</code> and <code>getSocketStream(port, mode='rb')</code>: allocate an unused TCP port or stream data from a socket (commonly used with TraCI or socket output).</li>
+<li><code>euclidean(a, b)</code>, <code>intIfPossible(val, precision=None)</code>, <code>getBaseName(filename)</code>, <code>flattenPath(filename, sep='_')</code>.</li>
+<li><code>working_dir(dir)</code>, <code>benchmark</code>, <code>benchmark_cumulative</code>, <code>Benchmarker</code>, <code>Colorgen</code>, <code>priorityDictionary</code>.</li>
+</ul>
+<h2 id="sumolibfiles_and_sumolibcolor"><code>sumolib.files</code> and <code>sumolib.color</code><a class="headerlink" href="#sumolibfiles_and_sumolibcolor" title="Permanent link">#</a></h2>
+<ul>
+<li><code>sumolib.files.selection.read(file, lanes2edges=True)</code> and <code>write(fdo, entries)</code>: read and write <code>netedit</code> / <code>sumo-gui</code> selection files.</li>
+<li><code>sumolib.files.additional.write(name, elements)</code>: write an <code>&lt;additional&gt;</code> XML file from objects implementing <code>toXML()</code>.</li>
+<li><code>sumolib.color.RGBAColor(r, g, b, a=None)</code> and <code>sumolib.color.decodeXML(c)</code>: parse named SUMO colors (such as <code>"red"</code>, <code>"invisible"</code>) or <code>"r,g,b[,a]"</code> strings and format them back with <code>.toXML()</code>.</li>
+</ul>
+<h1 id="statistics_and_comparison_sumolibstatistics_sumolibfpdiff">Statistics and comparison (<code>sumolib.statistics</code>, <code>sumolib.fpdiff</code>)<a class="headerlink" href="#statistics_and_comparison_sumolibstatistics_sumolibfpdiff" title="Permanent link">#</a></h1>
+<h2 id="compute_the_median_speed_using_the_statistics_module">compute the median speed using the <a href="https://sumo.dlr.de/pydoc/sumolib/statistics.html#Statistics">Statistics</a> module<a class="headerlink" href="#compute_the_median_speed_using_the_statistics_module" title="Permanent link">#</a></h2>
+<pre><code class="language-python">edgeStats = sumolib.statistics.Statistics(&quot;edge speeds&quot;)
+for edge in sumolib.xml.parse('myNet.edg.xml', ['edge']):
+    edgeStats.add(float(edge.speed))
+avgSpeed = edgeStats.median()
+</code></pre>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Attribute <em>speed</em> is optional in user-generated <em>.edg.xml</em> files but will always be included if that file was written by <a href="../netconvert.html">netconvert</a> or <a href="../Netedit/index.html">netedit</a>.</p>
+</div>
+<p><code>Statistics</code> tracks minimum/maximum values with optional labels, arithmetic mean (<code>avg()</code>), median (<code>median()</code>), quartiles (<code>quartiles()</code>), rank (<code>rank()</code>), standard deviation (<code>meanAndStdDev()</code>, <code>relStdDev()</code>), histograms (<code>histogram=True</code>), and formatted output via <code>toString()</code> or <code>toXML()</code>. <code>sumolib.statistics</code> also provides <code>geh(m, c)</code> for the GEH hourly flow comparison metric.</p>
+<p><code>sumolib.fpdiff</code> provides <code>diff(fromlines, tolines, tolerance, relTolerance=None)</code> and <code>fpfilter(...)</code> for comparing text or XML output files while ignoring floating-point deviations within an absolute or relative tolerance.</p>
+<h1 id="shapes_sensors_vehicle_types_outputs_and_plotting">Shapes, sensors, vehicle types, outputs, and plotting<a class="headerlink" href="#shapes_sensors_vehicle_types_outputs_and_plotting" title="Permanent link">#</a></h1>
+<ul>
+<li><strong>PoIs and Polygons (<code>sumolib.shapes</code>)</strong>: <code>sumolib.shapes.poi.read(filename)</code> and <code>sumolib.shapes.polygon.read(filenames, includeTaz=False)</code> load <code>&lt;poi&gt;</code>, <code>&lt;poly&gt;</code>, and optionally <code>&lt;taz&gt;</code> elements into <code>PoI</code> and <code>Polygon</code> objects with <code>toXML()</code> serialization and bounding boxes.</li>
+<li><strong>Sensors (<code>sumolib.sensors</code>)</strong>: <code>sumolib.sensors.inductive_loop.read(filename)</code> reads <code>&lt;e1Detector&gt;</code> definitions into <code>InductiveLoop</code> objects with <code>toXML()</code>.</li>
+<li><strong>Output readers and converters (<code>sumolib.output</code>)</strong>: <code>sumolib.output.dump.readDump(file, attrsToCollect, edgesToCollect=None)</code> aggregates <code>edgeData</code>/<code>laneData</code> intervals; <code>sumolib.output.inductionloop.readInductLoop(file, toCollect)</code> reads induction loop interval outputs; <code>parse_sax__byID</code> and <code>parse_sax__asList</code> extract flat numeric tables via SAX. Submodule <code>sumolib.output.convert</code> converts parsed FCD trajectories into external formats (<code>phem</code>, <code>omnet</code>, <code>ns2</code>, <code>shawn</code>, <code>gpsdat</code>, <code>kml</code>, <code>gpx</code>, <code>poi</code>, <code>trj</code>, <code>fcdfilter</code>).</li>
+<li><strong>Vehicle type distributions (<code>sumolib.vehicletype</code>)</strong>: <code>CreateVehTypeDistribution</code> and <code>CreateMultiVehTypeDistributions</code> sample vehicle attributes (<code>VehAttribute</code>) from fixed values or <code>normal</code>, <code>lognormal</code>, <code>normalCapped</code>, <code>uniform</code>, and <code>gamma</code> distributions and write <code>&lt;vTypeDistribution&gt;</code> XML files.</li>
+<li><strong>Matplotlib helpers (<code>sumolib.visualization.helpers</code>)</strong>: imported explicitly (<code>import sumolib.visualization.helpers</code>) so <code>sumolib</code> itself stays usable without <code>matplotlib</code>. Provides <code>addPlotOptions</code>, <code>addInteractionOptions</code>, <code>addNetOptions</code>, <code>applyPlotOptions</code>, <code>plotNet</code>, <code>openFigure</code>, <code>closeFigure</code>, and colormap helpers used across SUMO visualization scripts.</li>
+<li><strong>Ordered multiset (<code>sumolib.datastructures</code>)</strong>: <code>OrderedMultiSet</code> provides a multiset that preserves insertion order.</li>
+</ul>
 <h1 id="further_examples">Further Examples<a class="headerlink" href="#further_examples" title="Permanent link">#</a></h1>
 <p>The <em>runner.py</em> files in the test subfolders of <a href="https://github.com/eclipse-sumo/sumo/blob/main/tests/tools/sumolib"><strong><em>&lt;SUMO_HOME&gt;</em></strong>/tests/tools/sumolib</a> provide additional
-examples for sumolib use.</p>
+examples for sumolib use. See also the <a href="../Tutorials/Output_Parsing.html">Output Parsing Tutorial</a> for a complete walkthrough using <code>sumolib.xml</code> and <code>sumolib.statistics</code>.</p>
                 </main>
           </div>
           <button onclick="goTopFunction()" id="goToTop" title="Go to top"><i class="fa-solid fa-arrow-up"></i></button>
@@ -406,7 +643,7 @@ examples for sumolib use.</p>
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 01 December 2026</i></small>
+            <br><small><i>This page was last edited on: 02 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>
