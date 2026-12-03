@@ -5,6 +5,19 @@
     <link>https://sumo.dlr.de</link>
     <description>News feed of Eclipse SUMO</description>
     <item>
+      <link>https://bsky.app/profile/eclipse-sumo.bsky.social/post/3n3rkew27ze2u</link>
+      <description> Dear friends and users,
+we are happy to announce the release of SUMO version 1.29.0.
+The download links are at https://sumo.dlr.de/Download.
+If you cite the new release in your publications, please use the DOI
+10.5281/zenodo.24760539 (https://doi.org/10.5281/zenodo.24760539)
+https://sumo.dlr.de/Download
+
+This release was aided by a large number of external contributions and brings improvements in execution speed along with enhancements to the railway simulation tool chain. We also managed to find and fix plenty of bugs.
+</description>
+      <pubDate>Thu, 03 Dec 2026 16:26:00 +0000</pubDate>
+    </item>
+    <item>
       <link>https://bsky.app/profile/eclipse-sumo.bsky.social/post/3n2qnojalhx2k</link>
       <description>Save the date! We're excited to announce that the SUMO Conference 2027 will take place on June 07-09.
 
