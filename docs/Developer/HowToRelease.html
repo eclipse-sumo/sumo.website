@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 02 December 2026
+Last edit: 03 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -365,7 +365,8 @@ following things need to be in the S:\daily directory:</p>
 <ul>
 <li>make a new folder in S:\Releases</li>
 <li>make new sumo.dlr.de-release<ul>
-<li>copy the folder from S:\Releases to the releases dir <code>scp -r /s/Releases/1.29.0 delphi@ts-sim-front-ba.intra.dlr.de:docs/releases</code></li>
+<li>sign and add add hashes: <code>tools/build_config/generate_hashes_sign.sh /s/Releases/1.29.0/*</code></li>
+<li>copy the folder from S:\Releases to the releases dir <code>scp -r /s/Releases/1.29.0 f_simoa@sim-front.ts.intra.dlr.de:/srv/www/html/releases</code></li>
 </ul>
 </li>
 <li>update the eclipse.dev/sumo website<ul>
@@ -415,6 +416,7 @@ following things need to be in the S:\daily directory:</p>
   <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#115;&#117;&#109;&#111;&#45;&#97;&#110;&#110;&#111;&#117;&#110;&#99;&#101;&#64;&#101;&#99;&#108;&#105;&#112;&#115;&#101;&#46;&#111;&#114;&#103;">&#115;&#117;&#109;&#111;&#45;&#97;&#110;&#110;&#111;&#117;&#110;&#99;&#101;&#64;&#101;&#99;&#108;&#105;&#112;&#115;&#101;&#46;&#111;&#114;&#103;</a></li>
 <li>submit news about the release on the Eclipse Newsroom <a href="https://newsroom.eclipse.org/node/add/news">https://newsroom.eclipse.org/node/add/news</a></li>
 <li>tweet about it, post on Facebook and Instagram stories</li>
+<li>update the <a href="https://github.com/eclipse-sumo/sumo.website/blob/source/static/feed/news.xml">news feed</a></li>
 </ul>
 </li>
 <li>close <a href="https://github.com/eclipse-sumo/sumo/milestones">the milestone</a>
@@ -443,7 +445,7 @@ following things need to be in the S:\daily directory:</p>
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 02 December 2026</i></small>
+            <br><small><i>This page was last edited on: 03 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>
