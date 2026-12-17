@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 03 December 2026
+Last edit: 17 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -183,6 +183,7 @@ Last edit: 03 December 2026
                 </li>
             <li class="nav-item main"><a href="#additional_tools">Additional Tools</a></li>
             <li class="nav-item main"><a href="#via_docker">via Docker</a></li>
+            <li class="nav-item main"><a href="#using_pip">using pip</a></li>
         </ul>
     </div>
 
@@ -262,8 +263,15 @@ sudo apt-get update
 <p>and then again</p>
 <pre><code>sudo apt-get install sumo sumo-tools sumo-doc
 </code></pre>
+<p>The Debian and Ubuntu packages install SUMO's shared files under <code>/usr/share/sumo</code>. This directory contains the <code>data</code> directory
+with the XML schemas and the <code>tools</code> directory from the <code>sumo-tools</code> package, etc. This is the directory <code>SUMO_HOME</code> should point to
+which is ensured by a profile script for new login shells which is part of the package. If you do not want to start a new shell
+or this profile script is for some reason not executed you should consider adding</p>
+<pre><code class="language-sh">export SUMO_HOME=/usr/share/sumo
+</code></pre>
+<p>to your profile / bashrc.</p>
 <p>Precompiled binaries for different distributions like openSUSE and
-Fedora can be found at these <a href="https://download.opensuse.org/repositories/home:/behrisch/">repositories for binary Linux versions</a>.
+Fedora can be found at these <a href="https://download.opensuse.org/repositories/science:/dlr/">repositories for binary Linux versions</a>.
 These repositories contain nightly builds as well. In the case your
 system is not listed here or you need to modify the sources, <a href="Linux_Build.html">you have to build SUMO from sources</a>.</p>
 <p>SUMO's precompiled binary is also available as a Flatpak and is hosted on <a href="https://flathub.org/apps/details/org.eclipse.sumo">Flathub</a>. Any system that supports Flatpak should be able to run SUMO this way. Install Flatpak and add the Flathub repository as <a href="https://flatpak.org/setup/">directed here</a>.</p>
@@ -354,6 +362,8 @@ If you want to use JuPedSim as a pedestrian model you also need to <code>pip ins
 Docker is a popular tool to solve this issue.
 SUMO provides <a href="https://github.com/eclipse-sumo/sumo/blob/main/build_config/docker">Dockerfiles</a> and <a href="https://github.com/eclipse-sumo/sumo/pkgs/container/sumo/versions">prebuilt Docker images</a> to use.
 For more details check out <a href="../Developer/Docker.html">the documentation on dockerized SUMO</a> or <a href="../Tutorials/Containerized_SUMO.html">the tutorial on dockerized SUMO</a>.</p>
+<h1 id="using_pip">using pip<a class="headerlink" href="#using_pip" title="Permanent link">#</a></h1>
+<p>see the <a href="../Downloads.html#python_packages__virtual_environments">Download information</a>.</p>
                 </main>
           </div>
           <button onclick="goTopFunction()" id="goToTop" title="Go to top"><i class="fa-solid fa-arrow-up"></i></button>
@@ -361,7 +371,7 @@ For more details check out <a href="../Developer/Docker.html">the documentation 
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 03 December 2026</i></small>
+            <br><small><i>This page was last edited on: 17 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

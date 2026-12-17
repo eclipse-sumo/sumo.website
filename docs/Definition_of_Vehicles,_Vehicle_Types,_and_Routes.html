@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 03 December 2026
+Last edit: 17 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -841,7 +841,7 @@ inserted at the end of the lane instead. When departSpeed="max" is set, vehicle 
 <h3 id="departspeed">departSpeed<a class="headerlink" href="#departspeed" title="Permanent link">#</a></h3>
 <p>Determines the speed of the vehicle at insertion, where maxDepartSpeed = MIN(speedLimit * speedFactor, vType_desiredMaxSpeed * speedFactor, vType_maxSpeed);</p>
 <ul>
-<li><code>≥0</code>: The vehicle is tried to be inserted using the given speed. If that speed is unsafe, departure is delayed.</li>
+<li><code>≥0</code>: The vehicle is tried to be inserted using the given speed. If that speed is unsafe, departure is delayed. Setting option <strong>--lower-departspeed</strong> allows lowering numerical values when they clash with unavoidable conditions such as upcoming stops, speed limits, or minor links.</li>
 <li>"<code>random</code>": A random speed between 0 and maxDepartSpeed is used, the speed may be adapted to accommodate a leader or intersection ensure a safe distance to the leader vehicle.</li>
 <li>"<code>max</code>": The maxDeparSpeed is used when possible, the speed may be lowered to accommodate a leader vehicle or intersections.</li>
 <li>"<code>desired</code>": The maxDepartSpeed is used. If that speed is unsafe, departure is delayed.</li>
@@ -1015,7 +1015,7 @@ parameters are described in the following.</p>
 <tr>
 <td>sigma</td>
 <td>float</td>
-<td>0.5</td>
+<td>0.5 (0 for Rail)</td>
 <td><a href="#car-following_models">Car-following model</a> parameter, see below</td>
 </tr>
 <tr>
@@ -1822,10 +1822,10 @@ lists which parameter are used by which model(s). <a href="Car-Following-Models/
 </tr>
 <tr>
 <td>sigma</td>
-<td>0.5</td>
+<td>0.5 (0 for Rail)</td>
 <td>[0,1]</td>
 <td>The driver imperfection (0 denotes perfect driving)</td>
-<td>Krauss, SKOrig, PWagner2009</td>
+<td>Krauss, SKOrig, PWagner2009, Rail</td>
 </tr>
 <tr>
 <td>sigmaStep</td>
@@ -2944,6 +2944,20 @@ head to lane <code>end_1</code> and pass that point at 13.89 m/s before terminat
 <td>List of necessary conditions for ending a stop (<a href="#triggered_stops">see below</a>)</td>
 </tr>
 <tr>
+<td>boardingClasses</td>
+<td>string</td>
+<td>list of <a href="Simulation/VehiclePermissions.html">vehicle classes</a> or <code>all</code></td>
+<td><code>all</code></td>
+<td>person classes allowed to board at the stop. An empty list prevents boarding.</td>
+</tr>
+<tr>
+<td>unboardingClasses</td>
+<td>string</td>
+<td>list of <a href="Simulation/VehiclePermissions.html">vehicle classes</a> or <code>all</code></td>
+<td><code>all</code></td>
+<td>person classes allowed to leave at the stop. An empty list prevents alighting.</td>
+</tr>
+<tr>
 <td>expected</td>
 <td>string</td>
 <td>list of person IDs</td>
@@ -3207,7 +3221,7 @@ defining them for the vehicle or the vehicle type in the following way:</p>
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 03 December 2026</i></small>
+            <br><small><i>This page was last edited on: 17 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

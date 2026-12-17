@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 03 December 2026
+Last edit: 17 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -238,6 +238,9 @@ Last edit: 03 December 2026
                 </li>
                 <li class="nav-item" style="text-indent: 5px;">
                     <a href="#setting_rerouter_probabilities" class="nav-link">• Setting Rerouter Probabilities</a>
+                </li>
+                <li class="nav-item" style="text-indent: 5px;">
+                    <a href="#inspecting_vehicle_stops" class="nav-link">• Inspecting Vehicle Stops</a>
                 </li>
                 <li class="nav-item" style="text-indent: 5px;">
                     <a href="#starting_and_stopping_vehicles" class="nav-link">• Starting and Stopping Vehicles</a>
@@ -970,6 +973,8 @@ or edges can be reopened for traffic by selecting <em>Reopen lane</em> or
 This slider allows setting the speedFactor to values between 0 and 2.</p>
 <h2 id="setting_rerouter_probabilities">Setting Rerouter Probabilities<a class="headerlink" href="#setting_rerouter_probabilities" title="Permanent link">#</a></h2>
 <p>When loading <a href="Simulation/Rerouter.html#assigning_a_new_route">Rerouters with routeProbReroute definitions</a>, directional arrows will be shown where the available routes diverge. Shift-Clicking on the rerouter icon or the directional arrows will set 100% probability to one of the available routes. Clicking repeatedly will cycle through the routes and again set 100% to a route.</p>
+<h2 id="inspecting_vehicle_stops">Inspecting Vehicle Stops<a class="headerlink" href="#inspecting_vehicle_stops" title="Permanent link">#</a></h2>
+<p>Choose <strong>Show Stops</strong> from the vehicle context menu to inspect its recorded and planned stops. The table lists one stop per row and shows the stop status, attributes, and custom parameters as they were when you opened the table.</p>
 <h2 id="starting_and_stopping_vehicles">Starting and Stopping Vehicles<a class="headerlink" href="#starting_and_stopping_vehicles" title="Permanent link">#</a></h2>
 <p>From the vehicle context menu, the current vehicle can be made to stop (at the earliest possible location with maximum deceleration). If the vehicle is currently stopped it can also be made to abort the current stop.</p>
 <h2 id="removing_vehicles">Removing Vehicles<a class="headerlink" href="#removing_vehicles" title="Permanent link">#</a></h2>
@@ -1394,6 +1399,16 @@ value/range<ul>
 <td>by angle</td>
 <td>-</td>
 <td>Color by heading angle of the vehicle</td>
+</tr>
+<tr>
+<td>by time since departure</td>
+<td>s</td>
+<td>Elapsed simulation time since the vehicle departed</td>
+</tr>
+<tr>
+<td>by distance travelled</td>
+<td>m</td>
+<td>Distance travelled since departure, as reported by the vehicle odometer</td>
 </tr>
 </tbody>
 </table>
@@ -2234,7 +2249,7 @@ highlighted.</p>
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 03 December 2026</i></small>
+            <br><small><i>This page was last edited on: 17 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

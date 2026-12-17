@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 03 December 2026
+Last edit: 17 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -170,6 +170,15 @@ Last edit: 03 December 2026
         <ul class="nav flex-column bs-sidenav">
             <p style="margin-top:5px; color:#777777;" class="text-center">Contents</p>
             <li class="nav-item main"><a href="#taz_elements">TAZ elements</a></li>
+                <li class="nav-item" style="text-indent: 5px;">
+                    <a href="#creating_a_zone" class="nav-link">• Creating a zone</a>
+                </li>
+                <li class="nav-item" style="text-indent: 5px;">
+                    <a href="#editing_edges_and_weights" class="nav-link">• Editing edges and weights</a>
+                </li>
+                <li class="nav-item" style="text-indent: 5px;">
+                    <a href="#saving_zones" class="nav-link">• Saving zones</a>
+                </li>
         </ul>
     </div>
 
@@ -207,10 +216,24 @@ Last edit: 03 December 2026
                   
 
 <h1 id="taz_elements">TAZ elements<a class="headerlink" href="#taz_elements" title="Permanent link">#</a></h1>
-<div class="admonition missing">
-<p class="admonition-title">Missing</p>
-<p>TAZ elements aren't implemented yet</p>
-</div>
+<p>A <a href="../Demand/Importing_O/D_Matrices.html#describing_the_taz">traffic analysis zone (TAZ)</a> groups edges that can serve as trip origins and destinations. Each member edge has a source weight for departures and a sink weight for arrivals. The polygon shows the zone on the map.</p>
+<h2 id="creating_a_zone">Creating a zone<a class="headerlink" href="#creating_a_zone" title="Permanent link">#</a></h2>
+<ol>
+<li>Select <strong>Network</strong> supermode (<kbd>F2</kbd>) and <strong>TAZ</strong> mode <img alt="" src="../images/icon_modetaz.png" /> (<kbd>Z</kbd>).</li>
+<li>Leave <strong>edges within</strong> enabled to add the edges inside the polygon as sources and sinks. Clear it to start with an empty zone.</li>
+<li>Click <strong>Start drawing</strong> or press <kbd>Enter</kbd>. Click at least three points on the map to mark the vertices. Hold <kbd>Shift</kbd> and click to remove the last vertex.</li>
+<li>Click <strong>Stop drawing</strong> or press <kbd>Enter</kbd> again to finish. netedit closes the polygon. Click <strong>Abort drawing</strong> or press <kbd>Esc</kbd> to discard an unfinished zone.</li>
+</ol>
+<h2 id="editing_edges_and_weights">Editing edges and weights<a class="headerlink" href="#editing_edges_and_weights" title="Permanent link">#</a></h2>
+<p>Click a zone in <strong>TAZ</strong> mode to edit its edges. The <strong>Membership</strong> control changes what happens when you click an edge.</p>
+<ul>
+<li><strong>Toggle</strong> adds or removes the clicked edge. Set <strong>New source</strong> and <strong>New sink</strong> before adding an edge to give it custom weights.</li>
+<li><strong>Keep</strong> selects an existing member edge for editing. Hold <kbd>Shift</kbd> and drag with the left mouse button to select multiple edges. Enter <strong>Source</strong> and <strong>Sink</strong> weights in <strong>Selection Statistics</strong>.</li>
+</ul>
+<p>Click <strong>Confirm changes</strong> to apply the edits or <strong>Cancel changes</strong> to discard them. Use <a href="editModesCommon.html#inspect">Inspect mode</a> to edit zone attributes such as its name and color.</p>
+<h2 id="saving_zones">Saving zones<a class="headerlink" href="#saving_zones" title="Permanent link">#</a></h2>
+<p>Choose <strong>File → Additionals and Shapes → Save Additionals</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>) to write the zones and their sources and sinks to an additional file. Use <strong>Load Additionals...</strong> in the same submenu to open an existing file.</p>
+<p>Use <a href="editModesData.html#taz_relation_mode">TAZ relation mode</a> in <strong>Data</strong> supermode to work with data for trips between zones.</p>
                 </main>
           </div>
           <button onclick="goTopFunction()" id="goToTop" title="Go to top"><i class="fa-solid fa-arrow-up"></i></button>
@@ -218,7 +241,7 @@ Last edit: 03 December 2026
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 03 December 2026</i></small>
+            <br><small><i>This page was last edited on: 17 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 03 December 2026
+Last edit: 17 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -256,6 +256,7 @@ be repaired with the <strong>--repair</strong> option. When this option is enabl
 repair some warnings and errors occurs, these are written in a new output file
 "invalid_osm_routes.txt".</p>
 <p>If the option <strong>--write-terminals</strong> is set, then each vehicle will also record <code>&lt;param&gt;</code> elements that describe the terminal stop names and terminal depart/arrival times. This may be useful if the GTFS data has a scope that is larger than the loaded network.</p>
+<p>When a GTFS archive includes <code>vehicle_category_id</code> values in <code>routes.txt</code>, <code>trips.txt</code>, or <code>stop_times.txt</code>, <code>gtfs2pt.py</code> assigns a dedicated <code>&lt;vType&gt;</code> identifier to each categorized vehicle. When the optional <code>vehicle_categories.txt</code> and <code>vehicle_couplings.txt</code> extension files are present, <code>gtfs2pt.py</code> also populates <code>personCapacity</code> and <code>gtfs.vehicle_category_name</code> parameters in the generated <code>--vtype-output</code> file to support category-specific passenger capacities and train dynamics.</p>
 <h2 id="known_stop_locations">known stop locations<a class="headerlink" href="#known_stop_locations" title="Permanent link">#</a></h2>
 <p>Running time and mapping quality depends on testing the right candidate edges for placing stops and building up the route.
 If some or all stops are known (i.e. from importing an OSM network with netconvert option <strong>--ptstop-output</strong> then these stops can be used as candidate locations by setting option <strong>--stops</strong> 
@@ -280,7 +281,7 @@ from GTFS and OSM. It is used by the script gtfs2pt.py when the <strong>--osm-ro
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 03 December 2026</i></small>
+            <br><small><i>This page was last edited on: 17 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

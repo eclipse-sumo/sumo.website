@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 03 December 2026
+Last edit: 17 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -1601,8 +1601,15 @@ Under windows these settings must be configured using <code>regedit</code> i.e. 
   ensure that the correct version of the application is called from
   the command line (see
   <a href="Basics/Basic_Computer_Skills.html#configuring_path_settings">Basics/Basic_Computer_Skills#Configuring_Path_Settings</a>).
-  Confirm that the values are update correctly by calling <code>echo %SUMO_HOME%</code> (Linux: <code>echo $SUMO_HOME</code>)
+  Confirm that <code>SUMO_HOME</code> points to the intended installation by calling <code>echo %SUMO_HOME%</code> (Linux: <code>echo $SUMO_HOME</code>)
   from a command line that you wish to use for calling applications and traci scripts.</p>
+<p>If Windows still runs an older version after an upgrade, open Command Prompt
+  and run <code>where sumo</code> and <code>where sumo-gui</code>. These commands list matching
+  executables in the current directory and on <code>PATH</code>. If the older installation
+  comes first on <code>PATH</code>, put the intended installation's <code>bin</code> directory before it.
+  Set <code>SUMO_HOME</code> to the same installation's base directory. Open a new Command
+  Prompt outside the old installation and run <code>sumo --version</code> and
+  <code>sumo-gui --version</code> to confirm that both commands use the intended version.</p>
 <h3 id="sumo_warns_about_deprecated_networks_or_fails_to_load_them"><a href="sumo.html">sumo</a> warns about deprecated networks or fails to load them<a class="headerlink" href="#sumo_warns_about_deprecated_networks_or_fails_to_load_them" title="Permanent link">#</a></h3>
 <p>In major versions (whenever the 1st or 2nd digit of the version
   number changes) there may be changes to the network format. In this
@@ -1703,7 +1710,7 @@ As a work-around you can <a href="https://askubuntu.com/questions/1399383/how-to
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 03 December 2026</i></small>
+            <br><small><i>This page was last edited on: 17 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

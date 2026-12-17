@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 03 December 2026
+Last edit: 17 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -371,7 +371,8 @@ If you need information about the minimum required versions of the packages read
 from the <a href="https://github.com/eclipse-sumo/sumo/blob/main/tools/requirements.txt">requirements.txt</a>. Be aware that
 the minimum versions in the requirements file just reflect our current test server setup, so you might also get away with earlier versions.</p>
 <p>If you want to reproduce our test server setup exactly, then use the versions in
-<a href="https://github.com/eclipse-sumo/sumo/blob/main/tools/req_test_server.txt">req_test_server.txt</a>
+<a href="https://github.com/eclipse-sumo/sumo/blob/main/tools/req_ci.txt">req_ci.txt</a>
+(<code>python3 -m pip install -r tools/req_ci.txt</code>), which are also used by our continuous integration.
 Unfortunately some old pip packages are incomplete, so this requires <code>sudo apt install libspatialindex-dev</code>.</p>
 <h2 id="building_the_sumo_binaries_with_cmake">Building the SUMO binaries with cmake<a class="headerlink" href="#building_the_sumo_binaries_with_cmake" title="Permanent link">#</a></h2>
 <p>To build with cmake version 3.5 or higher is required.</p>
@@ -565,7 +566,7 @@ contains</p>
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 03 December 2026</i></small>
+            <br><small><i>This page was last edited on: 17 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

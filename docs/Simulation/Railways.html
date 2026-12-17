@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 03 December 2026
+Last edit: 17 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -372,6 +372,7 @@ taken in comparison to a plain vehicular simulation.</p>
 <p>The following section describes network modeling and import for conventional rail operations. <a href="#tram_network_modeling">Special consideration for tram simulations are found below</a>.</p>
 <h2 id="railways">Railways<a class="headerlink" href="#railways" title="Permanent link">#</a></h2>
 <p>Railways can be imported from all the input formats supported by <a href="../netconvert.html#import">netconvert</a>.
+Use the <a href="../Tools/Import/railML.html">railML import tools</a> to build a railway network and train demand from railML data.
 When importing from <a href="../Networks/Import/OpenStreetMap.html">OSM</a>, railways will already configured for the appropriate <a href="../Definition_of_Vehicles%2C_Vehicle_Types%2C_and_Routes.html#abstract_vehicle_class">vehicle classes</a> (i.e. <code>rail</code>)
 When building networks from scratch in <a href="../netedit.html">netedit</a>, railways can be modelled by setting edge attribute 'allow' to <code>rail</code>.</p>
 <p><a href="https://eclipse.dev/sumo/contact/">Contact the developers</a> regarding support for other common railway data interchange formats.</p>
@@ -614,6 +615,7 @@ setting <code>carFollowModel="Rail" trainType="&lt;TYPE&gt;"</code> in the <code
 </ul>
 <p>These types model traction and rolling resistance for particular trains. To represent the behavior of arbitrary trains, the "custom" trainType may be used (see below).
 Alternatively, any other car following model may be used and configured with appropriate acceleration / deceleration parameters.</p>
+<p>Set <code>sigma</code> between 0 and 1 to model driving imperfections such as speed variation while cruising. The Rail model samples a proportional speed reduction within its braking bounds. The default is 0.</p>
 <h2 id="custom_dynamics_model_with_tabular_data">Custom dynamics model with tabular data<a class="headerlink" href="#custom_dynamics_model_with_tabular_data" title="Permanent link">#</a></h2>
 <p>The vType attributes <code>speedTable</code>, <code>tractionTable</code> and <code>resistanceTable</code> can be used to specify a custom interpolation table for traction and resistance.
 Each attribute is interpreted as a table column where the rows defines the traction and resistance for the corresponding speed.
@@ -641,6 +643,7 @@ The formula is computed from vType attributes as follows:</p>
 </code></pre>
 <p>For a curve radius below attribute <code>roeckl_sharp_radius</code>, the values <code>roeckl_numerator_sharp</code> and <code>roeckl_offset_sharp</code> are used instead.
 All defaults are given below. They are tailored to mainline rail on a gauge of 1,435mmm</p>
+<p>An edge can specify <code>curvature</code> in inverse metres for curve resistance. For example, <code>curvature="0.0005"</code> sets a radius of 2000 m. The absolute value determines resistance. SUMO takes the override from the edge beneath the front of the train. When curvature is omitted or zero, SUMO estimates it from geometry.</p>
 <p>By default, curvature will be integrated over at least <em>100m</em>. If the geometry data of the network is very sparse it may be necessary to set a larger value using vType attribute <code>curveIntegration</code>.</p>
 <div class="admonition caution">
 <p class="admonition-title">Caution</p>
@@ -1156,7 +1159,7 @@ used. The attribute <code>source</code> must be set to the ID of the junction th
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 03 December 2026</i></small>
+            <br><small><i>This page was last edited on: 17 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

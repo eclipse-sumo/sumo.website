@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 03 December 2026
+Last edit: 17 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -179,6 +179,9 @@ Last edit: 03 December 2026
                 <li class="nav-item" style="text-indent: 5px;">
                     <a href="#poi_lane" class="nav-link">• POI Lane</a>
                 </li>
+                <li class="nav-item" style="text-indent: 5px;">
+                    <a href="#loading_and_saving_shapes" class="nav-link">• Loading and saving shapes</a>
+                </li>
         </ul>
     </div>
 
@@ -216,15 +219,25 @@ Last edit: 03 December 2026
                   
 
 <h1 id="shape_elements">Shape elements<a class="headerlink" href="#shape_elements" title="Permanent link">#</a></h1>
-<p>There are three different types of shape elements: Polygons, POI's (Points-of-interest) and POI Lanes. Shapes can be inserted while in <em>Network supermode</em> (F2) and selecting <em>POI-Poly mode</em> <img alt="" src="../images/icon_modeshape.png" /> (P). Previously created shapes may also be imported, selecting <code>File</code> -&gt; <code>Additionals and Shapes</code> -&gt; <code>Load Additionals...</code> (or via the <kbd>Ctrl</kbd> + <kbd>A</kbd> Shortcut).</p>
-<p><img src="../images/GNEShapes.png" width="700"></p>
+<p>Use <strong>Network</strong> supermode (<kbd>F2</kbd>) and <strong>Polygon</strong> mode <img alt="" src="../images/icon_modeshape.png" /> (<kbd>P</kbd>) to add polygons and points of interest (POIs). Select a shape type in the <strong>Shapes</strong> panel and set its attributes before placing it. Use <a href="editModesCommon.html#inspect">Inspect mode</a> to change attributes after creation.</p>
+<p><img src="../images/GNEShapes.png" alt="Shape creation controls in netedit" width="700"></p>
 <h2 id="polygon">Polygon<a class="headerlink" href="#polygon" title="Permanent link">#</a></h2>
-<p>To create a polygon, select <code>poly</code> in the <em>Shape elements</em> drop-down list. Before drawing the polygon, you may change some of its attributes such as the <strong>id</strong>, <strong>color</strong>, select whether you want a <strong>filled</strong> polygon or just the contour, among many other options. Note that some attributes can be modified later, in <em>Inspect mode</em> <img alt="" src="../images/icon_modeinspect.png" />.</p>
-<p><img alt="" src="../images/GNEdrawpolygon.gif" />
-To start drawing the polygon, click on <code>Start drawing</code> or press <kbd>ENTER</kbd>. To finish the shape creation, either click on <code>Stop drawing</code> or press <kbd>ENTER</kbd>.</p>
-<p><kbd>SHIFT</kbd> + <kbd>click</kbd> (anywhere) removes the last inserted point, and selecting <code>Abort drawing</code> or simply pressing <kbd>ESC</kbd> aborts the shape creation.</p>
+<p>Select <code>poly</code>. Set the color and choose whether to fill the polygon. Use the close-shape option to join the last vertex to the first.</p>
+<ol>
+<li>Click <strong>Start drawing</strong> or press <kbd>Enter</kbd>.</li>
+<li>Click the map once for each vertex. Hold <kbd>Shift</kbd> and click to remove the last vertex.</li>
+<li>Click <strong>Stop drawing</strong> or press <kbd>Enter</kbd> to finish. Click <strong>Abort drawing</strong> or press <kbd>Esc</kbd> to discard the unfinished shape.</li>
+</ol>
+<p><img alt="Drawing a polygon in netedit" src="../images/GNEdrawpolygon.gif" /></p>
+<p>Use <a href="editModesCommon.html#move">Move mode</a> to adjust vertices. The polygon's context menu offers operations such as opening, closing, and simplifying the shape.</p>
 <h2 id="poi">POI<a class="headerlink" href="#poi" title="Permanent link">#</a></h2>
+<p>Select <code>poi</code> and click the map to place a marker in network coordinates. Set the color for a plain marker or specify an image with <code>imgFile</code>. The image settings include width, height, and angle.</p>
+<p>For a location in geographic coordinates, select <code>poiGeo</code> in a network with a geographic projection. Click the map or use <strong>GEO POI Creator</strong> to enter the coordinates directly. Choose the coordinate order that matches your input, then click <strong>Create GEO POI</strong>.</p>
 <h2 id="poi_lane">POI Lane<a class="headerlink" href="#poi_lane" title="Permanent link">#</a></h2>
+<p>Select <code>poiLane</code> and click the target lane. netedit records the lane ID and the distance from the start of the lane. You can set <code>posLat</code> for a lateral offset from the lane center.</p>
+<p>To move an existing marker onto a lane, right-click it and choose <strong>Attach to nearest lane</strong>. For a lane-based marker, <strong>Release from lane</strong> keeps the marker at its current location in network coordinates.</p>
+<h2 id="loading_and_saving_shapes">Loading and saving shapes<a class="headerlink" href="#loading_and_saving_shapes" title="Permanent link">#</a></h2>
+<p>Choose <strong>File → Additionals and Shapes → Load Additionals...</strong> (<kbd>Ctrl</kbd>+<kbd>A</kbd>) to import shapes. Choose <strong>Save Additionals</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>) from the same submenu to save them. See <a href="../Simulation/Shapes.html">shape XML definitions and simulation options</a>.</p>
                 </main>
           </div>
           <button onclick="goTopFunction()" id="goToTop" title="Go to top"><i class="fa-solid fa-arrow-up"></i></button>
@@ -232,7 +245,7 @@ To start drawing the polygon, click on <code>Start drawing</code> or press <kbd>
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 03 December 2026</i></small>
+            <br><small><i>This page was last edited on: 17 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

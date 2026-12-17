@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 03 December 2026
+Last edit: 17 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -588,6 +588,7 @@ route that goes through the given stop edges, then the route is not possible to 
 treated as mandatory. If duarouter cannot fix the connectivity problems between
 the specified edges, a warning appears and the route is not repairable.</li>
 </ul>
+<p>Option <strong>--repair.max-detour-factor</strong> limits the acceptable detour length relative to the straight-line gap distance before backtracking to mandatory edges. When option <strong>--repair.backtrack-stepwise</strong> is enabled, duarouter expands the gap by one edge in each direction at a time until a valid connection satisfies the detour limit or reaches the surrounding mandatory edges.</p>
 <p>Duarouter also has the <strong>--repair.from</strong> and <strong>--repair.to</strong> options, which allow
 to fix an invalid starting or ending edge using the first or last usable edge
 of the route.</p>
@@ -661,7 +662,7 @@ to pin down the connectivity gaps in your network.</p>
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 03 December 2026</i></small>
+            <br><small><i>This page was last edited on: 17 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

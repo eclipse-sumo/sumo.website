@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 03 December 2026
+Last edit: 17 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -383,7 +383,7 @@ On multi-lane edges, <a href="#lateral_model">overtaking can be enabled</a> to r
 <h3 id="jam-resolution">Jam-Resolution<a class="headerlink" href="#jam-resolution" title="Permanent link">#</a></h3>
 <p>The option <strong>--meso-recheck</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;TIME&gt;</em></a> can be used to delay traffic flow into a fully occupied segment. Whenever a vehicle cannot move into the next segment because it is full, the given value acts as a time delay before checking again whether the segment has capacity to receive another vehicle. By default this delay is set to 0.</p>
 <h2 id="ltm_alternative_longitudinal_model">LTM: alternative longitudinal model<a class="headerlink" href="#ltm_alternative_longitudinal_model" title="Permanent link">#</a></h2>
-<p>When setting option <strong>--meso-ltm</strong>, an alternative longitudinal model (the mesoscopic <strong>L</strong>ink <strong>T</strong>ransmission <strong>M</strong>odel) is activated. This model is based on a <a href="https://www.sciencedirect.com/science/article/pii/S1569190X26000018">publications</a> by Ying-Chuan Ni et. al.</p>
+<p>When setting option <strong>--meso-ltm</strong>, an alternative longitudinal model (the mesoscopic <strong>L</strong>ink <strong>T</strong>ransmission <strong>M</strong>odel) is activated. This model is based on a <a href="https://hdl.handle.net/20.500.11850/793147">publication</a> by Ying-Chuan Ni et. al.</p>
 <p>Instead of classifying segments as jammed/free based on <strong>--meso-jam-threshold</strong>, this model achieves jam dynamics by tracking gaps between cars that travel upstream when a car exits a segment.
 Whereas the other model achieves increased headway whenever a car travels from a "jammed" segment into another "jammed" segment, the meso-LTM model achieves increased headway whenever a segment is filled with a combination of cars and gaps. As soon as gaps reach the upstream end of the segment they disappear and thus free up capacity for vehicles from the upstream segment.
 The following parameters are used by the model:</p>
@@ -433,6 +433,8 @@ lights, whereas values approaching 0 model near-perfect coordination).
 expected waiting time for random arrival within the cycle</p>
 <pre><code>travelTimePenalty = p * (redTime * redTime + redTime) / (2 * cycleTime)
 </code></pre>
+<p>The penalty also enters the routing costs. If the network has internal links, each turn gets the penalty of its own link.
+If an edge type sets neither a tls penalty nor a tls flow penalty, option <strong>--weights.tls-penalty</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a> is used as the factor <em>p</em> for routing only.</p>
 <div class="admonition caution">
 <p class="admonition-title">Caution</p>
 <p>When edges ahead of a traffic light are shorter than 15m an <a href="https://github.com/eclipse-sumo/sumo/issues/16014">unrealistic reduction in traffic flow</a> will result from the use of this option and a warning will be given.
@@ -523,7 +525,7 @@ different when running the mesoscopic model as well.</p>
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 03 December 2026</i></small>
+            <br><small><i>This page was last edited on: 17 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

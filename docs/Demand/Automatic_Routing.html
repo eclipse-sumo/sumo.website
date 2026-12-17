@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 03 December 2026
+Last edit: 17 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -179,6 +179,9 @@ Last edit: 03 December 2026
                     <a href="#adapting_by_moving_average" class="nav-link">• Adapting by moving average</a>
                 </li>
                 <li class="nav-item" style="text-indent: 5px;">
+                    <a href="#turn-specific_weights" class="nav-link">• Turn-specific weights</a>
+                </li>
+                <li class="nav-item" style="text-indent: 5px;">
                     <a href="#investigating_edge_weights" class="nav-link">• Investigating edge weights</a>
                 </li>
             <li class="nav-item main"><a href="#incomplete_trips_and_flows">Incomplete trips and flows</a></li>
@@ -341,6 +344,8 @@ with the period set by <strong>--device.rerouting.adaptation-interval</strong>.<
 <p class="admonition-title">Note</p>
 <p>speed values in a time interval going back as far as the multiple of <strong>adaptation-interval</strong> and <strong>adaptation-steps</strong> take part in the averaging.</p>
 </div>
+<h2 id="turn-specific_weights">Turn-specific weights<a class="headerlink" href="#turn-specific_weights" title="Permanent link">#</a></h2>
+<p>Set <strong>--weights.separate-turns</strong> to distinguish travel times for different turns from the same approach edge. With internal edges enabled, microscopic and mesoscopic simulations use the measured approach time for each turn and shift a fraction of the estimated delay onto the corresponding internal edge.</p>
 <h2 id="investigating_edge_weights">Investigating edge weights<a class="headerlink" href="#investigating_edge_weights" title="Permanent link">#</a></h2>
 <p>To understand the evolution of edge weights during the simulation it can
 be helpful to look at the values in detail:</p>
@@ -434,7 +439,7 @@ with vehicle insertion time).</p>
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 03 December 2026</i></small>
+            <br><small><i>This page was last edited on: 17 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

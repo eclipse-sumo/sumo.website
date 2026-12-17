@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 03 December 2026
+Last edit: 17 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -271,9 +271,13 @@ Last edit: 03 December 2026
 <td><code>probability</code></td>
 <td>The current rerouting probability as a numeric string. This is the configured probability or the active override supplied with <a href="Change_Rerouter_State.html"><code>setParameter</code></a>.</td>
 </tr>
+<tr>
+<td><code>routeProbReroute.&lt;routeID&gt;</code></td>
+<td>The current probability weight of <code>&lt;routeID&gt;</code> in the active interval as a numeric string, or an empty string if no active interval contains that route.</td>
+</tr>
 </tbody>
 </table>
-<p>An unsupported key returns an empty string. A request for <code>probability</code> on an unknown rerouter raises a TraCI error.</p>
+<p>An unsupported key returns an empty string. A request for <code>probability</code> or <code>routeProbReroute.&lt;routeID&gt;</code> on an unknown rerouter raises a TraCI error, and an empty route ID raises a TraCI error.</p>
 <h2 id="response_0x38_rerouter_variable">Response 0x38: Rerouter Variable<a class="headerlink" href="#response_0x38_rerouter_variable" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -300,7 +304,7 @@ Last edit: 03 December 2026
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 03 December 2026</i></small>
+            <br><small><i>This page was last edited on: 17 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

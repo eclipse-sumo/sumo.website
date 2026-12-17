@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 03 December 2026
+Last edit: 17 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -447,9 +447,10 @@ opposite directions. For found sidings
 - if there is a ptStop on the main line but not on the siding, a new ptStop is added
 - if the new stop is not guarded by rail signals, new signals are added to the network</p>
 <p>Example call</p>
-<pre><code>&lt;SUMO_HOME&gt;/tools/net/patchRailConflicts.py -n input_net.net.xml -r input_routes.rou.xml -s input_stops.add.xml -o output_net.net.xml -O output_stops.add.xml --add-stop-signals
+<pre><code>&lt;SUMO_HOME&gt;/tools/net/patchRailPriorities.py -n input_net.net.xml -r input_routes.rou.xml -s input_stops.add.xml -o output_net.net.xml -O output_stops.add.xml --add-stop-signals
 </code></pre>
 <p>The algorithm for finding and filtering sidings uses the same options as <a href="#createovertakingreroutespy">createOvertakingReroutes.py</a>. If option <strong>--add-stop-signals</strong> is set, sidings are also accepted if they do not have a signal yet.</p>
+<p><code>gtfs2pt.py</code> applies the patched <code>routingType</code> values when you set <code>--rail-priority-factor</code>. The tutorial uses a factor of <code>5</code> with the patched network and generated stops. <a href="../Tutorials/RailwayScenario.html#importing_gtfs">Importing GTFS in the railway scenario tutorial</a></p>
 <h1 id="abstractrailpy">abstractRail.py<a class="headerlink" href="#abstractrailpy" title="Permanent link">#</a></h1>
 <p>Converts a geodetical rail network into an abstract (schematic) rail network. See <a href="Net.html#abstractrailpy">full documentation</a>.</p>
                 </main>
@@ -459,7 +460,7 @@ opposite directions. For found sidings
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 03 December 2026</i></small>
+            <br><small><i>This page was last edited on: 17 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

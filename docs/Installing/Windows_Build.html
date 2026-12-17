@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 03 December 2026
+Last edit: 17 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -248,7 +248,7 @@ Linux</a> page. Please note that you
 may also <a href="../Downloads.html">download pre-built Windows binaries</a>.</p>
 <h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">#</a></h2>
 <ul>
-<li>A <a href="https://www.visualstudio.com">Visual Studio Community, Professional or Enterprise 2017 or later</a> installation</li>
+<li>A <a href="https://www.visualstudio.com">Visual Studio Community, Professional or Enterprise 2022 or later</a> installation</li>
 <li><a href="https://cmake.org/download">CMake for Windows</a></li>
 <li>Python 3.X</li>
 <li>SUMO sources (either an unpacked src zip or a git clone, see
@@ -273,10 +273,7 @@ may also <a href="../Downloads.html">download pre-built Windows binaries</a>.</p
 <p><img alt="" src="../images/VSInstall.png" /></p>
 <ul>
 <li>Clone <a href="https://github.com/eclipse-sumo/sumo">https://github.com/eclipse-sumo/sumo</a> or open your existing local SUMO folder</li>
-<li>Go to team explorer<ul>
-<li>Choose Manage Connections, then "Local Git"-&gt;Clone <a href="https://github.com/DLR-TS/SUMOLibraries">https://github.com/DLR-TS/SUMOLibraries</a></li>
-</ul>
-</li>
+<li>Download the <a href="https://github.com/DLR-TS/SUMOLibraries/releases">SUMOLibraries</a> and unzip them into or beside the SUMO folder</li>
 <li>Now be patient until CMake starts configuring<ul>
 <li>If it does not or you want to reconfigure choose <em>Project-&gt;Generate Cache</em> (if this option is not there you may need to wait a little longer until Visual Studio has picked up everything)</li>
 </ul>
@@ -307,19 +304,20 @@ may also <a href="../Downloads.html">download pre-built Windows binaries</a>.</p
 <li>(after 30 days) Setup a Microsoft account (if you do not already have one) and register your Visual Studio</li>
 </ul>
 <h2 id="further_notes">Further notes<a class="headerlink" href="#further_notes" title="Permanent link">#</a></h2>
-<p>If you need a different python version or want to test with multiple Pythons you can either install them directly from Visual Studio or <a href="https://www.python.org/download/">Download Python for Windows</a> and install it. Most SUMO tools should work with Python 2 and 3. Please make sure that you install the recommended python modules as explained above and that the <code>PATH</code> environment variable contains the directory where the desired Python interpreter is.</p>
+<p>If you need a different Python version or want to test with multiple Pythons you can either install them directly from Visual Studio or <a href="https://www.python.org/download/">Download Python for Windows</a> and install it. Most SUMO tools need Python 3, some selected ones still work with Python 2. Please make sure that you install the recommended python modules as explained above and that the <code>PATH</code> environment variable contains the directory where the desired Python interpreter is.</p>
 <p>If you want to build SUMO in Debug mode, then you will need the <em>Python Debug binaries</em>. The Python interpreter that comes with Visual Studio doesn't install these libraries by default (at least in the case of Visual Studio Community 2022); you need to install the <em>Data Science stack</em> in addition to the <em>Python and C++ development stacks</em> mentioned above. More precisely, the component you need is called <em>Python native development tools</em>, make sure you check the correct box.</p>
 <p>If you want to clone / checkout a special SUMO version, you can of course do it from the command line (if you have installed the command line tools)
 using <code>git clone --recursive https://github.com/eclipse-sumo/sumo</code> or download and extract a source package, see <a href="../Downloads.html">Downloads</a>.</p>
-<p>The command for the <a href="#libraries">Libraries</a> is: <code>git clone --recursive https://github.com/DLR-TS/SUMOLibraries</code>. If you do not place the libraries in the same folder as SUMO, you will need to set the <strong>SUMO_LIBRARIES</strong> environment variable to the directory.</p>
-<p>If Visual Studio fails at first try, it is probably because the SUMOLibraries are not cloned yet or are in an unusual location. The errors are due to Xerces not being found. Try:</p>
+<p>If you don't want to download the <a href="#libraries">Libraries</a> manually, do: <code>python tools/devel/download_sumolibraries.py</code>. If you do not place the libraries in the same folder as SUMO, you will need to set the <strong>SUMO_LIBRARIES</strong> environment variable to the directory.</p>
+<p>If you have MSVC 2017 or 2019, you can probably still compile SUMO but without JuPedSim support (<code>-DENABLE_JUPEDSIM=OFF</code> on the CMake command line or untick the relevant box in the CMake config editor).</p>
+<p>If Visual Studio fails at first try, it is probably because the SUMOLibraries are not there or are in an unusual location. The errors are due to Xerces not being found. Try:</p>
 <ul>
 <li>Select <em>Project-&gt;"Generate Cache"</em> to try again (it is <em>CMake-&gt;Generate</em> in earlier Visual Studio versions) or see <a href="#troubleshooting">below</a>.</li>
 </ul>
 <h3 id="adapting_settings">Adapting settings<a class="headerlink" href="#adapting_settings" title="Permanent link">#</a></h3>
 <p>If you need to modify settings, you can edit the <code>CMakeCache.txt</code> by opening it in your favorite text editor or via the <em>Project-&gt;CMake-Cache</em> menu. The following things might be useful:</p>
 <ul>
-<li>If the libraries are not found, set <code>SUMO_LIBRARIES:PATH</code> to something like <code>C:/Users/tests/source/repos/SUMOLibraries</code> and retry</li>
+<li>If the libraries are not found, set the environment variable <code>SUMO_LIBRARIES</code> to the correct location (e.g. something like <code>C:/Users/tests/source/repos/SUMOLibraries</code>) delete the <code>CMakeCache.txt</code> and retry</li>
 <li>If a wrong Python interpreter or library is found, edit the PYTHON_* variables</li>
 <li>If you want to disable building the GUI (Fox) or usage of Proj, set the according library entries to an empty string</li>
 <li>To enable console output for the <em>Release</em> build of graphical applications sumo-gui and netedit, set CONSOLE_RELEASE=1</li>
@@ -327,12 +325,12 @@ using <code>git clone --recursive https://github.com/eclipse-sumo/sumo</code> or
 <p>To make a debug build, you should <strong><em>not</em></strong> change CMAKE_BUILD_TYPE in the cache file. You should choose a different configuration in the GUI instead.</p>
 <h2 id="libraries">Libraries<a class="headerlink" href="#libraries" title="Permanent link">#</a></h2>
 <p>We provide a central location for getting all dependent libraries at
-<a href="https://github.com/DLR-TS/SUMOLibraries">https://github.com/DLR-TS/SUMOLibraries</a>. The easiest way is to clone
-this repository and define an environment variable <code>SUMO_LIBRARIES</code>
+<a href="https://github.com/DLR-TS/SUMOLibraries">https://github.com/DLR-TS/SUMOLibraries</a>. The easiest way is to download the latest release
+for this repository and define an environment variable <code>SUMO_LIBRARIES</code>
 pointing to the resulting directory. They are build using Visual Studio
-2019, but may be used with earlier and later versions as well. You may
-need to install the Visual C++ 2019 Runtime Distributable for running
-SUMO (tested with Visual Studio 2019).</p>
+2022, but may be used with later versions as well. You may
+need to install the Visual C++ 2022 Runtime Distributable for running
+SUMO (tested with Visual Studio 2022).</p>
 <p>For details on building your
 own and also on how to use different versions and additional libraries
 see <a href="Windows_Libraries.html">Installing/Windows_Libraries</a>.
@@ -481,7 +479,7 @@ cmake --install . --config Release
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 03 December 2026</i></small>
+            <br><small><i>This page was last edited on: 17 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

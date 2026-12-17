@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 03 December 2026
+Last edit: 17 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -204,6 +204,9 @@ Last edit: 03 December 2026
                     <a href="#crossings" class="nav-link">• Crossings</a>
                 </li>
                 <li class="nav-item" style="text-indent: 5px;">
+                    <a href="#wires" class="nav-link">• Wires</a>
+                </li>
+                <li class="nav-item" style="text-indent: 5px;">
                     <a href="#taz_traffic_analysis_zones" class="nav-link">• TAZ (Traffic Analysis Zones)</a>
                 </li>
                 <li class="nav-item" style="text-indent: 25px;">
@@ -396,7 +399,17 @@ Crossing can be inspected as other elements.</p>
     &lt;/edge&gt;
 ... further elements of net.xml...
 </code></pre>
+<h2 id="wires">Wires<a class="headerlink" href="#wires" title="Permanent link">#</a></h2>
+<p>Use <strong>Wire</strong> mode (<kbd>W</kbd>) in <strong>Network</strong> supermode to add traction substations and overhead wire sections. netedit displays an experimental-feature warning when you first open this mode.</p>
+<ol>
+<li>Select <code>tractionSubstation</code> in the <strong>Wires</strong> panel. Set its voltage and current limit, then click the map to place it.</li>
+<li>Select <code>overheadWire</code> and choose the substation in the parent selector.</li>
+<li>Click consecutive lanes along the wire. The first and last click set the start and end positions. For a section on one lane, click the start and end on that lane.</li>
+<li>Click <strong>Finish path creation</strong>. Use <strong>Remove last lane</strong> or <kbd>Backspace</kbd> to undo a click, or <kbd>Esc</kbd> to discard the unfinished section.</li>
+</ol>
+<p>Save the infrastructure using <strong>File → Additionals and Shapes → Save Additionals</strong>. See <a href="../Models/ElectricHybrid.html#overhead_wires">the ElectricHybrid model</a> for simulation options and how to define wire clamps in XML.</p>
 <h2 id="taz_traffic_analysis_zones">TAZ (Traffic Analysis Zones)<a class="headerlink" href="#taz_traffic_analysis_zones" title="Permanent link">#</a></h2>
+<p>See <a href="elementsTAZ.html">TAZ elements</a> for the complete creation and editing workflow.</p>
 <p>This mode allows creating and editing <a href="../Demand/Importing_O/D_Matrices.html#describing_the_taz">TAZ</a>. (Shortcut Z). TAZs are composed of a closed polygon and a list of edges associated with certain weights for the inputs (Sources) and outputs (Sinks) (Similar to a <a href="https://en.wikipedia.org/wiki/Flow_network">Flow Network</a>).</p>
 <p>The creation of TAZs require two steps:</p>
 <h3 id="1_creation_of_the_polygon_similar_to_a_polygon_shape">1. Creation of the polygon (similar to a polygon shape)<a class="headerlink" href="#1_creation_of_the_polygon_similar_to_a_polygon_shape" title="Permanent link">#</a></h3>
@@ -416,19 +429,20 @@ TAZEdges in side menu. If the checkbox <em>Membership</em> is enabled (Toggle) b
 Controls after clicking over a TAZ</p>
 <p><img alt="" src="../images/TAZMode4.png" />
 Creating two TAZEdges</p>
-<p><strong>Selecting and editing TAZ Edges:</strong> If checkbox <em>membership</em> is changed to "keep", then TAZ Edges can be selected individually and their values changed. A multiple selection using a rectangle is possible with shift + right. Statistics of selected TAZEdges can be observed in "Selection Statistics"</p>
+<p><strong>Selecting and editing TAZ Edges:</strong> If checkbox <em>membership</em> is changed to "keep", then TAZ Edges can be selected individually and their values changed. Hold <kbd>Shift</kbd> and drag with the left mouse button to select multiple edges. Statistics of selected TAZEdges can be observed in "Selection Statistics"</p>
 <p><img alt="" src="../images/TAZMode5.png" />
 TAZ Edge selected (Pink)</p>
 <p><img alt="" src="../images/TAZMode6.png" />
 Selecting using rectangle</p>
-<p><strong>Saving and discarding changes:</strong> All changes in TAZEdges has to be saved using button "Save Changes", or in the same way can be also discarded using "cancel changes" button.</p>
+<p><strong>Saving and discarding changes:</strong> All changes in TAZEdges has to be saved with <strong>Confirm changes</strong>. Use <strong>Cancel changes</strong> to discard them.</p>
 <h2 id="shapes">Shapes<a class="headerlink" href="#shapes" title="Permanent link">#</a></h2>
+<p>See <a href="elementsShape.html">Shape elements</a> for instructions on creating polygons, geographic POIs, and lane-based POIs.</p>
 <p>This mode allows the creation of <a href="../Simulation/Shapes.html#polygon_definitions">Polygons</a> and <a href="../Simulation/Shapes.html#poi_point_of_interest_definitions">POIs (Points of Interest)</a> through Polygon mode (hotkey ‘P’). These objects are used for visualization and can also be accessed via TraCI. In the polygon frame you can select the type of shape to edit (Polygons or Point Of Interest), and the corresponding parameters for each one.</p>
 <p><img alt="" src="../images/ModePolygon1GeneralView.png" />
 General view of the shape frame.</p>
 <p><img alt="" src="../images/ModePolygon2SelectingColor.png" />
 Color can be edited clicking over button "color".</p>
-<p>One polygon is composed of mainly an exterior line called “shape”. In order to create a shape, you have to click on the button “start drawing” (or enter key), and click on the View above each of the points that will form the shape. To end the edition, you have to click on “stop drawing”. A right click on View will remove the last point created and the button “abort drawing” (or ESC key) will cancel the process of the creation of the shape. If you want to create a closed shape, you have to activate the option “closed shape” before starting to draw. The shape of the polygon can be opened or closed with the contextual menu or through the
+<p>One polygon is composed of mainly an exterior line called “shape”. In order to create a shape, you have to click on the button “start drawing” (or enter key), and click on the View above each of the points that will form the shape. To end the edition, you have to click on “stop drawing”. Hold <kbd>Shift</kbd> and click the view to remove the last point and the button “abort drawing” (or ESC key) will cancel the process of the creation of the shape. If you want to create a closed shape, you have to activate the option “closed shape” before starting to draw. The shape of the polygon can be opened or closed with the contextual menu or through the
 Inspector mode.</p>
 <p><img alt="" src="../images/ModePolygon3CreatingPolygon.png" />
 Creation of polygon.</p>
@@ -441,7 +455,7 @@ Moving Polygon's shape point.</p>
 Polygons with shape blocked.</p>
 <p>Besides, the contextual menu offers several options, like the aforementioned open or close shape, simplify the shape, erase a vertex of the shape and establish a vertex of the shape as the initial one.</p>
 <p><img alt="" src="../images/ModePolygon7SimplifingShape.png" />
-Contextual menu of polygon. Left click over to show more options.</p>
+Right-click the polygon to open its context menu.</p>
 <p>The Points Of Interest (POIs) are the locations in the map used to mark several elements relevant to the simulation, which don’t interact with the rest of elements (monuments, special buildings, etc.). As default, they are represented as a colored point, but can also be depicted using an image.</p>
 <p><img alt="" src="../images/ModePolygon8POIs.png" />
 Example of POIs with and without imgFile</p>
@@ -452,7 +466,7 @@ Example of POIs with and without imgFile</p>
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 03 December 2026</i></small>
+            <br><small><i>This page was last edited on: 17 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

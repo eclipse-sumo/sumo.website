@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 03 December 2026
+Last edit: 17 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -293,17 +293,16 @@ lights. The recommended ways to perform the necessary changes include:</p>
     your network.</li>
 </ol>
 <h3 id="example_patching_the_type_of_a_node">Example: Patching the type of a node<a class="headerlink" href="#example_patching_the_type_of_a_node" title="Permanent link">#</a></h3>
-<p>prepare a file like this:</p>
-<p>patch.nod.xml :</p>
+<p>Save the following XML as <code>patch.nod.xml</code>. Replace the placeholder ID with the ID of an existing junction.</p>
 <pre><code class="language-xml">&lt;nodes&gt;
     &lt;node id=&quot;id_of_the_node_you_want_to_modify&quot; type=&quot;right_before_left&quot;/&gt;
-&lt;nodes&gt;
+&lt;/nodes&gt;
 </code></pre>
-<p>and patch the network like this:</p>
-<pre><code>netconvert --sumo-net-file your.net.xml --node-files patch.nod.xml -o yourpatched.net.xml
+<p>To apply the patch to an existing SUMO network, run the following command.</p>
+<pre><code class="language-bash">netconvert --sumo-net-file your.net.xml --node-files patch.nod.xml -o yourpatched.net.xml
 </code></pre>
-<p>or perform the patch during the initial import:</p>
-<pre><code>netconvert --osm-file yourOSMfile.xml --node-files patch.nod.xml ...&lt;other options&gt;
+<p>To apply the patch while importing an OpenStreetMap network, run the following command.</p>
+<pre><code class="language-bash">netconvert --osm-files yourOSMfile.xml --node-files patch.nod.xml -o yourpatched.net.xml
 </code></pre>
 <h3 id="modifying_an_imported_network_via_plainxml">Modifying an imported network via plain.xml<a class="headerlink" href="#modifying_an_imported_network_via_plainxml" title="Permanent link">#</a></h3>
 <p>Instead of patching individual elements, you can also convert your
@@ -345,14 +344,13 @@ with the option <strong>--tls.half-offset</strong> and all the other <strong>--t
 <p>A more practical and efficient way to improve your traffic lights is to
 <a href="../Networks/PlainXML.html#traffic_light_program_definition">give the program explicitly with a <em>tls.xml</em>
 file</a>.</p>
-<p>As of now, <a href="../netconvert.html">netconvert</a> only supports the
-creation of static traffic light programs. For dynamic traffic lights
-see
-<a href="TraCI4Traffic_Lights.html">Tutorials/TraCI4Traffic_Lights</a>.
-Furthermore, actuated traffic control can also be set, either based on
-time gaps or time loss. More information about actuated traffic control
-and settings can be found at
-<a href="../Simulation/Traffic_Lights.html#type_actuated">Simulation/Traffic_Lights#Actuated_Traffic_Lights</a>).</p>
+<p>By default, <a href="../netconvert.html">netconvert</a> generates static programs for
+traffic lights with no specified type. Set <strong>--tls.default-type actuated</strong> for
+<a href="../Simulation/Traffic_Lights.html#type_actuated">gap-based control</a> or
+<strong>--tls.default-type delay_based</strong> for
+<a href="../Simulation/Traffic_Lights.html#type_delay_based">delay-based control</a>.
+For external signal control from Python, see the
+<a href="TraCI4Traffic_Lights.html">TraCI traffic lights tutorial</a>.</p>
 <h1 id="manage_scenarios">Manage Scenarios<a class="headerlink" href="#manage_scenarios" title="Permanent link">#</a></h1>
 <p>If you have two networks <em>A.net.xml</em> and <em>B.net.xml</em> you may wish to
 find out how they differ. This can be accomplished using the tool
@@ -367,7 +365,7 @@ these files along with <em>A.net.xml</em> to recreate <em>B.net.xml</em>.</p>
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 03 December 2026</i></small>
+            <br><small><i>This page was last edited on: 17 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

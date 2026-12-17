@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 03 December 2026
+Last edit: 17 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -906,6 +906,11 @@ default.</p>
 <td>The length of the edge in meter</td>
 </tr>
 <tr>
+<td>curvature</td>
+<td>float</td>
+<td>Explicit curvature in inverse metres for <a href="../Simulation/Railways.html#curve_resistance">rail curve resistance</a>. Zero uses the edge geometry.</td>
+</tr>
+<tr>
 <td>shape</td>
 <td>List of positions; each position is encoded in x,y or x,y,z in meters (do not separate the numbers with a space!).</td>
 <td>If the shape is given it should start and end with the positions of the from-node and to-node. Alternatively it can also start and end with the position where the edge leaves or enters the junction shape. This gives some control over the final junction shape. When using the option <strong>--plain.extend-edge-shape</strong> it is sufficient to supply inner geometry points and extend the shape with the starting and ending node positions automatically</td>
@@ -949,6 +954,11 @@ default.</p>
 <td>bikeLaneWidth</td>
 <td>float &gt;= 0</td>
 <td>Adds a bicycle lane with the given width (defaults to -1 which adds nothing).</td>
+</tr>
+<tr>
+<td>grade</td>
+<td>float (optional)</td>
+<td>Overrides the slope of the entire edge with a signed percentage. Positive values are uphill in the driving direction, and zero represents level travel. TraCI reports the corresponding slope in degrees.</td>
 </tr>
 <tr>
 <td>distance</td>
@@ -1243,6 +1253,21 @@ and backward edge:</p>
 <td>The speed in m/s after the split position</td>
 </tr>
 <tr>
+<td>distance</td>
+<td>float</td>
+<td>Kilometrage at the start of the edge after the split (see <a href="#edge_descriptions">edge distance</a>)</td>
+</tr>
+<tr>
+<td>curvature</td>
+<td>float</td>
+<td>Explicit curvature in inverse metres after the split (zero uses edge geometry)</td>
+</tr>
+<tr>
+<td>grade</td>
+<td>float</td>
+<td>Signed slope percentage after the split (positive is uphill)</td>
+</tr>
+<tr>
 <td>id</td>
 <td>id (string)</td>
 <td>The id of the newly created node. IDs of existing nodes may also be used. (by default the id is generated from the edge id and <em>pos</em></td>
@@ -1269,6 +1294,9 @@ and backward edge:</p>
 </tr>
 </tbody>
 </table>
+<p>If omitted, curvature and grade are inherited from the preceding edge segment.
+Distance follows the usual split behavior: a nonzero distance advances by the
+segment length, while zero remains zero.</p>
 <h2 id="roundabouts">Roundabouts<a class="headerlink" href="#roundabouts" title="Permanent link">#</a></h2>
 <p>Edges may be part of a roundabout. This influences the right of way
 computation and disables turn-arounds for edges entering the roundabout
@@ -1622,6 +1650,7 @@ than one lane. To obtain more control, additional attributes may be given as des
 </tr>
 </tbody>
 </table>
+<p>Connection permissions are also respected when the network has no internal links or SUMO is run with <strong>--no-internal-links</strong>.</p>
 <h3 id="deleting_connections">Deleting connections<a class="headerlink" href="#deleting_connections" title="Permanent link">#</a></h3>
 <p><a href="../netconvert.html">netconvert</a> may be used to patch existing sumo networks (<em>.net.xml</em> files) and changing connections is one of the supported use cases.
 If you only wish to <strong>remove</strong> a connection it may be convenient to use
@@ -2004,7 +2033,7 @@ explicitly. This is done using <code>walkingArea</code> element within a
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 03 December 2026</i></small>
+            <br><small><i>This page was last edited on: 17 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

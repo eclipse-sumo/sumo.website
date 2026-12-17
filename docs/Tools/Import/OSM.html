@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 03 December 2026
+Last edit: 17 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -173,6 +173,7 @@ Last edit: 03 December 2026
             <li class="nav-item main"><a href="#osmgetpy">osmGet.py</a></li>
             <li class="nav-item main"><a href="#osmbuildpy">osmBuild.py</a></li>
             <li class="nav-item main"><a href="#osmtaxistoppy">osmTaxiStop.py</a></li>
+            <li class="nav-item main"><a href="#osmcheckpy">osmCheck.py</a></li>
         </ul>
     </div>
 
@@ -270,6 +271,11 @@ and <strong>-polyconvert-options</strong>.</p>
 <pre><code>python tools/import/osm/osmTaxiStop.py --osm-file &lt;osm-file&gt; -n &lt;net-file&gt; --type parkingArea
 </code></pre>
 <p>Will add the taxi stands as parkingAreas.</p>
+<h1 id="osmcheckpy">osmCheck.py<a class="headerlink" href="#osmcheckpy" title="Permanent link">#</a></h1>
+<p>This script checks OpenStreetMap way tags for consistency, plausibility, and neighbor continuity prior to importing with <a href="../../netconvert.html">netconvert</a>:</p>
+<pre><code>python tools/osmCheck.py --osm-files &lt;osm-file&gt; [--csv-output out.csv] [--json-output out.json] [--selection-output selection.txt]
+</code></pre>
+<p>Checks are grouped into <code>lanes</code>, <code>lane-tags</code>, <code>turn-lanes</code>, <code>plausibility</code>, and <code>neighbors</code> (selectable via <strong>--checks</strong>), with configurable lane, speed, and width bounds. Flagged warnings use <code>edge '&lt;way_id&gt;'</code> references compatible with <code>tools/osmMapReview.py</code>, and <strong>--selection-output</strong> writes a <a href="../../Netedit/index.html">netedit</a> selection file.</p>
                 </main>
           </div>
           <button onclick="goTopFunction()" id="goToTop" title="Go to top"><i class="fa-solid fa-arrow-up"></i></button>
@@ -277,7 +283,7 @@ and <strong>-polyconvert-options</strong>.</p>
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 03 December 2026</i></small>
+            <br><small><i>This page was last edited on: 17 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

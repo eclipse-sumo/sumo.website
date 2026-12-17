@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 03 December 2026
+Last edit: 17 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -215,10 +215,11 @@ new Unit Tests can be simple added or existing tests extended. All
 available tests are executed daily and it is checked whether these tests
 run through successfully.</p>
 <h1 id="windows_setup">Windows Setup<a class="headerlink" href="#windows_setup" title="Permanent link">#</a></h1>
-<p>Please clone the
-<a href="https://github.com/DLR-TS/SUMOLibraries">SUMOLibraries</a> and set the
-environment variable <code>SUMO_LIBRARIES</code> to the checkout directory. Google
-Test should be found and set up automatically then.</p>
+<p>Please download the
+<a href="https://github.com/DLR-TS/SUMOLibraries/releases">SUMOLibraries</a> and set the
+environment variable <code>SUMO_LIBRARIES</code> to the unzipped directory. If you place
+them beside or inside the sumo folder they get picked up automatically.
+Google Test should be found and set up automatically then.</p>
 <h1 id="linux_setup">Linux setup<a class="headerlink" href="#linux_setup" title="Permanent link">#</a></h1>
 <p>For Ubuntu 22.04 and later a simple <code>sudo apt install libgtest-dev</code> suffices.</p>
 <p>For older Ubuntu versions follow <a href="https://stackoverflow.com/questions/24295876/cmake-cannot-find-googletest-required-library-in-ubuntu">this
@@ -236,7 +237,7 @@ sudo cmake --build . --target install
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 03 December 2026</i></small>
+            <br><small><i>This page was last edited on: 17 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 03 December 2026
+Last edit: 17 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -364,15 +364,22 @@ This leads to an exponential distribution of insertion time headways between veh
 <p>When using the option <strong>--route-file</strong>, an output file with valid vehicle routes will be
 generated. This works by automatically calling
 <a href="../duarouter.html">duarouter</a> in the background to turn the random
-trips into routes and automatically discard disconnected trips. It may
-be necessary to increase the number of generated random trips to account
-for a fraction disconnected, discarded trips.</p>
+trips into routes and automatically discard disconnected trips. When enough
+samples pass validation, the tool samples again and uses reachable pairs to
+make up the requested demand.</p>
+<p>Warnings such as <code>No connection between edge 'a' and edge 'b' found</code> refer to
+sampled trips that the router rejected. Connectivity depends on the direction
+and permissions of lane connections. This can prevent a route between
+opposing edges of the same road when the turnaround connection is missing.
+Use <strong>--error-log</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;STRING&gt;</em></a> to retain details from the first validation pass
+even when resampling produces the requested number of valid routes. When
+using <strong>--weights-prefix</strong>, check the reported source and destination edges
+against the custom weight files.</p>
 <p>Sometimes it is desirable to obtain validated trips rather than routes
 (i.e. to make use of <a href="../Demand/Dynamic_User_Assignment.html#oneshot-assignment">one-shot route
 assignment</a>).
-In this case the additional option <strong>--validate</strong> may be used to generate validated
-trips (by first generating valid routes and then converting them back
-into trips).</p>
+Validation is enabled by default. It generates routes and uses the results
+to keep reachable trips. Use <strong>--no-validate</strong> to skip this check.</p>
 <h2 id="generating_vehicles_with_additional_parameters">Generating vehicles with additional parameters<a class="headerlink" href="#generating_vehicles_with_additional_parameters" title="Permanent link">#</a></h2>
 <p>With the option <strong>--trip-attributes</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;STRING&gt;</em></a>, additional parameters can be given to the generated
 vehicles (note, usage of the quoting characters).</p>
@@ -521,7 +528,7 @@ random destinations, use</p>
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 03 December 2026</i></small>
+            <br><small><i>This page was last edited on: 17 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

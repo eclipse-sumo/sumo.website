@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 03 December 2026
+Last edit: 17 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -591,7 +591,14 @@ python tools/tileGet.py -n test.net.xml -t 10 --url www.mapquestapi.com/staticma
 </div>
 <p>There are several ways to deal with the incompatibility:</p>
 <ul>
-<li>use <code>--reproject</code> to convert the web-mercator tiles to UTM-tiles (recommended, this requires the gdal binaries which are part of SUMO under windows and can be install on ubuntu using <code>apt install gdal-bin</code>)</li>
+<li>use <code>--reproject</code> to convert the web-mercator tiles to UTM-tiles (recommended, this requires the gdal binaries
+  <code>gdalwarp</code> and <code>gdal_translate</code> to be found in the <code>PATH</code>). They are part of the SUMO installer and the
+  <code>eclipse-sumo</code> wheel under Windows, on ubuntu they can be installed using <code>apt install gdal-bin</code>, on macOS using
+  <code>brew install gdal</code>. If you run the tools from a source checkout on Windows without the SUMO binaries, you can
+  install GDAL via the
+  unofficial pip wheels from <a href="https://github.com/cgohlke/geospatial-wheels/releases">cgohlke</a> (<code>pip install gdal</code>
+  with <code>--find-links</code> pointing to the release assets). The executables are then located in the <code>osgeo</code> folder of
+  your python <code>site-packages</code>, which has to be added to the <code>PATH</code>.</li>
 <li>build your network in web-mercator projection (not recommended because this is a lousy projection and roads will have the wrong lengths!)</li>
 <li>accept some gaps in your tiles</li>
 </ul>
@@ -642,7 +649,7 @@ If you use ssh make sure that you can access the remote folder without a passwor
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 03 December 2026</i></small>
+            <br><small><i>This page was last edited on: 17 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

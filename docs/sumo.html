@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 03 December 2026
+Last edit: 17 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -1030,6 +1030,10 @@ configuration:
 <td>Override default value for vehicle attribute insertionChecks; <em>default:</em> <strong>all</strong></td>
 </tr>
 <tr>
+<td><strong>--lower-departspeed</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;BOOL&gt;</em></a></td>
+<td>Allow lowering numerical departSpeed when it clashes with unavoidable conditions (upcoming stops, speed limits, minor links); <em>default:</em> <strong>false</strong></td>
+</tr>
+<tr>
 <td><strong>--random-depart-offset</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;TIME&gt;</em></a></td>
 <td>Each vehicle receives a random offset to its depart value drawn uniformly from [0, TIME]; <em>default:</em> <strong>0</strong></td>
 </tr>
@@ -1521,6 +1525,10 @@ configuration:
 <tr>
 <td><strong>--aggregate-warnings</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;INT&gt;</em></a></td>
 <td>Aggregate warnings of the same type whenever more than INT occur; <em>default:</em> <strong>-1</strong></td>
+</tr>
+<tr>
+<td><strong>--create-folders</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;BOOL&gt;</em></a></td>
+<td>Create missing output directories; <em>default:</em> <strong>false</strong></td>
 </tr>
 <tr>
 <td><strong>-l</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FILE&gt;</em></a><br> <strong>--log</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FILE&gt;</em></a></td>
@@ -2664,7 +2672,7 @@ they may be grouped into multiple files as convenient.</p>
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 03 December 2026</i></small>
+            <br><small><i>This page was last edited on: 17 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

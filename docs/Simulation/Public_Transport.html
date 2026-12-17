@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 03 December 2026
+Last edit: 17 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -554,6 +554,7 @@ where a vehicle has to stop. For a complete list of attributes for the
 <code>stop</code> element of a vehicle see
 <a href="../Definition_of_Vehicles%2C_Vehicle_Types%2C_and_Routes.html#stops_and_waypoints">Definition_of_Vehicles,_Vehicle_Types,_and_Routes#Stops</a>.</p>
 <h1 id="passengers">Passengers<a class="headerlink" href="#passengers" title="Permanent link">#</a></h1>
+<p>Set <code>boardingClasses</code> or <code>unboardingClasses</code> on a vehicle's <code>&lt;stop&gt;</code> to control which person <a href="VehiclePermissions.html">vehicle classes</a> can board or leave there. Each attribute accepts a space-separated list or <code>all</code> (the default). An empty list closes the stop for that action. For example, <code>&lt;stop trainStop="yard" duration="30" boardingClasses="" unboardingClasses=""/&gt;</code> schedules an operational stop. Passengers already aboard can continue through the stop. Timetable routing uses the same access rules for boarding and leaving transit services.</p>
 <p><a href="../Specification/Persons.html#rides">Additional definitions are necessary if the persons using the public
 transport lines shall be modeled as
 well</a>.</p>
@@ -577,7 +578,7 @@ transport lines. The usage of this line data is explained at
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 03 December 2026</i></small>
+            <br><small><i>This page was last edited on: 17 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

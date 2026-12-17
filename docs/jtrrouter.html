@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 03 December 2026
+Last edit: 17 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -483,6 +483,10 @@ Files</a>.</p>
 <td>Backtrack on route if the detour is longer than the gap by FACTOR; <em>default:</em> <strong>10</strong></td>
 </tr>
 <tr>
+<td><strong>--repair.backtrack-stepwise</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;BOOL&gt;</em></a></td>
+<td>Backtrack in single-edge increments when repairing a route; <em>default:</em> <strong>false</strong></td>
+</tr>
+<tr>
 <td><strong>--mapmatch.distance</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FLOAT&gt;</em></a></td>
 <td>Maximum distance when mapping input coordinates (fromXY etc.) to the road network; <em>default:</em> <strong>100</strong></td>
 </tr>
@@ -664,6 +668,10 @@ Options</a>.</p>
 <td>Aggregate warnings of the same type whenever more than INT occur; <em>default:</em> <strong>-1</strong></td>
 </tr>
 <tr>
+<td><strong>--create-folders</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;BOOL&gt;</em></a></td>
+<td>Create missing output directories; <em>default:</em> <strong>false</strong></td>
+</tr>
+<tr>
 <td><strong>-l</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FILE&gt;</em></a><br> <strong>--log</strong> <a href="/docs/Basics/Notation.html#referenced_data_types"><em>&lt;FILE&gt;</em></a></td>
 <td>Writes all messages to FILE (implies verbose)</td>
 </tr>
@@ -731,7 +739,7 @@ Options</a>.</p>
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 03 December 2026</i></small>
+            <br><small><i>This page was last edited on: 17 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

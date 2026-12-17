@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 03 December 2026
+Last edit: 17 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -244,11 +244,18 @@ Last edit: 03 December 2026
 <td>A numeric string from <code>"0"</code> to <code>"1"</code>, inclusive, or an empty string.</td>
 <td>A number overrides the configured probability. An empty string clears the override and restores the configured probability.</td>
 </tr>
+<tr>
+<td><code>routeProbReroute.&lt;routeID&gt;</code></td>
+<td>A non-negative finite numeric string.</td>
+<td>Sets the probability weight of <code>&lt;routeID&gt;</code> in the active interval, adding the known route to the interval if absent. Setting <code>"0"</code> disables that route.</td>
+</tr>
 </tbody>
 </table>
-<p>Unsupported keys, unknown rerouter IDs, and invalid values raise a TraCI error. Read the effective probability with <a href="Rerouter_Value_Retrieval.html#parameter-retrieval-0x7e"><code>getParameter</code></a>.</p>
+<p>Unsupported keys, unknown rerouter IDs, unknown route IDs, inactive intervals, and invalid values raise a TraCI error. Read current values with <a href="Rerouter_Value_Retrieval.html#parameter_retrieval_0x7e"><code>getParameter</code></a>.</p>
 <pre><code class="language-python">traci.rerouter.setParameter(&quot;R1&quot;, &quot;probability&quot;, &quot;0.75&quot;)
 traci.rerouter.setParameter(&quot;R1&quot;, &quot;probability&quot;, &quot;&quot;)
+traci.rerouter.setParameter(&quot;R1&quot;, &quot;routeProbReroute.route1&quot;, &quot;0&quot;)
+traci.rerouter.setParameter(&quot;R1&quot;, &quot;routeProbReroute.route2&quot;, &quot;1&quot;)
 </code></pre>
                 </main>
           </div>
@@ -257,7 +264,7 @@ traci.rerouter.setParameter(&quot;R1&quot;, &quot;probability&quot;, &quot;&quot
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 03 December 2026</i></small>
+            <br><small><i>This page was last edited on: 17 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

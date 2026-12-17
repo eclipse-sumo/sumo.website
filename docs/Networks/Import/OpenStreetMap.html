@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 03 December 2026
+Last edit: 17 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -237,6 +237,9 @@ Last edit: 03 December 2026
                 </li>
                 <li class="nav-item" style="text-indent: 5px;">
                     <a href="#railway_signals" class="nav-link">• Railway signals</a>
+                </li>
+                <li class="nav-item" style="text-indent: 5px;">
+                    <a href="#features_under_construction" class="nav-link">• Features Under Construction</a>
                 </li>
             <li class="nav-item main"><a href="#editing_osm_networks">Editing OSM networks</a></li>
                 <li class="nav-item" style="text-indent: 5px;">
@@ -662,6 +665,8 @@ If only a specific selection of tags should be imported, this can be set with op
 <li>KEY=: imports all nodes with a tag where key is "railway:signal:KEY" (also supports giving a list)</li>
 <li><em>DEFAULT</em>: equivalent to option value "main=,combined="</li>
 </ul>
+<h2 id="features_under_construction">Features Under Construction<a class="headerlink" href="#features_under_construction" title="Permanent link">#</a></h2>
+<p>When setting option <strong>--construction-date YYYY-MM-DD</strong>, OSM ways and public-transport stop nodes tagged as <code>construction</code> or <code>proposed</code> (including <code>construction:*</code> and <code>proposed:*</code> prefixes) are promoted to their target type when <code>opening_date</code> is on or before the given date, and operational features with a future <code>opening_date</code>/<code>start_date</code> or a past <code>end_date</code> are excluded. Supported tag date formats are <code>YYYY</code>, <code>YYYY-MM</code>, <code>YYYY-MM-DD</code>, and ISO timestamps (<code>YYYY-MM-DDTHH:MM:SS...</code>).</p>
 <h1 id="editing_osm_networks">Editing OSM networks<a class="headerlink" href="#editing_osm_networks" title="Permanent link">#</a></h1>
 <h2 id="josm">JOSM<a class="headerlink" href="#josm" title="Permanent link">#</a></h2>
 <p><em>From George Dita, on 01.07.2009</em> <a href="https://josm.openstreetmap.de/">JOSM</a>
@@ -909,7 +914,7 @@ can be found on the website <a href="https://overpass-turbo.eu/">https://overpas
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 03 December 2026</i></small>
+            <br><small><i>This page was last edited on: 17 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>
