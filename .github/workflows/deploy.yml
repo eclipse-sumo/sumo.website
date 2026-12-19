@@ -19,6 +19,7 @@ jobs:
     - name: Checkout source Branch
       uses: actions/checkout@v6
       with:
+        path: website
         fetch-depth: 0  # to fetch all branches
         ref: 'source'
 
@@ -28,6 +29,7 @@ jobs:
         hugo-version: 'latest'
 
     - name: Build Hugo Site
+      working-directory: website
       run: |
         hugo --minify --environment ${{ inputs.hugo_config || 'default' }}
         if [ ! -d "public" ] || [ -z "$(ls -A public)" ]; then
@@ -45,21 +47,21 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt-get install -y plantuml
-        python -m pip install --upgrade pip
-        python -m pip install -r sumo/docs/web/requirements.txt
+        python -m venv mkdocs_env
+        mkdocs_env/bin/python -m pip install --upgrade pip
+        mkdocs_env/bin/python -m pip install -r sumo/docs/web/requirements.txt
 
     - name: Running mkdocs and pydoc
       run: |
         cd sumo/docs/web
-        SOURCE_DATE_EPOCH=0 mkdocs build --strict -d ../docs
-        # mv ../docs/Downloads.html ../docs/Downloads.php
-
-        # Removing all php code blocks
+        SOURCE_DATE_EPOCH=0 "$GITHUB_WORKSPACE/mkdocs_env/bin/mkdocs" build --strict -d ../docs
+        # Eclipse does not provide php, so instead of just renaming Downloads.html to Downloads.php, php code needs to be removed
         perl -0777 -i -pe 's#<\?php.*?\?>##gs' ../docs/Downloads.html
-        
-        ../../tools/build_config/buildPyDoc.py ../pydoc
+
+        "$GITHUB_WORKSPACE/mkdocs_env/bin/python" ../../tools/build_config/buildPyDoc.py ../pydoc
 
     - name: Get Commit Message
+      working-directory: website
       id: commit_message
       run: |
         COMMIT_MSG=$(jq -r '.commits[-1].message' "$GITHUB_EVENT_PATH" | sed ':a;N;$!ba;s/\n/ /g')
@@ -68,27 +70,24 @@ jobs:
         echo "EOF" >> $GITHUB_ENV
 
     - name: Backup Generated Files and Copy Other Relevant Files
+      working-directory: website
       run: |
         mkdir -p $HOME/temp
         cp -r public/* $HOME/temp/
-        mv sumo/docs/docs sumo/docs/pydoc $HOME/temp/
+        mv "$GITHUB_WORKSPACE/sumo/docs/docs" "$GITHUB_WORKSPACE/sumo/docs/pydoc" $HOME/temp/
         cp README.md $HOME/temp/
         cp lychee.toml $HOME/temp/
-
-    - name: List Files
-      run: |
         echo "Listing files in backup directory:"
         ls -l $HOME/temp/
 
     - name: Deploy to main Branch
+      working-directory: website
       env:
         ACTIONS_DEPLOY_TOKEN: ${{ secrets.ACTIONS_DEPLOY_TOKEN }}
         COMMIT_MESSAGE: ${{ env.commit_message }}
       run: |
-        # Switch to main branch
+        # Switch to main branch and clean
         git checkout main
-
-        # Clean up branch
         git clean -df
 
         # Restore files from backup
@@ -112,4 +111,4 @@ jobs:
       uses: lycheeverse/lychee-action@v2
       with:
         fail: true
-        args: --accept-timeouts --accept 200,202,401,403,415,418,429,500,502,503 -c lychee.toml --no-progress --root-dir ${{ github.workspace }} content
+        args: --accept-timeouts --accept 200,202,401,403,415,418,429,500,502,503 -c website/lychee.toml --no-progress --root-dir ${{ github.workspace }}/website website/content
