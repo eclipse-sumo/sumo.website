@@ -19,4 +19,6 @@ exclude = ['%7B%7BSource%7D%7D', '/sumo/images/logos/sumo-logo-white\.svg',
            'scholar\.google\.de', 'twitter\.com', 'vector\.com',
            'http://localhost:', 'https://www.bgu.tum.de/en/vt/home/',
            '^https://sumo-dlr-de\.translate\.goog/',
-           '^https://wiki\.openstreetmap\.org/', '^https://wiki\.dlr\.de/', '^https://doi\.org/10']
+           '^https://wiki\.openstreetmap\.org/', '^https://wiki\.dlr\.de/',
+           '^https://web\.archive\.org/web/',
+           '^https://doi\.org/10']
