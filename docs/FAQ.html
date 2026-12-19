@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 17 December 2026
+Last edit: 19 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -491,6 +491,9 @@ Last edit: 17 December 2026
                     <a href="#missing_characters_in_parameter_dialogs_ie_chinese_street_names_on_linux" class="nav-link">• Missing Characters in Parameter Dialogs (i.e. Chinese Street names) on Linux</a>
                 </li>
                 <li class="nav-item" style="text-indent: 5px;">
+                    <a href="#opengl_problems_on_macos_like_an_offset_between_mouse_click_position_and_mouse_cursor" class="nav-link">• OpenGL problems on macOS (like an offset between mouse click position and mouse cursor)</a>
+                </li>
+                <li class="nav-item" style="text-indent: 5px;">
                     <a href="#how_can_i_change_the_color_theme_of_sumo-gui_or_netedit" class="nav-link">• How can I change the color theme of sumo-gui or netedit?</a>
                 </li>
                 <li class="nav-item" style="text-indent: 5px;">
@@ -692,7 +695,7 @@ git commit -m &quot;your change message&quot; -s
 </ul>
 <p>If you wish to change multiple aspects of an application (i.e. fix two different
 bugs), please do a distinct pull request with the above structure for each individual change.</p>
-<p>If those changes are connected to a common topic, <a href="https://github.com/eclipse-sumo/sumo/issues/new">create a new issue</a> and reference the pull requests along with a description </p>
+<p>If those changes are connected to a common topic, <a href="https://github.com/eclipse-sumo/sumo/issues/new">create a new issue</a> and reference the pull requests along with a description</p>
 <h3 id="how_do_i_contribute_to_the_documentation">How do I contribute to the documentation?<a class="headerlink" href="#how_do_i_contribute_to_the_documentation" title="Permanent link">#</a></h3>
 <p>The documentation is part of the code repository so the same rules as in the previous question apply.
 If you just want to have a simple typo fixed you can always drop us a line at <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#115;&#117;&#109;&#111;&#64;&#100;&#108;&#114;&#46;&#100;&#101;">&#115;&#117;&#109;&#111;&#64;&#100;&#108;&#114;&#46;&#100;&#101;</a> or at <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#115;&#117;&#109;&#111;&#45;&#100;&#101;&#118;&#64;&#101;&#99;&#108;&#105;&#112;&#115;&#101;&#46;&#111;&#114;&#103;">&#115;&#117;&#109;&#111;&#45;&#100;&#101;&#118;&#64;&#101;&#99;&#108;&#105;&#112;&#115;&#101;&#46;&#111;&#114;&#103;</a>.</p>
@@ -929,8 +932,10 @@ and simply type <code>git pull</code>.</p>
   be aware of the fact that we can only give very limited support for
   older versions.</p>
 <h3 id="which_platforms_are_supported">Which platforms are supported?<a class="headerlink" href="#which_platforms_are_supported" title="Permanent link">#</a></h3>
-<p>We compile regularly under Windows 10 using Visual Studio 2019 and have daily builds on
-  Linux. SUMO can also be installed on macOS via Homebrew (or built from source).</p>
+<p>We support the platforms GitHub covers with its free action runners (Windows, macOS, ubuntu Linux on x64 and ARM).
+  There are also builds on the <a href="https://build.opensuse.org/package/show/science:dlr/sumo">open build service</a> and
+  on <a href="https://launchpad.net/~sumo/+archive/ubuntu/stable">launchpad</a> for other Linux distributions
+  and platforms but they usually do not run our test suites, so we cannot say anything about their real status.</p>
 <h4 id="which_python_version_and_package_manager_should_i_use">Which python version and package manager should I use?<a class="headerlink" href="#which_python_version_and_package_manager_should_i_use" title="Permanent link">#</a></h4>
 <p>Any <a href="https://devguide.python.org/versions/">Python version which still receives updates</a>
   should be fine. If you have the choice, use the one before the latest.
@@ -941,8 +946,9 @@ and simply type <code>git pull</code>.</p>
 <p>Different versions of SUMO generally do not interfere with each
   other. When setting environment variables such as <em>SUMO_HOME</em> or
   <em>PATH</em>, care must be taken to reference the desired directory. On
-  linux, the package manager will generally only offer a single
-  version. <a href="Installing/Linux_Build.html">All other versions must be built from source</a>.</p>
+  Linux, the package manager will generally only offer a single
+  version. The recommended way of having multiple versions side by side
+  is to use <a href="Downloads.html#python_packages_virtual_environments">Python's virtual environments</a>.</p>
 <h3 id="letters_and_words_are_represented_as_squares_in_sumo-gui_and_netedit">Letters and words are represented as squares in sumo-gui and netedit<a class="headerlink" href="#letters_and_words_are_represented_as_squares_in_sumo-gui_and_netedit" title="Permanent link">#</a></h3>
 <p>Make sure that your computer supports 3D Acceleration and graphical
   drivers are correctly installed and configured. It will probably not
@@ -1577,6 +1583,10 @@ If your computer supports it, run SUMO using the integrated graphics card (Contr
 <p>Set a higher gui delay to avoid desynchronization of gui and simulation (drawing and simulating run concurrently).</p>
 <h3 id="missing_characters_in_parameter_dialogs_ie_chinese_street_names_on_linux">Missing Characters in Parameter Dialogs (i.e. Chinese Street names) on Linux<a class="headerlink" href="#missing_characters_in_parameter_dialogs_ie_chinese_street_names_on_linux" title="Permanent link">#</a></h3>
 <p>Install the <a href="https://en.wikipedia.org/wiki/Noto_fonts">Noto Fonts</a> package for your distribution.</p>
+<h3 id="opengl_problems_on_macos_like_an_offset_between_mouse_click_position_and_mouse_cursor">OpenGL problems on macOS (like an offset between mouse click position and mouse cursor)<a class="headerlink" href="#opengl_problems_on_macos_like_an_offset_between_mouse_click_position_and_mouse_cursor" title="Permanent link">#</a></h3>
+<p>This is a <a href="https://github.com/XQuartz/XQuartz/issues/505">known XQuartz bug</a>.
+Try updating XQuartz or <code>export GALLIUM_DRIVER=llvmpipe</code> in the same shell you run
+sumo-gui or netedit from. This switches to software rendering for OpenGL and may help with other problems too.</p>
 <h3 id="how_can_i_change_the_color_theme_of_sumo-gui_or_netedit">How can I change the color theme of sumo-gui or netedit?<a class="headerlink" href="#how_can_i_change_the_color_theme_of_sumo-gui_or_netedit" title="Permanent link">#</a></h3>
 <p>SUMO uses the fox-toolkit which permits <a href="http://www.fox-toolkit.org/registry.html">system-wide and per-application settings</a> that can be customized by the user.
 Under windows these settings must be configured using <code>regedit</code> i.e. at the registry location <code>Computer\HKEY_CURRENT_USER\SOFTWARE\sumo-gui\SUMO GUI\SETTINGS</code></p>
@@ -1710,7 +1720,7 @@ As a work-around you can <a href="https://askubuntu.com/questions/1399383/how-to
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 17 December 2026</i></small>
+            <br><small><i>This page was last edited on: 19 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

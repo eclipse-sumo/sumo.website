@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 17 December 2026
+Last edit: 19 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -273,12 +273,15 @@ Last edit: 17 December 2026
 <li>Fixed bug where pedestrians walked outside walkingarea shape <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/15041" title="GitHub Issue eclipse-sumo/sumo #15041">#15041</a></li>
 <li>Fixed crash when multiple collisions happen on the same lane <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/8842" title="GitHub Issue eclipse-sumo/sumo #8842">#8842</a></li>
 <li>Actuated traffic lights no longer enforce the initial <code>minDur</code> when simulation begins after step 0 <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/19339" title="GitHub Issue eclipse-sumo/sumo #19339">#19339</a></li>
+<li>Actuated traffic lights no enforce initial <code>maxDur</code> when simulation begins after stop 0 <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/20662" title="GitHub Issue eclipse-sumo/sumo #20662">#20662</a></li>
+<li>Fixed invalid routes when the loaded network does not use permissions but rerouters (or TraCI) set permissions <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/5261" title="GitHub Issue eclipse-sumo/sumo #5261">#5261</a></li>
 </ul>
 </li>
 </ul>
 <ul>
 <li>netedit<ul>
 <li>Fixed crash when attempting to create an overheadWire <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/20180" title="GitHub Issue eclipse-sumo/sumo #20180">#20180</a></li>
+<li>Fixed rendering of poly lineWidth and shape names <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/20802" title="GitHub Issue eclipse-sumo/sumo #20802">#20802</a></li>
 </ul>
 </li>
 </ul>
@@ -312,12 +315,17 @@ Last edit: 17 December 2026
 <li>TraCI<ul>
 <li>Context subscription to vehicle id list or count now takes into account the context radius <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/3473" title="GitHub Issue eclipse-sumo/sumo #3473">#3473</a></li>
 <li>Fixed crash on <code>person.appendStage</code> and <code>person.eplaceStage</code> with an invalid stage type <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/20722" title="GitHub Issue eclipse-sumo/sumo #20722">#20722</a></li>
+<li>Fixed crash on <code>trafficlight.getNextSwitch</code> when called on a rail signal <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/20810" title="GitHub Issue eclipse-sumo/sumo #20810">#20810</a></li>
+<li>Fixed crash on <code>person.setType</code> with the person's current type <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/20812" title="GitHub Issue eclipse-sumo/sumo #20812">#20812</a></li>
+<li>Fixed freeze on <code>vehicletype.setSpeedFactor</code> or <code>setSpeedDeviation</code> when the resulting distribution is not viable <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/20814" title="GitHub Issue eclipse-sumo/sumo #20814">#20814</a></li>
+<li>Fixed bug where <code>vehicle.moveToXY</code> does not map to the opposite direction lane <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/2835" title="GitHub Issue eclipse-sumo/sumo #2835">#2835</a></li>
 </ul>
 </li>
 </ul>
 <ul>
 <li>tools<ul>
 <li>randomTrips.py: Option <strong>--error-log</strong> now preserves routing errors from the initial random sampling <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/20161" title="GitHub Issue eclipse-sumo/sumo #20161">#20161</a></li>
+<li>gtfs2pt.py: Fixed invalid filtering of GTFS stops by network boundary <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/20766" title="GitHub Issue eclipse-sumo/sumo #20766">#20766</a></li>
 </ul>
 </li>
 </ul>
@@ -327,7 +335,10 @@ Last edit: 17 December 2026
 <li>CarFollowModel "Rail" now supports driver imperfect (vType attribute "sigma") <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/19968" title="GitHub Issue eclipse-sumo/sumo #19968">#19968</a>  </li>
 <li>Edges now support attribute 'grade' to override the slope computed from z-coordinates <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/20160" title="GitHub Issue eclipse-sumo/sumo #20160">#20160</a></li>
 <li>Edges now support attribute 'curvature' to override curvature computed from geometry (i.e. for abstract networks) <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18139" title="GitHub Issue eclipse-sumo/sumo #18139">#18139</a></li>
-<li>speedup <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/11433" title="GitHub Issue eclipse-sumo/sumo #11433">#11433</a>, <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/19388" title="GitHub Issue eclipse-sumo/sumo #19388">#19388</a>, <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/19398" title="GitHub Issue eclipse-sumo/sumo #19398">#19398</a>, <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/19597" title="GitHub Issue eclipse-sumo/sumo #19597">#19597</a>, <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/20341" title="GitHub Issue eclipse-sumo/sumo #20341">#20341</a>, <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/19818" title="GitHub Issue eclipse-sumo/sumo #19818">#19818</a>, <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/19586" title="GitHub Issue eclipse-sumo/sumo #19586">#19586</a></li>
+<li>Custom connection permissions now take effect in networks without internal lanes <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/14604" title="GitHub Issue eclipse-sumo/sumo #14604">#14604</a></li>
+<li>Custom connection speeds now take effect in networks without internal lanes <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/20806" title="GitHub Issue eclipse-sumo/sumo #20806">#20806</a></li>
+<li>Added option <strong>--lower-departspeed</strong> which ensures vehicles with a numerical departSpeed value can depart if static limits (i.e. road speed) require a lower value <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/17852" title="GitHub Issue eclipse-sumo/sumo #17852">#17852</a></li>
+<li>speedup <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/11433" title="GitHub Issue eclipse-sumo/sumo #11433">#11433</a>, <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/19388" title="GitHub Issue eclipse-sumo/sumo #19388">#19388</a>, <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/19398" title="GitHub Issue eclipse-sumo/sumo #19398">#19398</a>, <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/19597" title="GitHub Issue eclipse-sumo/sumo #19597">#19597</a>, <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/20341" title="GitHub Issue eclipse-sumo/sumo #20341">#20341</a>, <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/19818" title="GitHub Issue eclipse-sumo/sumo #19818">#19818</a>, <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/19586" title="GitHub Issue eclipse-sumo/sumo #19586">#19586</a>, <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/19538" title="GitHub Issue eclipse-sumo/sumo #19538">#19538</a>, <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/19594" title="GitHub Issue eclipse-sumo/sumo #19594">#19594</a>, <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/19565" title="GitHub Issue eclipse-sumo/sumo #19565">#19565</a></li>
 </ul>
 </li>
 </ul>
@@ -342,6 +353,7 @@ Last edit: 17 December 2026
 <li>OSM now parsing maxspeed:lanes <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/6879" title="GitHub Issue eclipse-sumo/sumo #6879">#6879</a></li>
 <li>OSM import now considers option <strong>--construction-date</strong> when deciding on feature import <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/8555" title="GitHub Issue eclipse-sumo/sumo #8555">#8555</a></li>
 <li>now supporting edge attributes 'curvature' and 'grade' <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/20160" title="GitHub Issue eclipse-sumo/sumo #20160">#20160</a>, <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18139" title="GitHub Issue eclipse-sumo/sumo #18139">#18139</a></li>
+<li>VISUM import now supports public transport stops that are defined independent of roads <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/8412" title="GitHub Issue eclipse-sumo/sumo #8412">#8412</a></li>
 </ul>
 </li>
 </ul>
@@ -354,6 +366,7 @@ Last edit: 17 December 2026
 <ul>
 <li>meso<ul>
 <li>Now supports option <strong>--weights.separate-turns</strong> <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/19943" title="GitHub Issue eclipse-sumo/sumo #19943">#19943</a></li>
+<li>speedup <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/20879" title="GitHub Issue eclipse-sumo/sumo #20879">#20879</a></li>
 </ul>
 </li>
 </ul>
@@ -362,6 +375,16 @@ Last edit: 17 December 2026
 <li>Added vehicle context menu function 'show stops' to list all past and upcoming stops and their attributes in tabular form <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/20357" title="GitHub Issue eclipse-sumo/sumo #20357">#20357</a></li>
 <li>Added vehicle coloring schemes 'by time since departure' and 'by distance traveled' <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/3311" title="GitHub Issue eclipse-sumo/sumo #3311">#3311</a></li>
 <li>Lane-to-lane connection arrows are now drawn with an outline to ensure contrast on all backgrounds <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/20776" title="GitHub Issue eclipse-sumo/sumo #20776">#20776</a></li>
+<li>Lane-to-lane-connection arrows are now shifted when drawing bidi-edges in 'spread' mode <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/20774" title="GitHub Issue eclipse-sumo/sumo #20774">#20774</a></li>
+<li>Now support attribute 'name' for POIs and polys <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/12673" title="GitHub Issue eclipse-sumo/sumo #12673">#12673</a></li>
+<li>Added open-recent menu for view settings files in the view settings dialog <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/20770" title="GitHub Issue eclipse-sumo/sumo #20770">#20770</a></li>
+<li>POIs with an image file and undefined color now default to 'white' to avoid tainting the image <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/1974" title="GitHub Issue eclipse-sumo/sumo #1974">#1974</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li>TraCI<ul>
+<li><a href="TraCI/Change_Rerouter_State.html">traci.rerouter.setParameter</a> can now be used to change the probabilities for <code>&lt;routeProbReroute&gt;</code> <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/13214" title="GitHub Issue eclipse-sumo/sumo #13214">#13214</a></li>
 </ul>
 </li>
 </ul>
@@ -369,7 +392,11 @@ Last edit: 17 December 2026
 <li>tools<ul>
 <li>gtfs2pt.py: GTFS extension vehicle_categories.txt is now supported <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/17931" title="GitHub Issue eclipse-sumo/sumo #17931">#17931</a></li>
 <li>gtfs2pt.py: Speed up GTFS parsing <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/20594" title="GitHub Issue eclipse-sumo/sumo #20594">#20594</a></li>
+<li>gtfs2pt.py: Now supports loading multiple GTFS (zip) files at once <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/18676" title="GitHub Issue eclipse-sumo/sumo #18676">#18676</a></li>
 <li>osmCheck.py: New tool for for pre-import OSM tag consistency and continuity checks <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/20300" title="GitHub Issue eclipse-sumo/sumo #20300">#20300</a></li>
+<li>inferVehicleCategories.py: New tool that synthesizes GTFS vehicle_category data based on service names <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/20334" title="GitHub Issue eclipse-sumo/sumo #20334">#20334</a></li>
+<li>generateRailSignalConstraints.py: Now recognizes order change (plan vs actual) in bidi section <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/14559" title="GitHub Issue eclipse-sumo/sumo #14559">#14559</a></li>
+<li>all tools now resolve relative paths in a config file relative to the config <a class="gh-link gh-issue" href="https://github.com/eclipse-sumo/sumo/issues/13479" title="GitHub Issue eclipse-sumo/sumo #13479">#13479</a></li>
 </ul>
 </li>
 </ul>
@@ -1581,7 +1608,7 @@ Last edit: 17 December 2026
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 17 December 2026</i></small>
+            <br><small><i>This page was last edited on: 19 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>
