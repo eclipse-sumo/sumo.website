@@ -16,12 +16,18 @@ runs:
   using: composite
   steps:
     - name: Restore link history
-      # save and restore are separated to reliably save the cache even when the check fails
-      uses: actions/cache/restore@v6
-      with:
-        path: link-history.json
-        key: link-history-${{ github.run_id }}
-        restore-keys: link-history-
+      # a cache is not used because it gets evicted when the repository is over its cache quota
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        for run_id in $(gh run list --repo "$GITHUB_REPOSITORY" --workflow "$GITHUB_WORKFLOW" --event schedule \
+                        --status completed --limit 5 --json databaseId --jq '.[].databaseId'); do
+          if gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name link-history; then
+            echo "restored link history from run $run_id"
+            break
+          fi
+        done || true
 
     - name: Lychee Link Checker
       uses: lycheeverse/lychee-action@v2
@@ -40,6 +46,7 @@ runs:
         old = {}
         if os.path.exists("link-history.json"):
             old = json.load(open("link-history.json"))
+        print(f"history has {len(old)} entries")
         report = json.load(open("lychee/out.json"))
         days, files = {}, {}
         for source, errs in [*report["error_map"].items(), *report["timeout_map"].items()]:
@@ -66,7 +73,8 @@ runs:
 
     - name: Save link history
       if: always() && inputs.save-history == 'true'
-      uses: actions/cache/save@v6
+      uses: actions/upload-artifact@v7
       with:
+        name: link-history
         path: link-history.json
-        key: link-history-${{ github.run_id }}
+        retention-days: 14
