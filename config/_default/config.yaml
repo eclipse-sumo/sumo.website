@@ -1,7 +1,7 @@
 ############################ Default configuration #########################
 
 baseURL: "https://eclipse.dev/sumo"
-languageCode: "en-us"
+locale: "en-us"
 title: "Eclipse SUMO - Simulation of Urban MObility"
 disableKinds: ["taxonomy"]
 theme: "sumo-theme"
