@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 19 December 2026
+Last edit: 24 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -277,7 +277,7 @@ type:</p>
 <pre><code class="language-xml">&lt;vType id=&quot;bike&quot; vClass=&quot;bicycle&quot;/&gt;
 &lt;vehicle type=&quot;bike&quot; .../&gt;
 </code></pre>
-<p>Note, that that the <code>guiShape="bicycle"</code> along with <a href="../Vehicle_Type_Parameter_Defaults.html">sensible default
+<p>Note, that the <code>guiShape="bicycle"</code> along with <a href="../Vehicle_Type_Parameter_Defaults.html">sensible default
 parameters</a> are
 automatically used when specifying <code>vClass="bicycle"</code>. By adapting <a href="../Definition_of_Vehicles%2C_Vehicle_Types%2C_and_Routes.html#vehicle_types">vType-parameters for
 acceleration,deceleration,maximumSpeed,etc..</a>
@@ -305,7 +305,7 @@ different cyclist types can be modeled.</p>
 <li>jmStoplineGap = 0.5 (Stopping distance in front of priority / TL-controlled stop line)</li>
 </ul>
 <h3 id="speed_limits">Speed limits<a class="headerlink" href="#speed_limits" title="Permanent link">#</a></h3>
-<p>Bicycles are usually not limited by the road speed limit but rather by individual preferences. This cannot easily be modeled by vType attribute <code>maxSpeed</code> because it is not subject the the randomly chosen personal <code>speedFactor</code> (unless <code>carFollowModel="KraussPS"</code> is set). Instead, bicycle speed is limited by <code>desiredMaxSpeed</code> (multiplied by the individual speedFactor). For this reason, the <code>desiredMaxSpeed &lt; maxSpeed</code> by default.</p>
+<p>Bicycles are usually not limited by the road speed limit but rather by individual preferences. This cannot easily be modeled by vType attribute <code>maxSpeed</code> because it is not subject to the randomly chosen personal <code>speedFactor</code> (unless <code>carFollowModel="KraussPS"</code> is set). Instead, bicycle speed is limited by <code>desiredMaxSpeed</code> (multiplied by the individual speedFactor). For this reason, the <code>desiredMaxSpeed &lt; maxSpeed</code> by default.</p>
 <p>To model the effect of slopes on bicycle speed (only with <code>carFollowModel="KraussPS"</code>), it is necessary that the <code>desiredMaxSpeed</code> is above the "power limit" (<code>maxSpeed</code>).
 The slope-dependent speed is scaled according to <code>maxSpeed * speedFactor</code> which results in the follow behavior:</p>
 <ul>
@@ -405,7 +405,7 @@ the road) must yield to straight-going vehicles.</p>
 1. move straight across, and then
 2. turn 90° left and then move straight across</p>
 <p>By default, <a href="../netconvert.html">netconvert</a> generates a wide curve rather than going straight twice as above. To change this behavior, connection attribute <code>indirect="true"</code> may be set by the user.</p>
-<p>If fine grained control of the the geometry of the indirect left turn is needed, it is also possible to set <a href="../Netedit/editModesNetwork.html#edit_connections">custom shapes for these internal lanes</a>. To adjust the waiting position of the bicycle (the point where the first stage ends), <a href="../Netedit/editModesNetwork.html#edit_connections">connection attribute 'contPos' must be set</a>.</p>
+<p>If fine grained control of the geometry of the indirect left turn is needed, it is also possible to set <a href="../Netedit/editModesNetwork.html#edit_connections">custom shapes for these internal lanes</a>. To adjust the waiting position of the bicycle (the point where the first stage ends), <a href="../Netedit/editModesNetwork.html#edit_connections">connection attribute 'contPos' must be set</a>.</p>
 <p>To define a controlled indirect turn where both stages respect the traffic light corresponding to the current movement direction another custom setting is needed. The first part of the left-turn connection will be controlled automatically by the traffic light according to the 'linkIndex' attribute of the connection.
 The second part can be controlled by <a href="../Netedit/editModesNetwork.html#edit_connections">setting the optional attribute 'linkIndex2'</a>. The easiest setup is to copy the linkIndex that controls the movement of vehicles (or pedestrians) going straight from right to left. In addition, parallel waiting of bicycles/motorpads in front of an intersection can be achieved by activating the <a href="SublaneModel.html">Sublane-Model</a>.</p>
 <p>Sometimes, bicycles/motorpads do not wait side by side properly. The following parameters can help to solve/improve this issue.</p>
@@ -461,7 +461,7 @@ The second part can be controlled by <a href="../Netedit/editModesNetwork.html#e
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 19 December 2026</i></small>
+            <br><small><i>This page was last edited on: 24 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

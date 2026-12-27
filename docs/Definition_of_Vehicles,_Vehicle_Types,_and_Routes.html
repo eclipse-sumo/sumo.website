@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 19 December 2026
+Last edit: 24 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -792,6 +792,10 @@ In this case the edge of the first stop will be used as the 'from'-edge and the 
 <p>Using the <code>depart...</code> and
 <code>arrival...</code>-attributes, it is possible to
 control how a vehicle is inserted into the network and how it leaves it.</p>
+<p>Except for the departure time itself, these attributes may also be set on a
+<code>vType</code>. They then act as defaults for vehicles using that type, including
+vehicles sampled from a <code>vTypeDistribution</code>. Explicit attributes on a vehicle,
+trip or flow take precedence over the type defaults.</p>
 <h3 id="depart">depart<a class="headerlink" href="#depart" title="Permanent link">#</a></h3>
 <p>Determines the time at which the vehicle enters the network (for <code>&lt;flow&gt;</code> the
 value of <strong>begin</strong> is used instead). If there is not enough space in the
@@ -3221,7 +3225,7 @@ defining them for the vehicle or the vehicle type in the following way:</p>
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 19 December 2026</i></small>
+            <br><small><i>This page was last edited on: 24 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>

@@ -1,7 +1,7 @@
 <!--
 MkDocs version : 1.6.1
 Build Date UTC : 01 January 1970 00:00:00
-Last edit: 19 December 2026
+Last edit: 24 December 2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -373,7 +373,7 @@ You can put any number of counting attributes in the same <code>&lt;edgeRelation
 <li><strong>--junction-taz</strong>: avoid cars that start or arrive in the "wrong" direction (avoiding the need for a turn-around after departure or before arrival)</li>
 <li><strong>--min-distance</strong>: restricting short routes increases the chance that routes passing multiple counting locations are generated</li>
 <li><strong>--speed-exponent</strong>, <strong>--lanes</strong>: both options can be used to increase routes starting and ending on "important" roads. This combines well with the <strong>--fringe-factor</strong>-option to generate many routes that enter and leave the network on major roads.</li>
-<li><strong>--random-routing-factor</strong>: randomly disturb the route choice so that trips with the same origin and destination may use different routes. Values must be larger than 1. A value of 2 may change the apparent travel time on an edge by up to to between 100% and 200% of its empty-network-travel-time. This ensures that the resulting routes take at most twice as long as the "fastest" route. The value is randomized anew for each vehicle so there are no systematic biases.</li>
+<li><strong>--random-routing-factor</strong>: randomly disturb the route choice so that trips with the same origin and destination may use different routes. Values must be larger than 1. A value of 2 may change the apparent travel time on an edge by up to between 100% and 200% of its empty-network-travel-time. This ensures that the resulting routes take at most twice as long as the "fastest" route. The value is randomized anew for each vehicle so there are no systematic biases.</li>
 <li><strong>--edge-type-file</strong>: Load edge-type or routing-type weight factors for generating origins and destinations. Put a type ID and factor on each line, for example <code>primary 4</code> and <code>residential 0.25</code>. Use <strong>--weights-output-prefix weights</strong> to <a href="Trip.html#customized_weights">check the resulting departure and arrival weights</a>.</li>
 <li>Use <strong>--edge-type-probability-file</strong> to set a target share by routing type. A file containing <code>highway.primary 0.55</code> assigns 55% of each departure and arrival draw to primary roads and 45% to the remaining types. You can <a href="Trip.html#edge-type-probabilities">combine road-type and fringe probabilities</a> when the eligible edges support both.</li>
 <li><strong>--marouter</strong>: compute routes with macroscopic assignment. These routes consider traffic conditions and therefore give more variety compared to default duarouter outputs (fastest-routes-in-empty-network).</li>
@@ -635,7 +635,7 @@ Then it calls jtrrouter in the background.</p>
 
         <footer class="col-md-12">
           
-            <br><small><i>This page was last edited on: 19 December 2026</i></small>
+            <br><small><i>This page was last edited on: 24 December 2026</i></small>
           
           <hr>
             <p>Copyright &copy; 2001-2026 German Aerospace Center (DLR) and others.</p>
