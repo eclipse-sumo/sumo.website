@@ -56,7 +56,9 @@ jobs:
         cd sumo/docs/web
         SOURCE_DATE_EPOCH=0 "$GITHUB_WORKSPACE/mkdocs_env/bin/mkdocs" build --strict -d ../docs
         # Eclipse does not provide php, so instead of just renaming Downloads.html to Downloads.php, php code needs to be removed
-        perl -0777 -i -pe 's#<\?php.*?\?>##gs' ../docs/Downloads.html
+        sed -z -E -i 's#<\?php([^?]|\?[^>])*\?>##g' ../docs/Downloads.html
+        # Point release downloads to sourceforge
+        sed -E -i 's#https://sumo.dlr.de/releases/([0-9.]+)/([^"]+)"#https://sourceforge.net/projects/sumo/files/sumo/version%20\1/\2/download"#g' ../docs/Downloads.html
 
         "$GITHUB_WORKSPACE/mkdocs_env/bin/python" ../../tools/build_config/buildPyDoc.py ../pydoc
 

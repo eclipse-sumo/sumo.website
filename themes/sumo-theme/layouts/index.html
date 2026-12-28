@@ -8,16 +8,16 @@
         <p>Welcome to Eclipse <b>SUMO</b> (Simulation of Urban MObility), an open source, highly portable, microscopic and continuous multi-modal traffic simulation package designed to handle large networks.</p>
 
       <p><div class="btn-group">
-        <a href="https://sumo.dlr.de/releases/{{ $.Site.Params.Version }}/sumo-win64-{{ $.Site.Params.Version }}.msi" id="download-button" type="button" class="btn btn-success" style="-webkit-appearance: none; box-shadow: 0 8px 36px -3px rgba(20,45,100,.35);">SUMO {{ $.Site.Params.Version }} for Windows 64-bit</a>
+        <a href="{{ printf $.Site.Params.releaseURL $.Site.Params.Version (print "sumo-win64-" $.Site.Params.Version ".msi") }}" id="download-button" type="button" class="btn btn-success" style="-webkit-appearance: none; box-shadow: 0 8px 36px -3px rgba(20,45,100,.35);">SUMO {{ $.Site.Params.Version }} for Windows 64-bit</a>
         <button type="button" class="btn btn-success dropdown-toggle dropdown-toggle-split" data-toggle="dropdown"><span class="caret"></span></button>
         <div class="dropdown-menu download-menu">
-          <a class="dropdown-item" href="{{ $.Site.Params.docsURL }}/Downloads.php#sources"><i class="fas fa-file-code"></i> Sources</a>
-          <a class="dropdown-item" href="{{ $.Site.Params.docsURL }}/Downloads.php#windows"><i class="fab fa-windows"></i> Windows</a>
-          <a class="dropdown-item" href="{{ $.Site.Params.docsURL }}/Downloads.php#linux"><i class="fab fa-linux"></i> Linux</a>
-          <a class="dropdown-item" href="{{ $.Site.Params.docsURL }}/Downloads.php#macos"><i class="fab fa-apple"></i> macOS</a>
+          <a class="dropdown-item" href="{{ $.Site.Params.downloadsURL | absURL }}#sources"><i class="fas fa-file-code"></i> Sources</a>
+          <a class="dropdown-item" href="{{ $.Site.Params.downloadsURL | absURL }}#windows"><i class="fab fa-windows"></i> Windows</a>
+          <a class="dropdown-item" href="{{ $.Site.Params.downloadsURL | absURL }}#linux"><i class="fab fa-linux"></i> Linux</a>
+          <a class="dropdown-item" href="{{ $.Site.Params.downloadsURL | absURL }}#macos"><i class="fab fa-apple"></i> macOS</a>
         </div>
       </div>
-    <br><a href="{{ $.Site.Params.docsURL }}/Downloads.php#sumo_-_latest_development_version" class="green-text"><small>Latest Development Version (Nightly Snapshots) <i class="fas fa-angle-right"></i></small></a>
+    <br><a href="{{ $.Site.Params.downloadsURL | absURL }}#sumo_-_latest_development_version" class="green-text"><small>Latest Development Version (Nightly Snapshots) <i class="fas fa-angle-right"></i></small></a>
     <br><a href="https://sourceforge.net/projects/sumo/files/sumo/" class="green-text"><small>Older releases <i class="fas fa-angle-right"></i></small></a></p>
 
     <a class="github-button" href="https://github.com/eclipse-sumo/sumo" data-size="large" class="btn btn-social-icon btn-lg btn-github"><span class="fab fa-github"> View on GitHub</span></a>
@@ -28,22 +28,22 @@
 
 <script>
   var Name = "Download SUMO";
-  var DownloadLink = "{{ $.Site.Params.docsURL }}/Downloads.php";
+  var DownloadLink = "{{ $.Site.Params.downloadsURL | absURL }}";
   if (navigator.appVersion.indexOf("Win") != -1) {
     Name = "SUMO {{ $.Site.Params.Version }} for Windows 64-bit";
-    DownloadLink = "https://sumo.dlr.de/releases/{{ $.Site.Params.Version }}/sumo-win64-{{ $.Site.Params.Version }}.msi";
+    DownloadLink = "{{ printf $.Site.Params.releaseURL $.Site.Params.Version (print "sumo-win64-" $.Site.Params.Version ".msi") }}";
     }
   if (navigator.appVersion.indexOf("Mac") != -1) {
     Name =  "SUMO {{ $.Site.Params.Version }} pkg installer for macOS";
-    DownloadLink = "https://sumo.dlr.de/releases/{{ $.Site.Params.Version }}/sumo-{{ $.Site.Params.Version }}.pkg";
+    DownloadLink = "{{ printf $.Site.Params.releaseURL $.Site.Params.Version (print "sumo-" $.Site.Params.Version ".pkg") }}";
     }
   if (navigator.appVersion.indexOf("X11") != -1) {
   Name = "SUMO {{ $.Site.Params.Version }} for Linux";
-  DownloadLink = "{{ $.Site.Params.docsURL }}/Downloads.php#linux_binaries";
+  DownloadLink = "{{ $.Site.Params.downloadsURL | absURL }}#linux_binaries";
   }
   if (navigator.appVersion.indexOf("Linux") != -1) {
   Name = "SUMO {{ $.Site.Params.Version }} for Linux";
-  DownloadLink = "{{ $.Site.Params.docsURL }}/Downloads.php#linux_binaries";
+  DownloadLink = "{{ $.Site.Params.downloadsURL | absURL }}#linux_binaries";
   }
   var link = document.getElementById("download-button");
     link.setAttribute("href", DownloadLink);
@@ -290,7 +290,7 @@
             <i class="fas fa-tachometer-alt fa-stack-1x fa-inverse"></i>
           </span>
           <h4 class="feature-heading">Performance</h4>
-          <p class="text-muted">Boost your simulation with an unlimited network size, an unlimited amount of simulated vehicles and an unlimited simulation time<a href="{{ $.Site.Params.docsURL }}/FAQ.html#are_there_any_limits_in_regard_to_the_size_of_a_simulation_scenario">*</a></p>
+          <p class="text-muted">Boost your simulation with an unlimited network size, an unlimited amount of simulated vehicles and an unlimited simulation time<a href="{{ $.Site.Params.docsURL | absURL }}/FAQ.html#are_there_any_limits_in_regard_to_the_size_of_a_simulation_scenario">*</a></p>
         </div>
 
         <div class="col-md-4 mb-5">

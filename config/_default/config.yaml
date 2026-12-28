@@ -19,6 +19,8 @@ params:
   favicon: "images/favicon.svg"
   logo: "images/logos/sumo-logo-white.svg"
   docsURL: "https://sumo.dlr.de/docs"
+  downloadsURL: "https://sumo.dlr.de/docs/Downloads.php"
+  releaseURL: "https://sumo.dlr.de/releases/%[1]s/%[2]s"
   githubEditURL: "https://github.com/eclipse-sumo/sumo.website/edit/source/content/"
   Version: "1.29.0"
   DOI: "10.5281/zenodo.24760539"

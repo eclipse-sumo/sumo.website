@@ -2,40 +2,40 @@
 
 main:
     - name: "Documentation"
-      url: "https://eclipse.dev/sumo/docs/"
+      url: "docs/"
       weight: 2
     - name: "Downloads"
-      url: "https://eclipse.dev/sumo/docs/Downloads.html"
+      url: "docs/Downloads.html"
       weight: 3
     - name: "ChangeLog"
       parent: "About"
-      url: "https://eclipse.dev/sumo/docs/ChangeLog.html"
+      url: "docs/ChangeLog.html"
       weight: 3
     - name: "Projects"
       parent: "References"
-      url: "https://eclipse.dev/sumo/docs/Other/Projects.html"
+      url: "docs/Other/Projects.html"
       weight: 1
     - name: "Publications"
       parent: "References"
-      url: "https://eclipse.dev/sumo/docs/Publications.html"
+      url: "docs/Publications.html"
       weight: 2
     - name: "Contributed extensions"
       parent: "References"
-      url: "https://eclipse.dev/sumo/docs/Contributed/index.html"
+      url: "docs/Contributed/index.html"
       weight: 3
     - name: "FAQ"
       parent: "Support"
-      url: "https://eclipse.dev/sumo/docs/FAQ.html"
+      url: "docs/FAQ.html"
       weight: 1
     - name: "Tutorials"
       parent: "Support"
-      url: "https://eclipse.dev/sumo/docs/Tutorials/index.html"
+      url: "docs/Tutorials/index.html"
       weight: 2
     - name: "Pydoc Documentation"
       parent: "Support"
-      url: "https://eclipse.dev/sumo/pydoc/"
+      url: "pydoc/"
       weight: 4
     - name: "Developer Documentation"
       parent: "Support"
-      url: "https://eclipse.dev/sumo/docs/Developer/index.html"
+      url: "docs/Developer/index.html"
       weight: 6

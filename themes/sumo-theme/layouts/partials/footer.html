@@ -26,11 +26,11 @@
                   <div class="col-md text-left"><b>SUMO</b>
                   <ul class="ul-no-bullet">
                   <li><a href="{{ `about/` | absURL }}">About</a></li>
-                  <li><a href="{{ $.Site.Params.docsURL }}/Downloads.php">Downloads</a></li>
-                  <li><a href="{{ $.Site.Params.docsURL }}/ChangeLog.html">ChangeLog</a></li>
-                  <li><a href="{{ $.Site.Params.docsURL }}/Libraries_Licenses.html">License</a></li>
-                  <li><a href="{{ $.Site.Params.docsURL }}/Other/Projects.html">Projects using SUMO</a></li>
-                  <li><a href="{{ $.Site.Params.docsURL }}/Publications.html">Publications</a></li>
+                  <li><a href="{{ $.Site.Params.downloadsURL | absURL }}">Downloads</a></li>
+                  <li><a href="{{ $.Site.Params.docsURL | absURL }}/ChangeLog.html">ChangeLog</a></li>
+                  <li><a href="{{ $.Site.Params.docsURL | absURL }}/Libraries_Licenses.html">License</a></li>
+                  <li><a href="{{ $.Site.Params.docsURL | absURL }}/Other/Projects.html">Projects using SUMO</a></li>
+                  <li><a href="{{ $.Site.Params.docsURL | absURL }}/Publications.html">Publications</a></li>
                   <li><a href="{{ `logo/` | absURL }}">Logos and Branding</a></li>
                   </ul>
                   </div>
@@ -56,11 +56,11 @@
                   <div class="col-md text-left"><b>Support & Training</b>
                     <ul class="ul-no-bullet">
                     <li><a href="{{ `contact/` | absURL }}">Contact us</a></li>
-                    <li><a href="{{ $.Site.Params.docsURL }}/FAQ.html">FAQ</a></li>
-                    <li><a href="{{ $.Site.Params.docsURL }}/index.html">Documentation</a></li>
-                    <li><a href="{{ $.Site.Params.docsURL }}/Developer/index.html">Developer Documentation</a></li>
+                    <li><a href="{{ $.Site.Params.docsURL | absURL }}/FAQ.html">FAQ</a></li>
+                    <li><a href="{{ $.Site.Params.docsURL | absURL }}/index.html">Documentation</a></li>
+                    <li><a href="{{ $.Site.Params.docsURL | absURL }}/Developer/index.html">Developer Documentation</a></li>
                     <li><a href="https://sumo.dlr.de/daily/doxygen/">Doxygen Documentation</a></li>
-                    <li><a href="{{ $.Site.Params.docsURL }}/Tutorials/index.html">Tutorials</a></li>
+                    <li><a href="{{ $.Site.Params.docsURL | absURL }}/Tutorials/index.html">Tutorials</a></li>
                     <li><a href="https://github.com/eclipse-sumo/sumo/issues">Issue Tracking</a></li>
                     </ul>
                   </div>
